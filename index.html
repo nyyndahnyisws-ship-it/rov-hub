@@ -130,8 +130,10 @@
 .wctxt-gold{background:linear-gradient(90deg,#8a6a1f,#ffe9a8,#f5b82e,#fff3cc,#8a6a1f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2.5s linear infinite;font-weight:700}
 .wctxt-neon{color:#d86bff;text-shadow:0 0 6px #b14bff,0 0 14px #8a2be2;animation:wcPulse 1.4s ease-in-out infinite;font-weight:700}
 .wctxt-fire{background:linear-gradient(90deg,#ff2d00,#ff9900,#ffd400,#ff2d00);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2s linear infinite;font-weight:700}
+.wctxt-blood{background:linear-gradient(90deg,#0a0000,#7a0000,#ff1744,#7a0000,#0a0000);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2.4s linear infinite,wcBloodGlow 1.6s ease-in-out infinite;font-weight:800}
 @keyframes wcRainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes wcBloodGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(122,0,0,.35))}50%{filter:drop-shadow(0 0 9px rgba(255,23,68,.95)) drop-shadow(0 0 16px rgba(0,0,0,.75))}}
 .pth-fantasy{--card:#131a30;--ink:#f3e9d2;--mut:#a79fc9;--line:#2a3360;--gr:#182140;--pri:#7c5cff;--gold:#e8b64c;--bg:#070a16;margin-top:10px;padding:10px;border-radius:26px;color:#f3e9d2;border:1px solid #3c63d8;background:linear-gradient(rgba(7,10,22,.84),rgba(7,10,22,.92)),var(--imgbn) center/cover;box-shadow:0 0 24px rgba(70,120,255,.5)}.pth-fantasy .card{background:rgba(19,26,48,.88);color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn{background:#10162e;color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn.pri{background:linear-gradient(135deg,#4a7bff,#7c5cff);color:#fff;border:0}.pth-fantasy .avs{box-shadow:0 0 0 2px #e8b64c,0 0 14px rgba(124,92,255,.7)}.pth-fantasy .pcover:not([style*="url"]){background-image:var(--imgbn)}.pth-fantasy .chip{background:#16331f;color:#7be38b}
 .pthtag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:linear-gradient(135deg,#1a1240,#3a1f6b);border:1px solid #e8b64c;color:#f3e9d2;font-weight:700;font-size:12px}.pthtag img{width:22px;height:22px;border-radius:7px}
 .rklist{max-width:560px;margin:0 auto}.plwrap{display:flex;align-items:center;gap:6px;margin:12px 0 0;cursor:pointer;padding:0 0 0 14px}.plrk{flex:none;width:34px;text-align:center;font-size:15px}.plrow{position:relative;flex:1;min-width:0;container-type:inline-size;border:0;outline:0}.plrow .plbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))}.plc{position:absolute;left:19%;right:13%;top:18%;bottom:18%;display:flex;align-items:center;gap:6px;color:#fff;text-shadow:0 1px 4px #000;min-width:0;font-size:12px;font-size:clamp(11px,3.7cqw,17px)}.pav{position:relative;flex:none;display:grid}.plc .rk{position:absolute;left:-6px;bottom:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:99px;background:rgba(10,12,28,.92);border:1px solid #e8b64c;color:#fff;font-size:.72em;display:grid;place-items:center;text-shadow:none;line-height:1}.plc .avs{flex:none;width:clamp(30px,10.5cqw,54px)!important;height:clamp(30px,10.5cqw,54px)!important;font-size:18px!important}.plm{flex:1;min-width:0;display:grid;gap:3px;text-align:center;justify-items:center}.pln1{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}.pln1 .n{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.15em}.pln1 .chip,.pln2 .ttl{font-size:.8em;padding:0 6px;line-height:1.5;flex:none;text-shadow:none}.pln1 .vipi{height:1.45em!important;width:auto;flex:none}.plv{flex:none;min-width:3.6em;text-align:center;font-weight:800;color:#ffe08a;font-size:1.15em;white-space:nowrap;line-height:1.15}.plv small{display:block;font-size:.72em;font-weight:500;color:#fff;opacity:.85}.pln2 .ttl{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plc{gap:8px}
@@ -4958,7 +4960,7 @@ async function phRepost(id){S.phr=S.phr||{};
 async function phDelete(id){if(!(await dlg('ลบโพสต์นี้?','ลบ')))return;try{await db.ref('photos/'+id).remove()}catch(e){say('ลบไม่สำเร็จ')}}
 // ---------- แชทโลก (World Chat) — ห้องแชทสาธารณะเรียลไทม์ ทุกคนพิมคุยกันได้ ----------
 let WC={list:[],ref:null,last:0},wcReplyTarget=null;
-const WCCFG_DEF={enabled:true,colorPrice:59,bannedWords:[]};
+const WCCFG_DEF={enabled:true,colorPrice:59,bannedWords:[],freeImgUntil:0,freeColorUntil:0};
 let WCCFG=Object.assign({},WCCFG_DEF),wcCfgRefOff=null;
 function attachWcCfg(){wcCfgRefOff=db.ref('settings/worldChat');wcCfgRefOff.on('value',snap=>{WCCFG=Object.assign({},WCCFG_DEF,snap.val()||{});if(!Array.isArray(WCCFG.bannedWords))WCCFG.bannedWords=[];if(pg==='home'||pg==='worldchat'||pg==='more')R();if(pg==='admin'&&adminTab==='wchat')R()},()=>{})}
 function attachWorldChat(){WC.ref=db.ref('worldChat').limitToLast(120);WC.ref.on('value',snap=>{const v=snap.val()||{};WC.list=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(a.ts||0)-(b.ts||0));wcPatch()},()=>{})}
@@ -4968,8 +4970,13 @@ function isChatBanned(){if(!S||!S.chatBan||isAdmin)return false;const b=S.chatBa
 // SVIP ในที่นี้ยึดตามยศพิเศษถาวร "ปฐมเทพสูงสุด" (S.pkSvip จากแพ็ก 1699) ซึ่งเป็นยศ/สถานะพิเศษ ไม่ใช่แพ็กพื้นที่เก็บข้อมูล ROVHUB SVIP (rovSvipActive) ที่เป็นคนละเรื่องกัน
 function isSvipTier(){return !!(S&&S.pkSvip)}
 function wcColorUnlocked(){return !!(S&&S.wcColorUnlocked)}
+// เปิดฟรีชั่วคราวโดยแอดมิน (มีกำหนดเวลาสิ้นสุดเสมอ) — แยกจากสถานะถาวรด้านบนโดยตั้งใจ ใครก็ใช้ได้ระหว่างช่วงนี้แม้ไม่ใช่ SVIP/ยังไม่ปลดล็อก
+function wcFreeImgActive(){return !!(WCCFG.freeImgUntil&&Date.now()<WCCFG.freeImgUntil)}
+function wcFreeColorActive(){return !!(WCCFG.freeColorUntil&&Date.now()<WCCFG.freeColorUntil)}
+function wcImgAllowed(){return isSvipTier()||wcFreeImgActive()}
+function wcColorAllowed(){return wcColorUnlocked()||wcFreeColorActive()}
 const WC_PLAIN_COLORS=['#e8edf0','#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#94a3b8'];
-const WC_SPECIAL_COLORS=[{id:'rainbow',label:'🌈 รุ้งไหลลื่น'},{id:'gold',label:'✨ ประกายทอง'},{id:'neon',label:'💜 นีออนพัลส์'},{id:'fire',label:'🔥 เปลวไฟ'}];
+const WC_SPECIAL_COLORS=[{id:'rainbow',label:'🌈 รุ้งไหลลื่น'},{id:'gold',label:'✨ ประกายทอง'},{id:'neon',label:'💜 นีออนพัลส์'},{id:'fire',label:'🔥 เปลวไฟ'},{id:'blood',label:'🖤 ราชันเลือด'}];
 function wcColTxt(m){if(m.colT==='s'&&WC_SPECIAL_COLORS.some(c=>c.id===m.col))return `<span class="wctxt-${m.col}">${esc(m.t||'')}</span>`;if(m.colT==='p'&&m.col)return `<span style="color:${esc(m.col)}">${esc(m.t||'')}</span>`;return esc(m.t||'')}
 // ตัวกรองคำต้องห้าม: ฝั่งไคลเอนต์เท่านั้น (เหมือน rate/minStake ของหวย) กัน spam/คำหยาบทั่วไป ไม่ใช่ระบบความปลอดภัยระดับเซิร์ฟเวอร์
 function wcBanned(t){const low=t.toLowerCase();return (WCCFG.bannedWords||[]).some(w=>w&&low.includes(String(w).toLowerCase()))}
@@ -5047,7 +5054,7 @@ function wcManageBannedWords(){$('#dlg').innerHTML='';
   .then(v=>{if(v===null)return;const words=v.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);db.ref('settings/worldChat/bannedWords').set(words).then(()=>say('บันทึกคำต้องห้ามแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))})}
 // ---------- แชทโลก: สีข้อความ (ฟรี/พิเศษ) + ปลดล็อกด้วยเงินจริง ----------
 function wcSetPlainColor(hex){S.wcColT='p';S.wcCol=hex;save();say('ตั้งสีข้อความแล้ว (ใช้กับข้อความถัดไปที่พิมพ์)')}
-function wcPickSpecial(id){if(!wcColorUnlocked()){$('#dlg').innerHTML='';wcOpenColorUnlock();return}S.wcColT='s';S.wcCol=id;save();say('ตั้งสีข้อความพิเศษแล้ว (ใช้กับข้อความถัดไปที่พิมพ์)')}
+function wcPickSpecial(id){if(!wcColorAllowed()){$('#dlg').innerHTML='';wcOpenColorUnlock();return}S.wcColT='s';S.wcCol=id;save();say('ตั้งสีข้อความพิเศษแล้ว (ใช้กับข้อความถัดไปที่พิมพ์)')}
 function wcClearColor(){S.wcColT=null;S.wcCol=null;save();$('#dlg').innerHTML=''}
 function wcOpenColorPicker(){
  const plain=WC_PLAIN_COLORS.map(c=>`<button class="wcsw" style="background:${c}" onclick="wcSetPlainColor('${c}')"></button>`).join('');
@@ -5055,7 +5062,7 @@ function wcOpenColorPicker(){
  dlgH(`<b style="font-size:17px">🎨 สีข้อความแชทโลก</b>
   <div class="mut" style="margin:8px 0 4px">สีทั่วไป (ฟรี)</div>
   <div class="row" style="flex-wrap:wrap;gap:8px">${plain}<input type="color" id="wccustom" class="wcsw" style="padding:0;border:1px solid var(--line)" onchange="wcSetPlainColor(this.value)" value="#e8edf0"></div>
-  <div class="mut" style="margin-top:14px">สีเคลื่อนไหวพิเศษ ${wcColorUnlocked()?'(ปลดล็อกแล้ว)':'(ต้องปลดล็อกด้วยเงินจริง '+fmt(WCCFG.colorPrice)+' บาท)'}</div>
+  <div class="mut" style="margin-top:14px">สีเคลื่อนไหวพิเศษ ${wcColorUnlocked()?'(ปลดล็อกแล้ว)':wcFreeColorActive()?'(🎁 เปิดฟรีชั่วคราว ถึง '+new Date(WCCFG.freeColorUntil).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+')':'(ต้องปลดล็อกด้วยเงินจริง '+fmt(WCCFG.colorPrice)+' บาท)'}</div>
   ${special}`,'ปิด');
  setTimeout(()=>{const x=$('#dlg');if(x)x.insertAdjacentHTML('beforeend','<button class="btn" style="width:calc(100% - 36px);margin:0 18px 14px" onclick="wcClearColor()">ใช้สีปกติ (ไม่ระบุสี)</button>')},0);
 }
@@ -5109,7 +5116,7 @@ function wcColorReqAdminListHTML(){const pend=wcColorReqList.filter(t=>t.status=
 function wcResizeImg(f){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const mw=640,k=Math.min(1,mw/im.width);const w=Math.round(im.width*k),h=Math.round(im.height*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
 async function wcPickImage(input){
  const f=input.files[0];input.value='';if(!f)return;
- if(!isSvipTier()){say('เฉพาะ SVIP เท่านั้นที่ส่งรูปภาพในแชทโลกได้');return}
+ if(!wcImgAllowed()){say('เฉพาะ SVIP เท่านั้นที่ส่งรูปภาพในแชทโลกได้ (หรือช่วงที่แอดมินเปิดฟรีชั่วคราว)');return}
  if(isBanned()){say('บัญชีนี้ถูกระงับอยู่ ส่งข้อความไม่ได้');return}
  if(isChatBanned()){say('คุณถูกแบนไม่ให้ส่งข้อความในแชทโลก');return}
  if(f.size>8*1048576){say('ไฟล์รูปใหญ่เกิน 8MB');return}
@@ -5124,9 +5131,9 @@ async function wcPickImage(input){
 function wcInputRowHTML(inputId){
  if(isBanned())return '<div class="mut" style="text-align:center;margin-top:8px">บัญชีนี้ถูกระงับอยู่</div>';
  if(isChatBanned())return `<div class="mut" style="text-align:center;margin-top:8px;color:#ef4444">คุณถูกแบนไม่ให้พิมพ์ในแชทโลก${S.chatBan.perm?' (ถาวร)':''}</div>`;
- return `<div class="row" style="margin-top:8px;gap:6px">
+ return `${(!isSvipTier()&&wcFreeImgActive())?'<div class="mut" style="text-align:center;margin-bottom:4px">🎁 ช่วงนี้ส่งรูปฟรี ถึง '+new Date(WCCFG.freeImgUntil).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})+'</div>':''}<div class="row" style="margin-top:8px;gap:6px">
   <button class="btn" style="flex:none;padding:8px 10px" onclick="wcOpenColorPicker()">🎨</button>
-  ${isSvipTier()?`<label class="btn" style="flex:none;padding:8px 10px;margin:0">📷<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="wcPickImage(this)"></label>`:''}
+  ${wcImgAllowed()?`<label class="btn" style="flex:none;padding:8px 10px;margin:0">📷<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="wcPickImage(this)"></label>`:''}
   <input id="${inputId}" class="inp" style="margin:0" maxlength="300" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter')wcDoSend('${inputId}')">
   <button class="btn pri" style="flex:none" onclick="wcDoSend('${inputId}')">ส่ง</button>
  </div>`}
@@ -5156,12 +5163,19 @@ function vWorldChat(){
 // ---------- แชทโลก: ตั้งค่าแอดมิน (หน้าแอดมินหลังบ้าน — นอกเหนือจากเมนูลอยในหน้าแชท) ----------
 function wcAdminSetEnabled(v){db.ref('settings/worldChat/enabled').set(v==='1').catch(()=>say('บันทึกไม่สำเร็จ'))}
 function wcAdminSetPrice(v){const n=Math.max(1,Math.round(+v||1));db.ref('settings/worldChat/colorPrice').set(n).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function wcAdminSetFreeImgUntil(v){const t=v?new Date(v).getTime():0;db.ref('settings/worldChat/freeImgUntil').set(isFinite(t)?t:0).then(()=>say(t?'เปิดส่งรูปฟรีชั่วคราวแล้ว (ถึงเวลาที่ตั้ง)':'ปิดช่วงส่งรูปฟรีแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function wcAdminSetFreeColorUntil(v){const t=v?new Date(v).getTime():0;db.ref('settings/worldChat/freeColorUntil').set(isFinite(t)?t:0).then(()=>say(t?'เปิดสีพิเศษฟรีชั่วคราวแล้ว (ถึงเวลาที่ตั้ง)':'ปิดช่วงสีพิเศษฟรีแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))}
 function wcSaveBannedWordsFrom(id){const el=$('#'+id);if(!el)return;const words=el.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);db.ref('settings/worldChat/bannedWords').set(words).then(()=>say('บันทึกแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))}
 function vAdminWChat(){
  return `<div class="card" style="margin-top:0;${WCCFG.enabled?'':'border-color:#ef4444'}"><b class="n">🌐 ตั้งค่าแชทโลก</b>
   <div class="gcg" style="margin-top:10px"><label class="gcl" style="grid-column:1/-1"><span>เปิด/ปิดระบบแชทโลกทั้งระบบ</span><select class="inp" onchange="wcAdminSetEnabled(this.value)"><option value="1" ${WCCFG.enabled?'selected':''}>🟢 เปิดใช้งาน</option><option value="0" ${WCCFG.enabled?'':'selected'}>🔴 ปิดใช้งาน (ซ่อนจากผู้เล่นทั้งหมดทันที)</option></select></label>
   <label class="gcl"><span>ราคาปลดล็อกสีพิเศษ (บาท)</span><input class="inp" type="number" min="1" value="${WCCFG.colorPrice}" onchange="wcAdminSetPrice(this.value)"></label></div>
   ${WCCFG.enabled?'':'<div class="mut" style="margin-top:6px;color:#ef4444">ปิดอยู่ตอนนี้ ผู้เล่นมองไม่เห็นแชทโลกเลยไม่ว่าจุดไหน</div>'}
+  <div class="gcg" style="margin-top:14px">
+  <label class="gcl"><span>เปิดส่งรูปฟรีชั่วคราว (ทุกคน ไม่ใช่แค่ SVIP) ถึงวันเวลาไหน — เว้นว่าง = ปิด</span><input class="inp" type="datetime-local" value="${WCCFG.freeImgUntil?msToLocalInput(WCCFG.freeImgUntil):''}" onchange="wcAdminSetFreeImgUntil(this.value)"></label>
+  <label class="gcl"><span>เปิดสีเคลื่อนไหวพิเศษฟรีชั่วคราว ถึงวันเวลาไหน — เว้นว่าง = ปิด</span><input class="inp" type="datetime-local" value="${WCCFG.freeColorUntil?msToLocalInput(WCCFG.freeColorUntil):''}" onchange="wcAdminSetFreeColorUntil(this.value)"></label></div>
+  ${wcFreeImgActive()?'<div class="mut" style="margin-top:6px;color:#16a34a">🎁 ตอนนี้: ส่งรูปฟรีเปิดอยู่ ถึง '+new Date(WCCFG.freeImgUntil).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</div>':''}
+  ${wcFreeColorActive()?'<div class="mut" style="margin-top:6px;color:#16a34a">🎁 ตอนนี้: สีพิเศษฟรีเปิดอยู่ ถึง '+new Date(WCCFG.freeColorUntil).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+'</div>':''}
   <div class="mut" style="margin-top:14px">คำต้องห้าม (พิมพ์ไม่ได้ในแชทโลก) — คั่นด้วยการขึ้นบรรทัดใหม่</div>
   <textarea class="inp" id="wcbwta" rows="4" style="margin-top:6px">${esc((WCCFG.bannedWords||[]).join('\n'))}</textarea>
   <button class="btn" style="width:100%;margin-top:8px" onclick="wcSaveBannedWordsFrom('wcbwta')">บันทึกคำต้องห้าม</button></div>
