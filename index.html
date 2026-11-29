@@ -108,6 +108,30 @@
 #cfab{position:fixed;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:7;width:50px;height:50px;border-radius:50%;border:0;background:var(--pri,#0f766e);color:#fff;font-size:24px;display:none;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}#cfab .bdg{position:absolute;top:-4px;right:-4px;margin:0}
 :root[data-theme="fantasy"] #cfab{background:linear-gradient(135deg,#4a7bff,#7c5cff);box-shadow:0 0 16px rgba(124,92,255,.8);border:1px solid #e8b64c}
 #ctoast{position:fixed;left:50%;top:10px;transform:translate(-50%,-140%);transition:transform .3s;z-index:60;width:min(92vw,380px)}#ctoast.on{transform:translate(-50%,0)}.ctin{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer}:root[data-theme="fantasy"] .ctin{border-color:#3c63d8;box-shadow:0 0 18px rgba(70,120,255,.5)}
+.wclist{display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:4px 2px}
+.wclist.mini{max-height:220px}
+.wclist.full{max-height:calc(100vh - 340px);min-height:260px}
+.wcrow{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.wcrow.mini{gap:6px}
+.wcav{flex:none}
+.wcbody{min-width:0;flex:1}
+.wcname{font-weight:700;font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wcbadge{padding:1px 8px;font-size:10.5px}
+.wcbub{margin-top:2px;word-break:break-word;white-space:pre-wrap;line-height:1.5}
+.wcreply{margin-top:2px;padding:4px 8px;border-left:3px solid var(--pri);background:var(--gr);border-radius:6px;font-size:11.5px;color:var(--mut)}
+.wcimg{max-width:160px;border-radius:10px;margin-top:4px;display:block}
+.wcpin{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--gr);border:1px solid var(--gold);font-size:12px;margin-bottom:8px}
+.wcpin span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wcreplybar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 9px;border-radius:9px;background:var(--gr);font-size:11.5px;color:var(--mut);margin-top:6px}
+.wcx{background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer;flex:none}
+.wcsw{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0}
+.wcfullcard{display:flex;flex-direction:column}
+.wctxt-rainbow{background:linear-gradient(90deg,#ff3b3b,#ff9f1a,#ffe11a,#28e06b,#1ac8ff,#8c5bff,#ff3b3b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 3s linear infinite;font-weight:700}
+.wctxt-gold{background:linear-gradient(90deg,#8a6a1f,#ffe9a8,#f5b82e,#fff3cc,#8a6a1f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2.5s linear infinite;font-weight:700}
+.wctxt-neon{color:#d86bff;text-shadow:0 0 6px #b14bff,0 0 14px #8a2be2;animation:wcPulse 1.4s ease-in-out infinite;font-weight:700}
+.wctxt-fire{background:linear-gradient(90deg,#ff2d00,#ff9900,#ffd400,#ff2d00);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2s linear infinite;font-weight:700}
+@keyframes wcRainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
 .pth-fantasy{--card:#131a30;--ink:#f3e9d2;--mut:#a79fc9;--line:#2a3360;--gr:#182140;--pri:#7c5cff;--gold:#e8b64c;--bg:#070a16;margin-top:10px;padding:10px;border-radius:26px;color:#f3e9d2;border:1px solid #3c63d8;background:linear-gradient(rgba(7,10,22,.84),rgba(7,10,22,.92)),var(--imgbn) center/cover;box-shadow:0 0 24px rgba(70,120,255,.5)}.pth-fantasy .card{background:rgba(19,26,48,.88);color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn{background:#10162e;color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn.pri{background:linear-gradient(135deg,#4a7bff,#7c5cff);color:#fff;border:0}.pth-fantasy .avs{box-shadow:0 0 0 2px #e8b64c,0 0 14px rgba(124,92,255,.7)}.pth-fantasy .pcover:not([style*="url"]){background-image:var(--imgbn)}.pth-fantasy .chip{background:#16331f;color:#7be38b}
 .pthtag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:linear-gradient(135deg,#1a1240,#3a1f6b);border:1px solid #e8b64c;color:#f3e9d2;font-weight:700;font-size:12px}.pthtag img{width:22px;height:22px;border-radius:7px}
 .rklist{max-width:560px;margin:0 auto}.plwrap{display:flex;align-items:center;gap:6px;margin:12px 0 0;cursor:pointer;padding:0 0 0 14px}.plrk{flex:none;width:34px;text-align:center;font-size:15px}.plrow{position:relative;flex:1;min-width:0;container-type:inline-size;border:0;outline:0}.plrow .plbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))}.plc{position:absolute;left:19%;right:13%;top:18%;bottom:18%;display:flex;align-items:center;gap:6px;color:#fff;text-shadow:0 1px 4px #000;min-width:0;font-size:12px;font-size:clamp(11px,3.7cqw,17px)}.pav{position:relative;flex:none;display:grid}.plc .rk{position:absolute;left:-6px;bottom:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:99px;background:rgba(10,12,28,.92);border:1px solid #e8b64c;color:#fff;font-size:.72em;display:grid;place-items:center;text-shadow:none;line-height:1}.plc .avs{flex:none;width:clamp(30px,10.5cqw,54px)!important;height:clamp(30px,10.5cqw,54px)!important;font-size:18px!important}.plm{flex:1;min-width:0;display:grid;gap:3px;text-align:center;justify-items:center}.pln1{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}.pln1 .n{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.15em}.pln1 .chip,.pln2 .ttl{font-size:.8em;padding:0 6px;line-height:1.5;flex:none;text-shadow:none}.pln1 .vipi{height:1.45em!important;width:auto;flex:none}.plv{flex:none;min-width:3.6em;text-align:center;font-weight:800;color:#ffe08a;font-size:1.15em;white-space:nowrap;line-height:1.15}.plv small{display:block;font-size:.72em;font-weight:500;color:#fff;opacity:.85}.pln2 .ttl{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plc{gap:8px}
@@ -1044,7 +1068,7 @@ const bpSeasonKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.ge
 const BP_XP_PER_LV=100,BP_MAX_LV=70;
 const bpLevel=()=>Math.min(BP_MAX_LV,Math.floor((S.bpXP||0)/BP_XP_PER_LV));
 function bpAddXP(n){S.bpXP=(S.bpXP||0)+n;save()}
-function roll(){if(!S)return;if(!S.joined){S.joined=Date.now();save()}if(S.ban&&!S.ban.perm&&S.ban.until&&S.ban.until<=Date.now()){S.banHist=S.banHist||[];S.banHist.unshift(Object.assign({},S.ban,{ended:'ครบกำหนดแบน',endAt:Date.now()}));S.banHist=S.banHist.slice(0,10);S.ban=null;S.banAppeal=null;save()}if(S.day!==day()){S.day=day();S.done={};S.goldDone={};S.on=0;S.boxOpen={};S.goldBoxOpen={};S.shopSeen=false;run=null;goldRun=null;save()}
+function roll(){if(!S)return;if(!S.joined){S.joined=Date.now();save()}if(S.ban&&!S.ban.perm&&S.ban.until&&S.ban.until<=Date.now()){S.banHist=S.banHist||[];S.banHist.unshift(Object.assign({},S.ban,{ended:'ครบกำหนดแบน',endAt:Date.now()}));S.banHist=S.banHist.slice(0,10);S.ban=null;S.banAppeal=null;save()}if(S.chatBan&&!S.chatBan.perm&&S.chatBan.until&&S.chatBan.until<=Date.now()){S.chatBan=null;save()}if(S.day!==day()){S.day=day();S.done={};S.goldDone={};S.on=0;S.boxOpen={};S.goldBoxOpen={};S.shopSeen=false;run=null;goldRun=null;save()}
  if(S.bpSeason!==bpSeasonKey()){S.bpSeason=bpSeasonKey();S.bpXP=0;S.bpPremium=false;S.bpClaimedFree={};S.bpClaimedPremium={};save()}if(bpmRoll())save()}
 function add(n,t){if(n>0&&sysMult()>1){n=Math.round(n*sysMult());t=t+' (x'+sysMult()+')'}S.pts+=n;S.log.unshift({t:tstr(),m:t,n,cur:'pts'});S.log=S.log.slice(0,80);save()}
 function addGold(n,t){S.gold=(S.gold||0)+n;S.log.unshift({t:tstr(),m:t,n,cur:'gold'});S.log=S.log.slice(0,80);save()}
@@ -1919,8 +1943,8 @@ function rankValHTML(r){const ri=rankInfo(r.rankMajor||0,r.rankDiv||0,r.rankStar
 // ---------- nav / pages ----------
 const HWNI={home:'nhome',missions:'ntarget',lib:'nbook',rank:'ntrophy',more:'nmenu'};
 const NAV=[['home','🏠','หน้าหลัก'],['missions','🎯','ภารกิจ'],['lib','📚','คลัง'],['rank','🏆','อันดับ'],['more','☰','เพิ่มเติม']];
-const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)']};
-const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',live:'more'}[pg]||pg)===k;
+const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์']};
+const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',live:'more',worldchat:'more'}[pg]||pg)===k;
 function go(k){if(k!=='chat')stopChat();if(pg==='live'&&k!=='live')liveTeardown();if(pg==='photos'&&k!=='photos')phDetach();pg=k;cur=null;if(k==='shop'&&!S.shopSeen){S.shopSeen=true;save()}R();window.scrollTo(0,0)}
 function openC(id){const c0=content.find(x=>x.id===id);if(c0&&c0.type==='video'){openVF(id);return}cur=id;pg='view';R();window.scrollTo(0,0)}
 function claimC(id){const c=content.find(x=>x.id===id);if(!c||S.seen[id])return;S.seen[id]=true;bpEvt('content');add(c.pts,(tn(c.type)||'เนื้อหา')+': '+c.title);R()}
@@ -2154,7 +2178,7 @@ function homeF(nx,nw){
  <div class="card" id="oidc"></div>
  ${rulesHomeBannerHTML()}
  <div class="grid3">${tiles.map(([k,ic,t,d])=>`<button class="menu ft" onclick="go('${k}')"><span class="ic">${hwUi()&&HWTI[ic]?`<img class="hwti" src="${HWUA[HWTI[ic]]}" alt="">`:fi2(ic)}</span><span class="tx"><b>${t}</b><span class="mut">${d}</span></span></button>`).join('')}</div>`}
-function vHome(){return lottoHomeCard()+dailyCard()+jumpCard()+vHome0()}
+function vHome(){return worldChatMiniHTML()+lottoHomeCard()+dailyCard()+jumpCard()+vHome0()}
 function vHome0(){const nx=T.find(t=>S.pts<t[1]),nw=content.filter(c=>!S.seen[c.id]).length,F=FX();if(F)return hwPromo()+homeF(nx,nw);
  return hwPromo()+bnHTML(false)+(announce.filter(a=>!a.img).length?'<div class="mut" style="margin:2px 4px 6px">📢 ประกาศ</div>'+announce.filter(a=>!a.img).slice(0,5).map(annCard).join(''):'')
  +`<div class="card" style="margin-top:0"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'} · ข้อมูลผูกกับบัญชีนี้ถาวร</div></div></div></div></div>
@@ -2187,6 +2211,7 @@ function vMoreH(){const rows=[['daily','เช็กอินและภาร�
  return `<div class="mhero"><img src="${MORE_IMG.hero}" alt="เมนูเพิ่มเติม"></div>`+rows.map(([k,t,ic])=>{if(k==='admin'&&!isAdmin)return '';const fiIc=ic.startsWith('fi:')?ic.slice(3):null;return `<button class="mrow" onclick="${k==='guide'?'guide(1)':k==='whatsnew'?'openWhatsNew()':k==='rules'?'openContentRules()':k==='live'?'goLive()':"go('"+k+"')"}"><span class="mi" style="${fiIc?'display:grid;place-items:center;font-size:30px;color:#f6ecda':'background-image:var(--h-i-'+ic+')'}">${fiIc?fi2(fiIc):''}</span><b>${t}${k==='chats'?chatBadge():''}</b><span class="mc">${fi2('chev')}</span></button>`}).join('')
  +(isAdmin||hxhLaunched()?`<button class="mrow" onclick="go('hxhgacha')"><span class="mi" style="display:grid;place-items:center;font-size:30px">⛓️</span><b>ล่าชิ้นส่วนโซ่นักล่า${isAdmin&&!hxhLaunched()?' (แอดมิน)':''}</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(LOTTOCFG.enabled?`<button class="mrow c-gold" onclick="go('lotto')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🎱</span><b>ซื้อหวย</b><span class="mc">${fi2('chev')}</span></button>`:'')
+ +(WCCFG.enabled?`<button class="mrow c-gold" onclick="go('worldchat')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🌐</span><b>แชทโลก</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +`<div class="card hwme" style="margin-top:14px"><div class="row"><div style="min-width:0"><b class="n" style="word-break:break-all">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'}</div></div><button class="btn" onclick="logout()">ออกจากระบบ</button></div></div>`}
 function vMoreF(){if(hwUi())return vMoreH();if(hxhUi())return vMoreX();return vMoreFRaw()}
 function vMoreX(){const av=(S&&S.prof&&S.prof.av)||'';const hero=`<div class="moreheroX"><video class="bgvideo" autoplay loop muted playsinline poster="${HXHMORE.poster}"><source src="${HXHMORE.mp4}" type="video/mp4"></video><img class="bgimg" src="${HXHMORE.hero}">${av?`<img class="avslotX ring" src="${av}">`:''}</div>`+`<img class="hxhMoreImg" src="${HXHMORE.ticker}" alt="">`+`<div class="hxhProfRow"><img class="hxhMoreImg" src="${HXHMORE.profile}" alt=""><b class="hxhProfEmail">${esc((user&&user.email)||'')}</b><span class="hxhProfRole">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'}</span><button class="hxhProfLogout" onclick="logout()" aria-label="ออกจากระบบ"></button></div>`;
@@ -2215,6 +2240,7 @@ function vMoreAcctCard(){return `<div class="card"><div class="row"><div style="
 function vMoreFRaw(){const it=[['daily','เช็กอินและภารกิจรายวัน'],['explore','ค้นหาและอันดับครีเอเตอร์'],['team','ทีม'],['rewards','ของรางวัลจำกัด'],['settings','ตั้งค่า / คลังธีม UI'],['bp','เวอร์พาส'],['redeem','แลกคูปอง'],['redeemcode','กรอกโค้ดรับของรางวัล'],['shop','ร้านค้า (เหรียญทอง)'],['topup','เติมหยกเขียว'],['mine','คูปองและประวัติ'],['contact','ติดต่อแอดมิน'],['admin','หน้าแอดมิน'],['guide','วิธีใช้งาน']];
  return `<div class="mhero"><img src="${MORE_IMG.hero}" alt="เมนูเพิ่มเติม"></div>`+[['profile','โปรไฟล์ของฉัน','user'],['gacha','ตู้กาชาฮาโลวีน','pump'],['chats','ช่องแชท','mail'],['friends','เพื่อน','star'],['live','ไลฟ์สด','flame','goLive()'],['decor','ของตกแต่ง','gem'],['jump','โดดดึ๋ง รับรางวัลฟรี','cloud'],['photos','โพสต์รูปภาพ','img']].map(([k,t,ic,fn])=>`<button class="mrow c-${hxhRowColor(k)}" onclick="${fn||"go('"+k+"')"}"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2(ic)}</span><b>${t}${k==='chats'?chatBadge():''}</b><span class="mc">${fi2('chev')}</span></button>`).join('')+`<button class="mrow c-gold" onclick="openWhatsNew()"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2('gift')}</span><b>มีอะไรใหม่</b><span class="mc">${fi2('chev')}</span></button>`+`<button class="mrow c-cyan" onclick="openContentRules()"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2('bell')}</span><b>กฎการลงเนื้อหา</b><span class="mc">${fi2('chev')}</span></button>`+it.map(([k,t],i)=>{if(k==='admin'&&!isAdmin)return'';return `<button class="mrow c-${hxhRowColor(k)}" onclick="${k==='guide'?'guide(1)':"go('"+k+"')"}"><span class="mi" style="background-image:url(${MORE_IMG.icons[i]})"></span><b>${t}</b><span class="mc">${fi2('chev')}</span></button>`}).join('')+(isAdmin||hxhLaunched()?`<button class="mrow c-purple" onclick="go('hxhgacha')"><span class="mi" style="display:grid;place-items:center;font-size:30px">⛓️</span><b>ล่าชิ้นส่วนโซ่นักล่า${isAdmin&&!hxhLaunched()?' (แอดมิน)':''}</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(LOTTOCFG.enabled?`<button class="mrow c-gold" onclick="go('lotto')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🎱</span><b>ซื้อหวย</b><span class="mc">${fi2('chev')}</span></button>`:'')
+ +(WCCFG.enabled?`<button class="mrow c-gold" onclick="go('worldchat')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🌐</span><b>แชทโลก</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +vMoreAcctCard()}
 const HXH_FLOORS_DEF=[
  {cost:19,p:[28.73,28.73,100]},
@@ -2411,7 +2437,7 @@ async function hxhPickCrystal(i){if(S.hxhBusy||!S.hxhCryPending)return;
 }
 function vMore(){if(FX())return vMoreF();const b=(k,e,t)=>`<button class="menu" style="width:100%;flex-direction:row;align-items:center;gap:12px" onclick="${k}"><span class="em">${e}</span><b>${t}</b></button>`;
  return `<div class="card" style="margin-top:0"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน (อีเมลนี้ถูกกำหนดไว้ล่วงหน้า)':'ผู้เล่น'}</div></div></div><button class="btn" onclick="logout()">ออกจากระบบ</button></div></div>
- <div class="card" style="margin-top:0;display:grid;gap:10px">${b("go('profile')",'👤','โปรไฟล์ของฉัน')}${b("goLive()",'🔴','ไลฟ์สด')}${b("go('gacha')",'🎃','ตู้กาชาฮาโลวีน')}${b("go('chats')",'💬','ช่องแชท'+chatBadge())}${b("go('friends')",'🤝','เพื่อน')}${b("go('settings')",'⚙️','ตั้งค่า / คลังธีม UI')}${b("go('bp')",'🎫','เวอร์พาส')}${b("go('redeem')",'🎟️','แลกคูปอง')}${b("go('redeemcode')",'🎁','กรอกโค้ดรับของรางวัล')}${b("go('shop')",'🛒','ร้านค้า (เหรียญทอง)')}${b("go('decor')",'✨','ของตกแต่ง')}${b("go('jump')",'🪂','โดดดึ๋ง รับรางวัลฟรี')}${isAdmin||hxhLaunched()?b("go('hxhgacha')",'⛓️','ล่าชิ้นส่วนโซ่นักล่า'+(isAdmin&&!hxhLaunched()?' (แอดมิน)':'')):''}${LOTTOCFG.enabled?b("go('lotto')",'🎱','ซื้อหวย'):''}${b("go('photos')",'📸','โพสต์รูปภาพ')}${b("go('topup')",'💎','เติมหยกเขียว')}${b("go('mine')",'🧾','คูปองและประวัติ')}${b("go('contact')",'📬','ติดต่อแอดมิน')}${isAdmin?b("go('admin')",'🛠️','หน้าแอดมิน'):''}${b('openWhatsNew()','🎉','มีอะไรใหม่')}${b('openContentRules()','📜','กฎการลงเนื้อหา')}${b('guide(1)','❓','วิธีใช้งาน')}</div>`}
+ <div class="card" style="margin-top:0;display:grid;gap:10px">${b("go('profile')",'👤','โปรไฟล์ของฉัน')}${b("goLive()",'🔴','ไลฟ์สด')}${b("go('gacha')",'🎃','ตู้กาชาฮาโลวีน')}${b("go('chats')",'💬','ช่องแชท'+chatBadge())}${b("go('friends')",'🤝','เพื่อน')}${b("go('settings')",'⚙️','ตั้งค่า / คลังธีม UI')}${b("go('bp')",'🎫','เวอร์พาส')}${b("go('redeem')",'🎟️','แลกคูปอง')}${b("go('redeemcode')",'🎁','กรอกโค้ดรับของรางวัล')}${b("go('shop')",'🛒','ร้านค้า (เหรียญทอง)')}${b("go('decor')",'✨','ของตกแต่ง')}${b("go('jump')",'🪂','โดดดึ๋ง รับรางวัลฟรี')}${isAdmin||hxhLaunched()?b("go('hxhgacha')",'⛓️','ล่าชิ้นส่วนโซ่นักล่า'+(isAdmin&&!hxhLaunched()?' (แอดมิน)':'')):''}${LOTTOCFG.enabled?b("go('lotto')",'🎱','ซื้อหวย'):''}${WCCFG.enabled?b("go('worldchat')",'🌐','แชทโลก'):''}${b("go('photos')",'📸','โพสต์รูปภาพ')}${b("go('topup')",'💎','เติมหยกเขียว')}${b("go('mine')",'🧾','คูปองและประวัติ')}${b("go('contact')",'📬','ติดต่อแอดมิน')}${isAdmin?b("go('admin')",'🛠️','หน้าแอดมิน'):''}${b('openWhatsNew()','🎉','มีอะไรใหม่')}${b('openContentRules()','📜','กฎการลงเนื้อหา')}${b('guide(1)','❓','วิธีใช้งาน')}</div>`}
 
 // ---------- contact admin (player side) ----------
 function readB64Img(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
@@ -2949,9 +2975,9 @@ function vAdminLotto(){
 function lottoResultSet(slot,v){const d=lottoResultsGetDraft();d[slot]=String(v).replace(/\D/g,'').slice(0,LOTTO_SLOT_DIGITS[slot]||6)}
 
 function vAdmin(){if(!isAdmin)return '<div class="card"><div class="mut">เฉพาะบัญชีแอดมินเท่านั้น</div></div>';
- const tabs=[['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['rankcfg','⚔️ แรงค์'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
+ const tabs=[['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['wchat','🌐 แชทโลก'],['rankcfg','⚔️ แรงค์'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
  let h=`<div class="tabs" style="margin:0 0 4px">${tabs.map(([k,l])=>`<button class="tab ${adminTab===k?'on':''}" onclick="adminTab='${k}';R()">${l}</button>`).join('')}</div>`;
- if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
+ if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='wchat')h+=vAdminWChat();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
  return h}
 
 // ---------- admin: system settings + stats ----------
@@ -4005,7 +4031,7 @@ function chatUnread(){S&&(S.chatRead=S.chatRead||{});return Object.keys(chatIdx)
 function chatPend(){return Object.keys(chatReqIn).filter(k=>(chatReqIn[k]||{}).st==='p').length}
 function chatBadge(){const n=chatUnread()+chatPend();return n?`<span class="bdg">${n>9?'9+':n}</span>`:''}
 function fabUpdate(){let f=document.getElementById('cfab');if(!f){f=document.createElement('button');f.id='cfab';f.onclick=()=>go('chats');document.body.appendChild(f)}
- const show=!!(S&&uid&&pg!=='login'&&pg!=='chat'&&pg!=='chats'&&pg!=='rank'&&pg!=='missions'&&pg!=='user'&&pg!=='bp'&&pg!=='gacha'&&!isBanned());f.style.display=show?'grid':'none';if(show)f.innerHTML=chI()+chatBadge()}
+ const show=!!(S&&uid&&pg!=='login'&&pg!=='chat'&&pg!=='chats'&&pg!=='rank'&&pg!=='missions'&&pg!=='user'&&pg!=='bp'&&pg!=='gacha'&&pg!=='worldchat'&&!isBanned());f.style.display=show?'grid':'none';if(show)f.innerHTML=chI()+chatBadge()}
 function canOSNotify(){return !!(S&&S.notifOn&&typeof Notification!=='undefined'&&Notification.permission==='granted')}
 let swReg=null;
 function swInit(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
@@ -4930,7 +4956,217 @@ async function phRepost(id){S.phr=S.phr||{};
   save()
  }catch(e){say('รีโพสต์ไม่สำเร็จ')}}
 async function phDelete(id){if(!(await dlg('ลบโพสต์นี้?','ลบ')))return;try{await db.ref('photos/'+id).remove()}catch(e){say('ลบไม่สำเร็จ')}}
-const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto};
+// ---------- แชทโลก (World Chat) — ห้องแชทสาธารณะเรียลไทม์ ทุกคนพิมคุยกันได้ ----------
+let WC={list:[],ref:null,last:0},wcReplyTarget=null;
+const WCCFG_DEF={enabled:true,colorPrice:59,bannedWords:[]};
+let WCCFG=Object.assign({},WCCFG_DEF),wcCfgRefOff=null;
+function attachWcCfg(){wcCfgRefOff=db.ref('settings/worldChat');wcCfgRefOff.on('value',snap=>{WCCFG=Object.assign({},WCCFG_DEF,snap.val()||{});if(!Array.isArray(WCCFG.bannedWords))WCCFG.bannedWords=[];if(pg==='home'||pg==='worldchat'||pg==='more')R();if(pg==='admin'&&adminTab==='wchat')R()},()=>{})}
+function attachWorldChat(){WC.ref=db.ref('worldChat').limitToLast(120);WC.ref.on('value',snap=>{const v=snap.val()||{};WC.list=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(a.ts||0)-(b.ts||0));wcPatch()},()=>{})}
+function wcPinMsg(){return WC.list.filter(m=>m.pin).slice(-1)[0]||null}
+// หมายเหตุความปลอดภัย: isChatBanned คือ "แบนไม่ให้พิมพ์ในแชทโลกเท่านั้น" แยกจาก isBanned() (แบนทั้งบัญชี) โดยตั้งใจ — ไม่อยากให้แอดมินต้องแบนทั้งบัญชีแค่เพราะปัญหาในแชทโลกอย่างเดียว
+function isChatBanned(){if(!S||!S.chatBan||isAdmin)return false;const b=S.chatBan;return !!(b.perm||(b.until&&b.until>Date.now()))}
+// SVIP ในที่นี้ยึดตามยศพิเศษถาวร "ปฐมเทพสูงสุด" (S.pkSvip จากแพ็ก 1699) ซึ่งเป็นยศ/สถานะพิเศษ ไม่ใช่แพ็กพื้นที่เก็บข้อมูล ROVHUB SVIP (rovSvipActive) ที่เป็นคนละเรื่องกัน
+function isSvipTier(){return !!(S&&S.pkSvip)}
+function wcColorUnlocked(){return !!(S&&S.wcColorUnlocked)}
+const WC_PLAIN_COLORS=['#e8edf0','#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#94a3b8'];
+const WC_SPECIAL_COLORS=[{id:'rainbow',label:'🌈 รุ้งไหลลื่น'},{id:'gold',label:'✨ ประกายทอง'},{id:'neon',label:'💜 นีออนพัลส์'},{id:'fire',label:'🔥 เปลวไฟ'}];
+function wcColTxt(m){if(m.colT==='s'&&WC_SPECIAL_COLORS.some(c=>c.id===m.col))return `<span class="wctxt-${m.col}">${esc(m.t||'')}</span>`;if(m.colT==='p'&&m.col)return `<span style="color:${esc(m.col)}">${esc(m.t||'')}</span>`;return esc(m.t||'')}
+// ตัวกรองคำต้องห้าม: ฝั่งไคลเอนต์เท่านั้น (เหมือน rate/minStake ของหวย) กัน spam/คำหยาบทั่วไป ไม่ใช่ระบบความปลอดภัยระดับเซิร์ฟเวอร์
+function wcBanned(t){const low=t.toLowerCase();return (WCCFG.bannedWords||[]).some(w=>w&&low.includes(String(w).toLowerCase()))}
+function wcMsgRow(m,mini){
+ const r=leaderboard.find(x=>x.uid===m.u)||{};
+ const rep=m.replyTo?`<div class="wcreply">↩️ ${esc(m.replyTo.n||'')}: ${esc((m.replyTo.t||'').slice(0,60))}</div>`:'';
+ const img=m.img?`<img src="${m.img}" class="wcimg" onclick="event.stopPropagation();wcViewImg('${m.id}')">`:'';
+ const badge=m.isAdmin?'<span class="chip ok wcbadge">🛡️ แอดมิน</span>':'';
+ const pinmark=m.pin?' 📌':'';
+ const nm=esc(m.n||pName(m.u,r));
+ return `<div class="wcrow${mini?' mini':''}" onclick="wcTapRow('${m.id}','${m.u}')">
+  <span class="wcav">${avHTML(m.u,r,mini?26:32)}</span>
+  <div class="wcbody"><div class="wcname">${nm}${badge}${pinmark}</div>${rep}${m.t?`<div class="wcbub">${wcColTxt(m)}</div>`:''}${img}</div></div>`}
+function wcPinnedHTML(){const p=wcPinMsg();if(!p)return '';return `<div class="wcpin"><span>📌 ${esc(p.n)}: ${esc((p.t||'').slice(0,80))}</span>${isAdmin?`<button class="wcx" onclick="wcUnpin('${p.id}')">✕</button>`:''}</div>`}
+function wcReplyBarHTML(){if(!wcReplyTarget)return '';return `<div class="wcreplybar">↩️ ตอบกลับ ${esc(wcReplyTarget.n)}: ${esc(wcReplyTarget.t)} <button class="wcx" onclick="wcCancelReply()">✕</button></div>`}
+function wcCancelReply(){wcReplyTarget=null;const b1=$('#wcreplybar'),b2=$('#wcminireplybar');if(b1)b1.innerHTML='';if(b2)b2.innerHTML=''}
+function wcPatch(){
+ if(pg==='home'){const e=$('#wcminilist');if(e){e.innerHTML=WC.list.slice(-6).map(m=>wcMsgRow(m,true)).join('')||'<div class="mut" style="padding:10px;text-align:center">ยังไม่มีข้อความ เริ่มคุยกันเลย!</div>'}
+  const p=$('#wcminipin');if(p)p.innerHTML=wcPinnedHTML()}
+ if(pg==='worldchat'){const e=$('#wcfulllist');if(e){const nb=e.scrollTop+e.clientHeight>=e.scrollHeight-60;e.innerHTML=WC.list.slice(-120).map(m=>wcMsgRow(m,false)).join('')||'<div class="mut" style="padding:14px;text-align:center">ยังไม่มีข้อความ เริ่มคุยกันเลย!</div>';if(nb)e.scrollTop=e.scrollHeight}
+  const p=$('#wcpinned');if(p)p.innerHTML=wcPinnedHTML()}}
+async function wcDoSend(inputId){
+ if(!WCCFG.enabled)return;
+ const i=$('#'+inputId);if(!i)return;const t=i.value.trim().slice(0,300);if(!t)return;
+ if(isBanned()){say('บัญชีนี้ถูกระงับอยู่ ส่งข้อความไม่ได้');return}
+ if(isChatBanned()){say('คุณถูกแบนไม่ให้ส่งข้อความในแชทโลก'+(S.chatBan.perm?' (ถาวร)':' (ถึง '+new Date(S.chatBan.until).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})+')'));return}
+ if(wcBanned(t)){say('ข้อความนี้มีคำที่ไม่อนุญาตให้พิมพ์ ส่งไม่ได้');return}
+ const now=Date.now();if(now-(WC.last||0)<2500){say('พิมพ์เร็วไปหน่อย ช้าลงนิดนึงนะ');return}WC.last=now;
+ const payload={u:uid,n:((S.prof&&S.prof.name)||pName(uid,{})).slice(0,40),t,ts:firebase.database.ServerValue.TIMESTAMP};
+ if(isAdmin)payload.isAdmin=true;
+ if(S.wcColT&&S.wcCol){payload.colT=S.wcColT;payload.col=S.wcCol}
+ if(wcReplyTarget)payload.replyTo=wcReplyTarget;
+ const prevVal=i.value;i.value='';wcReplyTarget=null;wcCancelReply();
+ try{await db.ref('worldChat').push(payload)}catch(e){say('ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "worldChat")');i.value=prevVal}}
+function wcTapRow(mid,senderUid){if(isAdmin){wcModMenu(mid,senderUid)}else{openUser(senderUid)}}
+function wcViewImg(mid){const m=WC.list.find(x=>x.id===mid);if(m&&m.img)dlgH('<img src="'+m.img+'" style="width:100%;border-radius:10px">','ปิด')}
+// ---------- แชทโลก: เมนูจัดการ (ลอยขึ้นมาตรงจุดที่กด ไม่ต้องไปหน้าแอดมิน) ----------
+function wcModMenu(mid,targetUid){
+ const m=WC.list.find(x=>x.id===mid);if(!m)return;
+ const r=leaderboard.find(x=>x.uid===targetUid)||{};
+ const nm=esc(m.n||pName(targetUid,r));
+ const self=targetUid===uid;
+ const btn=(fn,e,t,danger)=>`<button class="menu" style="width:100%;flex-direction:row;align-items:center;gap:12px;margin-top:8px${danger?';color:#d32f2f':''}" onclick="${fn}"><span class="em">${e}</span><b>${t}</b></button>`;
+ const h=`<b style="font-size:17px">จัดการข้อความ</b><div class="mut" style="margin-top:4px">${nm}${m.t?': '+esc((m.t||'').slice(0,80)):''}</div>`
+  +btn("wcReplyTo('"+mid+"')",'↩️','ตอบกลับ')
+  +(m.pin?btn("wcUnpin('"+mid+"')",'📌','ยกเลิกปักหมุด'):btn("wcPin('"+mid+"')",'📌','ปักหมุดข้อความนี้'))
+  +btn("wcDelete('"+mid+"')",'🗑️','ลบข้อความนี้',true)
+  +(self?'':btn("wcMute('"+targetUid+"','temp')",'⏱️','แบนไม่ให้พิมพ์ชั่วคราว',true))
+  +(self?'':btn("wcMute('"+targetUid+"','perm')",'⛔','แบนไม่ให้พิมพ์ถาวร',true))
+  +(self?'':btn("wcUnmute('"+targetUid+"')",'✅','ปลดแบนการพิมพ์'))
+  +btn('wcManageBannedWords()','🚫','จัดการคำต้องห้าม (รวมทุกคน)')
+  +btn("openUser('"+targetUid+"')",'👤','ดูโปรไฟล์ผู้เล่นนี้');
+ dlgH(h,'ปิด');
+}
+async function wcDelete(mid){$('#dlg').innerHTML='';if(!(await dlg('ลบข้อความนี้?','ลบ')))return;try{await db.ref('worldChat/'+mid).remove()}catch(e){say('ลบไม่สำเร็จ')}}
+async function wcPin(mid){$('#dlg').innerHTML='';try{const old=WC.list.filter(x=>x.pin&&x.id!==mid);for(const o of old)await db.ref('worldChat/'+o.id+'/pin').remove();await db.ref('worldChat/'+mid+'/pin').set(true)}catch(e){say('ปักหมุดไม่สำเร็จ')}}
+async function wcUnpin(mid){try{await db.ref('worldChat/'+mid+'/pin').remove()}catch(e){say('ไม่สำเร็จ')}if($('#dlg'))$('#dlg').innerHTML=''}
+function wcReplyTo(mid){$('#dlg').innerHTML='';const m=WC.list.find(x=>x.id===mid);if(!m)return;wcReplyTarget={mid,n:m.n,t:(m.t||'').slice(0,60)};const b1=$('#wcreplybar'),b2=$('#wcminireplybar');if(b1)b1.innerHTML=wcReplyBarHTML();if(b2)b2.innerHTML=wcReplyBarHTML();const inp=$('#wcfullinput')||$('#wcinput');if(inp)inp.focus()}
+async function wcMute(targetUid,type){
+ $('#dlg').innerHTML='';
+ if(targetUid===uid){say('แบนตัวเองไม่ได้');return}
+ if(type==='temp'){
+  const v=await dlgF('<b style="font-size:17px">แบนไม่ให้พิมพ์ชั่วคราว (แชทโลก)</b><div class="mut" style="margin:8px 0 4px">ระยะเวลา</div><div class="row" style="gap:8px"><input id="wcbnN" type="number" class="inp" style="margin:0" value="7" min="1" max="3650"><select id="wcbnU" class="inp" style="margin:0"><option value="d">วัน</option><option value="m">เดือน</option></select></div><div class="mut" style="margin-top:10px">เหตุผล</div><textarea id="wcbnR" class="inp" rows="2" maxlength="200" placeholder="เหตุผล/หมายเหตุ"></textarea>','แบน','ยกเลิก',()=>({n:Math.round(+$('#wcbnN').value||0),unit:$('#wcbnU').value,reason:($('#wcbnR').value||'').trim()}));
+  if(!v)return;if(!(v.n>=1&&v.n<=3650)){say('ใส่ระยะเวลา 1–3650');return}if(!v.reason){say('กรอกเหตุผล');return}
+  const now=Date.now();const d=new Date(now);if(v.unit==='m')d.setMonth(d.getMonth()+v.n);else d.setDate(d.getDate()+v.n);const until=d.getTime(),len=v.n+(v.unit==='m'?' เดือน':' วัน');
+  try{const ok=await adminPatch(targetUid,o=>{o.chatBan={perm:false,until,reason:v.reason,at:now,len}});say(ok?'แบนแชทโลกแล้ว ('+len+')':'ไม่พบผู้เล่นคนนี้')}catch(e){say('ผิดพลาด')}
+ }else{
+  const reason=await dlgF('<b style="font-size:17px">แบนไม่ให้พิมพ์ถาวร (แชทโลก)</b><div class="mut" style="margin:8px 0 4px">เหตุผล</div><textarea id="wcbnR2" class="inp" rows="2" maxlength="200" placeholder="เหตุผล/หมายเหตุ"></textarea>','แบนถาวร','ยกเลิก',()=>($('#wcbnR2').value||'').trim());
+  if(reason===null)return;if(!reason){say('กรอกเหตุผล');return}
+  try{const ok=await adminPatch(targetUid,o=>{o.chatBan={perm:true,reason,at:Date.now(),len:'ถาวร'}});say(ok?'แบนแชทโลกถาวรแล้ว':'ไม่พบผู้เล่นคนนี้')}catch(e){say('ผิดพลาด')}
+ }}
+async function wcUnmute(targetUid){$('#dlg').innerHTML='';try{const ok=await adminPatch(targetUid,o=>{o.chatBan=null});say(ok?'ปลดแบนการพิมพ์ในแชทโลกแล้ว':'ไม่พบผู้เล่นคนนี้')}catch(e){say('ผิดพลาด')}}
+function wcManageBannedWords(){$('#dlg').innerHTML='';
+ dlgF('<b style="font-size:17px">คำต้องห้ามในแชทโลก</b><div class="mut" style="margin:8px 0 6px">พิมพ์ไม่ได้ทุกคน — บรรทัดละ 1 คำ</div><textarea id="wcbwta2" class="inp" rows="6">'+esc((WCCFG.bannedWords||[]).join('\n'))+'</textarea>','บันทึก','ยกเลิก',()=>($('#wcbwta2').value||''))
+  .then(v=>{if(v===null)return;const words=v.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);db.ref('settings/worldChat/bannedWords').set(words).then(()=>say('บันทึกคำต้องห้ามแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))})}
+// ---------- แชทโลก: สีข้อความ (ฟรี/พิเศษ) + ปลดล็อกด้วยเงินจริง ----------
+function wcSetPlainColor(hex){S.wcColT='p';S.wcCol=hex;save();say('ตั้งสีข้อความแล้ว (ใช้กับข้อความถัดไปที่พิมพ์)')}
+function wcPickSpecial(id){if(!wcColorUnlocked()){$('#dlg').innerHTML='';wcOpenColorUnlock();return}S.wcColT='s';S.wcCol=id;save();say('ตั้งสีข้อความพิเศษแล้ว (ใช้กับข้อความถัดไปที่พิมพ์)')}
+function wcClearColor(){S.wcColT=null;S.wcCol=null;save();$('#dlg').innerHTML=''}
+function wcOpenColorPicker(){
+ const plain=WC_PLAIN_COLORS.map(c=>`<button class="wcsw" style="background:${c}" onclick="wcSetPlainColor('${c}')"></button>`).join('');
+ const special=WC_SPECIAL_COLORS.map(c=>`<button class="btn" style="margin-top:6px;width:100%" onclick="wcPickSpecial('${c.id}')"><span class="wctxt-${c.id}">${c.label}</span></button>`).join('');
+ dlgH(`<b style="font-size:17px">🎨 สีข้อความแชทโลก</b>
+  <div class="mut" style="margin:8px 0 4px">สีทั่วไป (ฟรี)</div>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${plain}<input type="color" id="wccustom" class="wcsw" style="padding:0;border:1px solid var(--line)" onchange="wcSetPlainColor(this.value)" value="#e8edf0"></div>
+  <div class="mut" style="margin-top:14px">สีเคลื่อนไหวพิเศษ ${wcColorUnlocked()?'(ปลดล็อกแล้ว)':'(ต้องปลดล็อกด้วยเงินจริง '+fmt(WCCFG.colorPrice)+' บาท)'}</div>
+  ${special}`,'ปิด');
+ setTimeout(()=>{const x=$('#dlg');if(x)x.insertAdjacentHTML('beforeend','<button class="btn" style="width:calc(100% - 36px);margin:0 18px 14px" onclick="wcClearColor()">ใช้สีปกติ (ไม่ระบุสี)</button>')},0);
+}
+function wcOpenColorUnlock(){
+ dlgH(`<b style="font-size:17px">🎨 ปลดล็อกสีข้อความพิเศษ</b>
+  <div class="mut" style="margin-top:6px">ปลดล็อกถาวร ใช้สีเคลื่อนไหวพิเศษได้ทุกสีในแชทโลก ชำระเงินจริงเท่านั้น</div>
+  <div class="mut" style="margin-top:10px">โอน <b>${fmt(WCCFG.colorPrice)} บาท</b> ตามคิวอาร์โค้ดด้านล่าง แล้วแนบสลิปส่งให้แอดมินตรวจสอบ</div>
+  ${qrImage?`<img src="${qrImage}" style="width:100%;max-width:280px;display:block;margin:12px auto;border-radius:14px">`:'<div class="mut" style="margin-top:10px">แอดมินยังไม่ได้แนบคิวอาร์โค้ด — รอแอดมินอัปโหลดก่อน</div>'}
+  <label class="mut" style="display:block;margin-top:10px">แนบสลิปการโอนเงิน</label><input id="wccolorslip" type="file" accept="image/png,image/jpeg,image/webp" class="inp">
+  <div class="mut" id="wccolorst" style="margin-top:8px"></div>
+  <button class="btn gold" id="wccolorbtn" style="width:100%;margin-top:6px" onclick="wcSubmitColorReq()">ส่งสลิปให้ตรวจสอบ</button>`,'ปิด');
+}
+async function wcSubmitColorReq(){
+ const st=$('#wccolorst'),bt=$('#wccolorbtn'),finp=$('#wccolorslip'),f=finp&&finp.files[0];
+ if(!f){if(st)st.textContent='แนบสลิปก่อน';return}
+ if(f.size>2*1048576){if(st)st.textContent='ไฟล์สลิปเกิน 2MB';return}
+ if(bt)bt.disabled=true;if(st)st.textContent='กำลังส่ง...';
+ try{
+  const slip=await readB64Slip(f);
+  const id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  await db.ref('wcColorReq/'+uid+'/'+id).set({uid,email:(user&&user.email)||'',baht:WCCFG.colorPrice,slip,status:'pending',ts:firebase.database.ServerValue.TIMESTAMP});
+  if(st)st.textContent='✅ ส่งแล้ว รอแอดมินตรวจสอบ';
+  setTimeout(()=>{const d=$('#dlg');if(d)d.innerHTML=''},900);
+ }catch(e){if(bt)bt.disabled=false;if(st)st.textContent='ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "wcColorReq")'}}
+let wcColorReqList=[],wcColorReqRefOff=null,myWcColorReq=[],myWcColorReqRefOff=null;
+function attachWcColorReqAll(){wcColorReqRefOff=db.ref('wcColorReq');wcColorReqRefOff.on('value',snap=>{const v=snap.val()||{};const list=[];Object.keys(v).forEach(u=>Object.keys(v[u]).forEach(id=>list.push(Object.assign({uid:u,id},v[u][id]))));wcColorReqList=list.sort((a,b)=>(b.ts||0)-(a.ts||0));if(pg==='admin'&&adminTab==='wchat'){const e=$('#wcreqlist');if(e)e.innerHTML=wcColorReqAdminListHTML()}},()=>{})}
+function attachMyWcColorReq(){myWcColorReqRefOff=db.ref('wcColorReq/'+uid);myWcColorReqRefOff.on('value',snap=>{const v=snap.val()||{};myWcColorReq=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(b.ts||0)-(a.ts||0));wcCreditApproved()},()=>{})}
+async function wcCreditApproved(){if(!S||!uid)return;
+ for(const t of myWcColorReq.slice()){if(t.status!=='approved'||t.credited)continue;
+  try{const r=await db.ref('wcColorReq/'+uid+'/'+t.id+'/credited').transaction(c=>c?undefined:true);
+   if(r&&r.committed){S.wcColorUnlocked=true;addLog(S,'ปลดล็อกสีข้อความพิเศษ (แชทโลก)',0,'premium');save();say('🎉 ปลดล็อกสีข้อความพิเศษในแชทโลกแล้ว! กลับไปที่แชทโลกแล้วเลือกสีได้เลย')}
+  }catch(e){}}}
+function wcViewSlip(uid2,id){const t=wcColorReqList.find(x=>x.uid===uid2&&x.id===id);if(t&&t.slip)dlgH('<img src="'+t.slip+'" style="width:100%;border-radius:10px">','ปิด')}
+async function approveWcColorReq(uid2,id){const t=wcColorReqList.find(x=>x.uid===uid2&&x.id===id);if(!t)return;
+ if(!(await dlg('ยืนยันอนุมัติให้ '+(t.email||uid2)+' ปลดล็อกสีข้อความพิเศษ (แชทโลก) ?','อนุมัติ')))return;
+ try{await db.ref('wcColorReq/'+uid2+'/'+id+'/status').set('approved');await db.ref('wcColorReq/'+uid2+'/'+id+'/reviewedAt').set(firebase.database.ServerValue.TIMESTAMP);say('อนุมัติแล้ว ✅')}
+ catch(e){say('ผิดพลาด: '+((e&&e.code)||'ลองใหม่'))}}
+async function rejectWcColorReq(uid2,id){const t=wcColorReqList.find(x=>x.uid===uid2&&x.id===id);if(!t)return;
+ if(!(await dlg('ปฏิเสธคำขอนี้?','ปฏิเสธ')))return;
+ try{await db.ref('wcColorReq/'+uid2+'/'+id+'/status').set('rejected');await db.ref('wcColorReq/'+uid2+'/'+id+'/note').set('หลักฐานไม่ชัดเจน กรุณาติดต่อแอดมิน');await db.ref('wcColorReq/'+uid2+'/'+id+'/reviewedAt').set(firebase.database.ServerValue.TIMESTAMP)}
+ catch(e){say('ผิดพลาด: '+((e&&e.code)||'ลองใหม่'))}}
+function wcColorReqAdminListHTML(){const pend=wcColorReqList.filter(t=>t.status==='pending'),done=wcColorReqList.filter(t=>t.status!=='pending');
+ const row=t=>`<div class="card"><div class="row"><b class="n">🎨 ปลดล็อกสีพิเศษ · ${fmt(t.baht)} บาท</b>${stChip(t.status)}</div>
+  <div class="mut" style="margin-top:4px">${esc(t.email||'')} · ${t.ts?new Date(t.ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):''}</div>
+  ${t.slip?`<img src="${t.slip}" style="max-width:180px;border-radius:10px;margin-top:8px" onclick="wcViewSlip('${t.uid}','${t.id}')">`:''}
+  ${t.status==='pending'?`<div class="row" style="margin-top:10px;gap:8px"><button class="btn gold" onclick="approveWcColorReq('${t.uid}','${t.id}')">✅ อนุมัติ</button><button class="btn" style="color:#d32f2f" onclick="rejectWcColorReq('${t.uid}','${t.id}')">❌ ปฏิเสธ</button></div>`
+  :t.note?`<div class="mut" style="margin-top:6px">หมายเหตุ: ${esc(t.note)}</div>`:''}</div>`;
+ return (pend.length?'<div class="mut" style="margin:8px 4px 0">⏳ รอตรวจสอบ ('+pend.length+')</div>'+pend.map(row).join(''):'<div class="card"><div class="mut">ไม่มีรายการรอตรวจสอบ</div></div>')
+  +(done.length?'<div class="mut" style="margin:14px 4px 0">ประวัติที่ตรวจแล้ว</div>'+done.slice(0,20).map(row).join(''):'')}
+// ---------- แชทโลก: รูปภาพ (เฉพาะ SVIP) ----------
+function wcResizeImg(f){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const mw=640,k=Math.min(1,mw/im.width);const w=Math.round(im.width*k),h=Math.round(im.height*k);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
+async function wcPickImage(input){
+ const f=input.files[0];input.value='';if(!f)return;
+ if(!isSvipTier()){say('เฉพาะ SVIP เท่านั้นที่ส่งรูปภาพในแชทโลกได้');return}
+ if(isBanned()){say('บัญชีนี้ถูกระงับอยู่ ส่งข้อความไม่ได้');return}
+ if(isChatBanned()){say('คุณถูกแบนไม่ให้ส่งข้อความในแชทโลก');return}
+ if(f.size>8*1048576){say('ไฟล์รูปใหญ่เกิน 8MB');return}
+ try{
+  const img=await wcResizeImg(f);
+  const payload={u:uid,n:((S.prof&&S.prof.name)||pName(uid,{})).slice(0,40),img,ts:firebase.database.ServerValue.TIMESTAMP};
+  if(isAdmin)payload.isAdmin=true;
+  if(wcReplyTarget){payload.replyTo=wcReplyTarget;wcReplyTarget=null;wcCancelReply()}
+  await db.ref('worldChat').push(payload);
+ }catch(e){say('ส่งรูปไม่สำเร็จ')}}
+// ---------- แชทโลก: หน้าตา (การ์ดย่อหน้าหลัก + หน้าเต็ม) ----------
+function wcInputRowHTML(inputId){
+ if(isBanned())return '<div class="mut" style="text-align:center;margin-top:8px">บัญชีนี้ถูกระงับอยู่</div>';
+ if(isChatBanned())return `<div class="mut" style="text-align:center;margin-top:8px;color:#ef4444">คุณถูกแบนไม่ให้พิมพ์ในแชทโลก${S.chatBan.perm?' (ถาวร)':''}</div>`;
+ return `<div class="row" style="margin-top:8px;gap:6px">
+  <button class="btn" style="flex:none;padding:8px 10px" onclick="wcOpenColorPicker()">🎨</button>
+  ${isSvipTier()?`<label class="btn" style="flex:none;padding:8px 10px;margin:0">📷<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="wcPickImage(this)"></label>`:''}
+  <input id="${inputId}" class="inp" style="margin:0" maxlength="300" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter')wcDoSend('${inputId}')">
+  <button class="btn pri" style="flex:none" onclick="wcDoSend('${inputId}')">ส่ง</button>
+ </div>`}
+function worldChatMiniHTML(){
+ if(!WCCFG.enabled)return '';
+ return `<div class="card" style="margin-top:0;padding-bottom:12px">
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <b class="n">🌐 แชทโลก</b>
+   <button class="btn" style="padding:6px 12px" onclick="go('worldchat')">เปิดแบบเต็ม ⤢</button>
+  </div>
+  <div id="wcminipin">${wcPinnedHTML()}</div>
+  <div id="wcminilist" class="wclist mini">${WC.list.slice(-6).map(m=>wcMsgRow(m,true)).join('')||'<div class="mut" style="padding:10px;text-align:center">ยังไม่มีข้อความ เริ่มคุยกันเลย!</div>'}</div>
+  <div id="wcminireplybar">${wcReplyBarHTML()}</div>
+  ${wcInputRowHTML('wcinput')}
+ </div>`}
+function vWorldChat(){
+ if(!WCCFG.enabled)return '<div class="card"><div class="mut">ไม่พบหน้านี้</div></div>';
+ setTimeout(()=>{const e=$('#wcfulllist');if(e)e.scrollTop=e.scrollHeight},0);
+ return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('home')">← กลับ</button>
+  <div style="margin-top:8px"><b class="n">🌐 แชทโลก</b><div class="mut">พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์</div></div></div>
+  <div class="card wcfullcard">
+   <div id="wcpinned">${wcPinnedHTML()}</div>
+   <div id="wcfulllist" class="wclist full">${WC.list.slice(-120).map(m=>wcMsgRow(m,false)).join('')||'<div class="mut" style="padding:14px;text-align:center">ยังไม่มีข้อความ เริ่มคุยกันเลย!</div>'}</div>
+   <div id="wcreplybar">${wcReplyBarHTML()}</div>
+   ${wcInputRowHTML('wcfullinput')}
+  </div>`}
+// ---------- แชทโลก: ตั้งค่าแอดมิน (หน้าแอดมินหลังบ้าน — นอกเหนือจากเมนูลอยในหน้าแชท) ----------
+function wcAdminSetEnabled(v){db.ref('settings/worldChat/enabled').set(v==='1').catch(()=>say('บันทึกไม่สำเร็จ'))}
+function wcAdminSetPrice(v){const n=Math.max(1,Math.round(+v||1));db.ref('settings/worldChat/colorPrice').set(n).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function wcSaveBannedWordsFrom(id){const el=$('#'+id);if(!el)return;const words=el.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,200);db.ref('settings/worldChat/bannedWords').set(words).then(()=>say('บันทึกแล้ว')).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function vAdminWChat(){
+ return `<div class="card" style="margin-top:0;${WCCFG.enabled?'':'border-color:#ef4444'}"><b class="n">🌐 ตั้งค่าแชทโลก</b>
+  <div class="gcg" style="margin-top:10px"><label class="gcl" style="grid-column:1/-1"><span>เปิด/ปิดระบบแชทโลกทั้งระบบ</span><select class="inp" onchange="wcAdminSetEnabled(this.value)"><option value="1" ${WCCFG.enabled?'selected':''}>🟢 เปิดใช้งาน</option><option value="0" ${WCCFG.enabled?'':'selected'}>🔴 ปิดใช้งาน (ซ่อนจากผู้เล่นทั้งหมดทันที)</option></select></label>
+  <label class="gcl"><span>ราคาปลดล็อกสีพิเศษ (บาท)</span><input class="inp" type="number" min="1" value="${WCCFG.colorPrice}" onchange="wcAdminSetPrice(this.value)"></label></div>
+  ${WCCFG.enabled?'':'<div class="mut" style="margin-top:6px;color:#ef4444">ปิดอยู่ตอนนี้ ผู้เล่นมองไม่เห็นแชทโลกเลยไม่ว่าจุดไหน</div>'}
+  <div class="mut" style="margin-top:14px">คำต้องห้าม (พิมพ์ไม่ได้ในแชทโลก) — คั่นด้วยการขึ้นบรรทัดใหม่</div>
+  <textarea class="inp" id="wcbwta" rows="4" style="margin-top:6px">${esc((WCCFG.bannedWords||[]).join('\n'))}</textarea>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="wcSaveBannedWordsFrom('wcbwta')">บันทึกคำต้องห้าม</button></div>
+ <div class="card"><b class="n">🎨 คำขอปลดล็อกสีพิเศษ (สลิปโอนเงิน)</b><div id="wcreqlist" style="margin-top:8px">${wcColorReqAdminListHTML()}</div></div>`}
+const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat};
 function R(){applyTheme();head();$('#v').innerHTML=pg==='login'?vLogin():userDocPending?vLoadingDoc():isRemoved()?vRemoved():isBanned()?vBan():sysMaint()?vMaint():sysNoticeH()+V[pg]();if(pg!=='login')oidR();setTimeout(checkNick,500);setTimeout(checkWhatsNew,650);setTimeout(checkAnnPopup,1300);if(pg==='home')setTimeout(hwPop,2000);if(pg==='profile'){loadMyBgVideo();setTimeout(tryPlayCoverVideo,60)}if(pg==='user')setTimeout(tryPlayCoverVideo,60);if(pg==='live'&&liveStage==='watch')setTimeout(liveWatchAttachVideo,60);if(pg==='topup')loadMyStorageUsed();if(pg==='login'&&authStage==='otp')setTimeout(otpStartTick,30);if(pg==='rank'&&rankTab==='rp')setTimeout(rankCountdownStartTick,30);if(pg==='home'||pg==='lotto')setTimeout(lottoCountdownStartTick,30);hxhHomeBgSync();hxhMoreBgSync();hxhGlobalBgSync();hxhVeilSync();document.documentElement.classList.toggle('hxhImmersive',hxhUi());hxhSongSync();defBgSync();hxhLoginBgSync()}
 setInterval(()=>{if(!S||document.visibilityState!=='visible')return;const wb=isBanned();roll();if(wb&&!isBanned()){R();return}if(wb){const e=$('#bnrem');if(e)e.innerHTML='<b>'+banRemain(S.ban)+'</b>';return}S.on++;S.life=(S.life||0)+1;bpEvt('sec');if(pg==='missions'&&missionsTab==='bpm'&&S.on%5===0&&!document.querySelector('#dlg .ov'))R();{const e=$('#onl');if(e)e.textContent='ออนไลน์วันนี้ '+mm(S.on)}
  let re=false;if(run){const m=M.find(x=>x.id===run.id);run.el++;if(run.el>=m.s)re=true;
@@ -5669,7 +5905,7 @@ function boot(){try{
    uid=u.uid;isAdmin=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();if(isAdmin){try{localStorage.setItem(HXH_HINT_KEY,'1')}catch(e){}}
    if(attachedUid===uid){ready=true;return} // auth SDK just re-validated the same session (token refresh, tab refocus, etc.) — nothing actually changed, so don't touch the screen at all
    attachedUid=uid;
-   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
+   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachMyWcColorReq();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
  }catch(e){$('#v').innerHTML='<div class="card" style="margin-top:0"><b class="n">เชื่อมต่อ Firebase ไม่สำเร็จ</b><div class="mut" style="margin-top:6px">'+esc((e&&e.message)||'')+'</div></div>'}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 boot();
