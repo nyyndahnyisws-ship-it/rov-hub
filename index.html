@@ -134,6 +134,11 @@
 @keyframes wcRainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes wcBloodGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(122,0,0,.35))}50%{filter:drop-shadow(0 0 9px rgba(255,23,68,.95)) drop-shadow(0 0 16px rgba(0,0,0,.75))}}
+.pycode{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre;margin-top:6px}
+.pyedit{width:100%;min-height:160px;margin-top:8px;background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;resize:vertical;box-sizing:border-box}
+.pyout{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-top:6px;border:1px solid var(--line)}
+.pyout.ok{border-color:#16a34a}
+.pyout.bad{border-color:#ef4444}
 .pth-fantasy{--card:#131a30;--ink:#f3e9d2;--mut:#a79fc9;--line:#2a3360;--gr:#182140;--pri:#7c5cff;--gold:#e8b64c;--bg:#070a16;margin-top:10px;padding:10px;border-radius:26px;color:#f3e9d2;border:1px solid #3c63d8;background:linear-gradient(rgba(7,10,22,.84),rgba(7,10,22,.92)),var(--imgbn) center/cover;box-shadow:0 0 24px rgba(70,120,255,.5)}.pth-fantasy .card{background:rgba(19,26,48,.88);color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn{background:#10162e;color:#f3e9d2;border-color:#2a3360}.pth-fantasy .btn.pri{background:linear-gradient(135deg,#4a7bff,#7c5cff);color:#fff;border:0}.pth-fantasy .avs{box-shadow:0 0 0 2px #e8b64c,0 0 14px rgba(124,92,255,.7)}.pth-fantasy .pcover:not([style*="url"]){background-image:var(--imgbn)}.pth-fantasy .chip{background:#16331f;color:#7be38b}
 .pthtag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:linear-gradient(135deg,#1a1240,#3a1f6b);border:1px solid #e8b64c;color:#f3e9d2;font-weight:700;font-size:12px}.pthtag img{width:22px;height:22px;border-radius:7px}
 .rklist{max-width:560px;margin:0 auto}.plwrap{display:flex;align-items:center;gap:6px;margin:12px 0 0;cursor:pointer;padding:0 0 0 14px}.plrk{flex:none;width:34px;text-align:center;font-size:15px}.plrow{position:relative;flex:1;min-width:0;container-type:inline-size;border:0;outline:0}.plrow .plbg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;filter:drop-shadow(0 3px 7px rgba(0,0,0,.3))}.plc{position:absolute;left:19%;right:13%;top:18%;bottom:18%;display:flex;align-items:center;gap:6px;color:#fff;text-shadow:0 1px 4px #000;min-width:0;font-size:12px;font-size:clamp(11px,3.7cqw,17px)}.pav{position:relative;flex:none;display:grid}.plc .rk{position:absolute;left:-6px;bottom:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:99px;background:rgba(10,12,28,.92);border:1px solid #e8b64c;color:#fff;font-size:.72em;display:grid;place-items:center;text-shadow:none;line-height:1}.plc .avs{flex:none;width:clamp(30px,10.5cqw,54px)!important;height:clamp(30px,10.5cqw,54px)!important;font-size:18px!important}.plm{flex:1;min-width:0;display:grid;gap:3px;text-align:center;justify-items:center}.pln1{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%}.pln1 .n{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.15em}.pln1 .chip,.pln2 .ttl{font-size:.8em;padding:0 6px;line-height:1.5;flex:none;text-shadow:none}.pln1 .vipi{height:1.45em!important;width:auto;flex:none}.plv{flex:none;min-width:3.6em;text-align:center;font-weight:800;color:#ffe08a;font-size:1.15em;white-space:nowrap;line-height:1.15}.plv small{display:block;font-size:.72em;font-weight:500;color:#fff;opacity:.85}.pln2 .ttl{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plc{gap:8px}
@@ -1945,8 +1950,8 @@ function rankValHTML(r){const ri=rankInfo(r.rankMajor||0,r.rankDiv||0,r.rankStar
 // ---------- nav / pages ----------
 const HWNI={home:'nhome',missions:'ntarget',lib:'nbook',rank:'ntrophy',more:'nmenu'};
 const NAV=[['home','🏠','หน้าหลัก'],['missions','🎯','ภารกิจ'],['lib','📚','คลัง'],['rank','🏆','อันดับ'],['more','☰','เพิ่มเติม']];
-const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์']};
-const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',live:'more',worldchat:'more'}[pg]||pg)===k;
+const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์'],pycourse:['เรียนเขียนโค้ด Python','บทเรียน + ลองเขียนโค้ดเอง + เช็คผลลัพธ์จริง'],pylesson:['บทเรียน Python','อ่าน ลองเขียน รันโค้ด แล้วเช็คคำตอบ']};
+const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',live:'more',worldchat:'more',pycourse:'more',pylesson:'more'}[pg]||pg)===k;
 function go(k){if(k!=='chat')stopChat();if(pg==='live'&&k!=='live')liveTeardown();if(pg==='photos'&&k!=='photos')phDetach();pg=k;cur=null;if(k==='shop'&&!S.shopSeen){S.shopSeen=true;save()}R();window.scrollTo(0,0)}
 function openC(id){const c0=content.find(x=>x.id===id);if(c0&&c0.type==='video'){openVF(id);return}cur=id;pg='view';R();window.scrollTo(0,0)}
 function claimC(id){const c=content.find(x=>x.id===id);if(!c||S.seen[id])return;S.seen[id]=true;bpEvt('content');add(c.pts,(tn(c.type)||'เนื้อหา')+': '+c.title);R()}
@@ -2214,6 +2219,7 @@ function vMoreH(){const rows=[['daily','เช็กอินและภาร�
  +(isAdmin||hxhLaunched()?`<button class="mrow" onclick="go('hxhgacha')"><span class="mi" style="display:grid;place-items:center;font-size:30px">⛓️</span><b>ล่าชิ้นส่วนโซ่นักล่า${isAdmin&&!hxhLaunched()?' (แอดมิน)':''}</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(LOTTOCFG.enabled?`<button class="mrow c-gold" onclick="go('lotto')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🎱</span><b>ซื้อหวย</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(WCCFG.enabled?`<button class="mrow c-gold" onclick="go('worldchat')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🌐</span><b>แชทโลก</b><span class="mc">${fi2('chev')}</span></button>`:'')
+ +(PYCFG.enabled?`<button class="mrow c-gold" onclick="go('pycourse')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🐍</span><b>เรียนเขียนโค้ด Python</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +`<div class="card hwme" style="margin-top:14px"><div class="row"><div style="min-width:0"><b class="n" style="word-break:break-all">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'}</div></div><button class="btn" onclick="logout()">ออกจากระบบ</button></div></div>`}
 function vMoreF(){if(hwUi())return vMoreH();if(hxhUi())return vMoreX();return vMoreFRaw()}
 function vMoreX(){const av=(S&&S.prof&&S.prof.av)||'';const hero=`<div class="moreheroX"><video class="bgvideo" autoplay loop muted playsinline poster="${HXHMORE.poster}"><source src="${HXHMORE.mp4}" type="video/mp4"></video><img class="bgimg" src="${HXHMORE.hero}">${av?`<img class="avslotX ring" src="${av}">`:''}</div>`+`<img class="hxhMoreImg" src="${HXHMORE.ticker}" alt="">`+`<div class="hxhProfRow"><img class="hxhMoreImg" src="${HXHMORE.profile}" alt=""><b class="hxhProfEmail">${esc((user&&user.email)||'')}</b><span class="hxhProfRole">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'}</span><button class="hxhProfLogout" onclick="logout()" aria-label="ออกจากระบบ"></button></div>`;
@@ -2243,6 +2249,7 @@ function vMoreFRaw(){const it=[['daily','เช็กอินและภาร
  return `<div class="mhero"><img src="${MORE_IMG.hero}" alt="เมนูเพิ่มเติม"></div>`+[['profile','โปรไฟล์ของฉัน','user'],['gacha','ตู้กาชาฮาโลวีน','pump'],['chats','ช่องแชท','mail'],['friends','เพื่อน','star'],['live','ไลฟ์สด','flame','goLive()'],['decor','ของตกแต่ง','gem'],['jump','โดดดึ๋ง รับรางวัลฟรี','cloud'],['photos','โพสต์รูปภาพ','img']].map(([k,t,ic,fn])=>`<button class="mrow c-${hxhRowColor(k)}" onclick="${fn||"go('"+k+"')"}"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2(ic)}</span><b>${t}${k==='chats'?chatBadge():''}</b><span class="mc">${fi2('chev')}</span></button>`).join('')+`<button class="mrow c-gold" onclick="openWhatsNew()"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2('gift')}</span><b>มีอะไรใหม่</b><span class="mc">${fi2('chev')}</span></button>`+`<button class="mrow c-cyan" onclick="openContentRules()"><span class="mi" style="display:grid;place-items:center;font-size:34px;color:#9fc4ff;width:90px">${fi2('bell')}</span><b>กฎการลงเนื้อหา</b><span class="mc">${fi2('chev')}</span></button>`+it.map(([k,t],i)=>{if(k==='admin'&&!isAdmin)return'';return `<button class="mrow c-${hxhRowColor(k)}" onclick="${k==='guide'?'guide(1)':"go('"+k+"')"}"><span class="mi" style="background-image:url(${MORE_IMG.icons[i]})"></span><b>${t}</b><span class="mc">${fi2('chev')}</span></button>`}).join('')+(isAdmin||hxhLaunched()?`<button class="mrow c-purple" onclick="go('hxhgacha')"><span class="mi" style="display:grid;place-items:center;font-size:30px">⛓️</span><b>ล่าชิ้นส่วนโซ่นักล่า${isAdmin&&!hxhLaunched()?' (แอดมิน)':''}</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(LOTTOCFG.enabled?`<button class="mrow c-gold" onclick="go('lotto')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🎱</span><b>ซื้อหวย</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +(WCCFG.enabled?`<button class="mrow c-gold" onclick="go('worldchat')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🌐</span><b>แชทโลก</b><span class="mc">${fi2('chev')}</span></button>`:'')
+ +(PYCFG.enabled?`<button class="mrow c-gold" onclick="go('pycourse')"><span class="mi" style="display:grid;place-items:center;font-size:30px">🐍</span><b>เรียนเขียนโค้ด Python</b><span class="mc">${fi2('chev')}</span></button>`:'')
  +vMoreAcctCard()}
 const HXH_FLOORS_DEF=[
  {cost:19,p:[28.73,28.73,100]},
@@ -2439,7 +2446,7 @@ async function hxhPickCrystal(i){if(S.hxhBusy||!S.hxhCryPending)return;
 }
 function vMore(){if(FX())return vMoreF();const b=(k,e,t)=>`<button class="menu" style="width:100%;flex-direction:row;align-items:center;gap:12px" onclick="${k}"><span class="em">${e}</span><b>${t}</b></button>`;
  return `<div class="card" style="margin-top:0"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน (อีเมลนี้ถูกกำหนดไว้ล่วงหน้า)':'ผู้เล่น'}</div></div></div><button class="btn" onclick="logout()">ออกจากระบบ</button></div></div>
- <div class="card" style="margin-top:0;display:grid;gap:10px">${b("go('profile')",'👤','โปรไฟล์ของฉัน')}${b("goLive()",'🔴','ไลฟ์สด')}${b("go('gacha')",'🎃','ตู้กาชาฮาโลวีน')}${b("go('chats')",'💬','ช่องแชท'+chatBadge())}${b("go('friends')",'🤝','เพื่อน')}${b("go('settings')",'⚙️','ตั้งค่า / คลังธีม UI')}${b("go('bp')",'🎫','เวอร์พาส')}${b("go('redeem')",'🎟️','แลกคูปอง')}${b("go('redeemcode')",'🎁','กรอกโค้ดรับของรางวัล')}${b("go('shop')",'🛒','ร้านค้า (เหรียญทอง)')}${b("go('decor')",'✨','ของตกแต่ง')}${b("go('jump')",'🪂','โดดดึ๋ง รับรางวัลฟรี')}${isAdmin||hxhLaunched()?b("go('hxhgacha')",'⛓️','ล่าชิ้นส่วนโซ่นักล่า'+(isAdmin&&!hxhLaunched()?' (แอดมิน)':'')):''}${LOTTOCFG.enabled?b("go('lotto')",'🎱','ซื้อหวย'):''}${WCCFG.enabled?b("go('worldchat')",'🌐','แชทโลก'):''}${b("go('photos')",'📸','โพสต์รูปภาพ')}${b("go('topup')",'💎','เติมหยกเขียว')}${b("go('mine')",'🧾','คูปองและประวัติ')}${b("go('contact')",'📬','ติดต่อแอดมิน')}${isAdmin?b("go('admin')",'🛠️','หน้าแอดมิน'):''}${b('openWhatsNew()','🎉','มีอะไรใหม่')}${b('openContentRules()','📜','กฎการลงเนื้อหา')}${b('guide(1)','❓','วิธีใช้งาน')}</div>`}
+ <div class="card" style="margin-top:0;display:grid;gap:10px">${b("go('profile')",'👤','โปรไฟล์ของฉัน')}${b("goLive()",'🔴','ไลฟ์สด')}${b("go('gacha')",'🎃','ตู้กาชาฮาโลวีน')}${b("go('chats')",'💬','ช่องแชท'+chatBadge())}${b("go('friends')",'🤝','เพื่อน')}${b("go('settings')",'⚙️','ตั้งค่า / คลังธีม UI')}${b("go('bp')",'🎫','เวอร์พาส')}${b("go('redeem')",'🎟️','แลกคูปอง')}${b("go('redeemcode')",'🎁','กรอกโค้ดรับของรางวัล')}${b("go('shop')",'🛒','ร้านค้า (เหรียญทอง)')}${b("go('decor')",'✨','ของตกแต่ง')}${b("go('jump')",'🪂','โดดดึ๋ง รับรางวัลฟรี')}${isAdmin||hxhLaunched()?b("go('hxhgacha')",'⛓️','ล่าชิ้นส่วนโซ่นักล่า'+(isAdmin&&!hxhLaunched()?' (แอดมิน)':'')):''}${LOTTOCFG.enabled?b("go('lotto')",'🎱','ซื้อหวย'):''}${WCCFG.enabled?b("go('worldchat')",'🌐','แชทโลก'):''}${PYCFG.enabled?b("go('pycourse')",'🐍','เรียนเขียนโค้ด Python'):''}${b("go('photos')",'📸','โพสต์รูปภาพ')}${b("go('topup')",'💎','เติมหยกเขียว')}${b("go('mine')",'🧾','คูปองและประวัติ')}${b("go('contact')",'📬','ติดต่อแอดมิน')}${isAdmin?b("go('admin')",'🛠️','หน้าแอดมิน'):''}${b('openWhatsNew()','🎉','มีอะไรใหม่')}${b('openContentRules()','📜','กฎการลงเนื้อหา')}${b('guide(1)','❓','วิธีใช้งาน')}</div>`}
 
 // ---------- contact admin (player side) ----------
 function readB64Img(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
@@ -2977,9 +2984,9 @@ function vAdminLotto(){
 function lottoResultSet(slot,v){const d=lottoResultsGetDraft();d[slot]=String(v).replace(/\D/g,'').slice(0,LOTTO_SLOT_DIGITS[slot]||6)}
 
 function vAdmin(){if(!isAdmin)return '<div class="card"><div class="mut">เฉพาะบัญชีแอดมินเท่านั้น</div></div>';
- const tabs=[['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['wchat','🌐 แชทโลก'],['rankcfg','⚔️ แรงค์'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
+ const tabs=[['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['wchat','🌐 แชทโลก'],['pycourse','🐍 คอร์ส Python'],['rankcfg','⚔️ แรงค์'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
  let h=`<div class="tabs" style="margin:0 0 4px">${tabs.map(([k,l])=>`<button class="tab ${adminTab===k?'on':''}" onclick="adminTab='${k}';R()">${l}</button>`).join('')}</div>`;
- if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='wchat')h+=vAdminWChat();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
+ if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='wchat')h+=vAdminWChat();else if(adminTab==='pycourse')h+=vAdminPyCourse();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
  return h}
 
 // ---------- admin: system settings + stats ----------
@@ -4033,7 +4040,7 @@ function chatUnread(){S&&(S.chatRead=S.chatRead||{});return Object.keys(chatIdx)
 function chatPend(){return Object.keys(chatReqIn).filter(k=>(chatReqIn[k]||{}).st==='p').length}
 function chatBadge(){const n=chatUnread()+chatPend();return n?`<span class="bdg">${n>9?'9+':n}</span>`:''}
 function fabUpdate(){let f=document.getElementById('cfab');if(!f){f=document.createElement('button');f.id='cfab';f.onclick=()=>go('chats');document.body.appendChild(f)}
- const show=!!(S&&uid&&pg!=='login'&&pg!=='chat'&&pg!=='chats'&&pg!=='rank'&&pg!=='missions'&&pg!=='user'&&pg!=='bp'&&pg!=='gacha'&&pg!=='worldchat'&&!isBanned());f.style.display=show?'grid':'none';if(show)f.innerHTML=chI()+chatBadge()}
+ const show=!!(S&&uid&&pg!=='login'&&pg!=='chat'&&pg!=='chats'&&pg!=='rank'&&pg!=='missions'&&pg!=='user'&&pg!=='bp'&&pg!=='gacha'&&pg!=='worldchat'&&pg!=='pycourse'&&pg!=='pylesson'&&!isBanned());f.style.display=show?'grid':'none';if(show)f.innerHTML=chI()+chatBadge()}
 function canOSNotify(){return !!(S&&S.notifOn&&typeof Notification!=='undefined'&&Notification.permission==='granted')}
 let swReg=null;
 function swInit(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
@@ -5180,7 +5187,231 @@ function vAdminWChat(){
   <textarea class="inp" id="wcbwta" rows="4" style="margin-top:6px">${esc((WCCFG.bannedWords||[]).join('\n'))}</textarea>
   <button class="btn" style="width:100%;margin-top:8px" onclick="wcSaveBannedWordsFrom('wcbwta')">บันทึกคำต้องห้าม</button></div>
  <div class="card"><b class="n">🎨 คำขอปลดล็อกสีพิเศษ (สลิปโอนเงิน)</b><div id="wcreqlist" style="margin-top:8px">${wcColorReqAdminListHTML()}</div></div>`}
-const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat};
+
+// ---------- คอร์สเรียนเขียนโค้ด Python (ปลดล็อกด้วยเงินจริงครั้งเดียว แล้วเรียน+ลองเขียน+รันเช็คผลลัพธ์จริงในเกม) ----------
+const PYCFG_DEF={enabled:true,price:799};
+let PYCFG=Object.assign({},PYCFG_DEF),pyCfgRefOff=null;
+function attachPyCfg(){pyCfgRefOff=db.ref('settings/pyCourse');pyCfgRefOff.on('value',snap=>{PYCFG=Object.assign({},PYCFG_DEF,snap.val()||{});if(pg==='more'||pg==='pycourse')R();if(pg==='admin'&&adminTab==='pycourse')R()},()=>{})}
+function pyOwned(){return !!(S&&S.pkPyCourse)}
+
+// บทเรียนทั้งหมด — เช็คคำตอบด้วยการเทียบผลลัพธ์ที่ print() ออกมาจริง (เทียบทีละบรรทัด ตัดช่องว่าง/บรรทัดว่างท้ายทิ้ง)
+const PY_LESSONS=[
+ {id:'l1',title:'1. print() กับข้อความ',
+  explain:'print() คือคำสั่งพื้นฐานที่สุด ใช้แสดงข้อความออกทางหน้าจอ ข้อความ (string) ต้องใส่ในเครื่องหมายคำพูด \' หรือ " เสมอ แต่ละ print() จะขึ้นบรรทัดใหม่ให้อัตโนมัติ',
+  example:'print("สวัสดี ROV")\nprint("ยินดีต้อนรับสู่บทเรียน Python")',
+  task:'เขียนโค้ดให้พิมพ์ข้อความ 2 บรรทัด คือ Hello ROV แล้วก็ Learning Python (ภาษาอังกฤษ สะกดตามนี้เป๊ะๆ ตัวพิมพ์เล็ก-ใหญ่ต้องตรงกัน)',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['Hello ROV','Learning Python']}},
+ {id:'l2',title:'2. ตัวแปรและชนิดข้อมูล',
+  explain:'ตัวแปร (variable) ใช้เก็บค่าไว้ใช้ภายหลัง ตั้งชื่อแล้วตามด้วย = แล้วใส่ค่าที่ต้องการเก็บ เช่น name = "มังกี้" เก็บข้อความ (str), age = 15 เก็บจำนวนเต็ม (int) พิมพ์หลายตัวแปรพร้อมกันได้ด้วย print(ตัวแปร1, ตัวแปร2) ซึ่งจะเว้นวรรคคั่นให้อัตโนมัติ',
+  example:'name = "มังกี้"\nage = 15\nprint(name, age)',
+  task:'สร้างตัวแปรชื่อ hero เก็บค่า "Airi" และตัวแปร power เก็บค่า 99 แล้ว print(hero, power) ออกมา',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['Airi 99']}},
+ {id:'l3',title:'3. การคำนวณและตัวดำเนินการ',
+  explain:'ตัวดำเนินการคำนวณพื้นฐาน: + บวก, - ลบ, * คูณ, / หาร (ได้ทศนิยม), // หารปัดเศษทิ้ง, % หารเอาเศษ, ** ยกกำลัง',
+  example:'print(7 + 3)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)',
+  task:'ให้ print ผลลัพธ์ของ 17 หาร 5 แบบปัดเศษทิ้ง (//) ก่อน แล้ว print ผลลัพธ์ 17 หาร 5 เอาเศษ (%) อีกบรรทัด (ต้องได้ 3 แล้วก็ 2)',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['3','2']}},
+ {id:'l4',title:'4. เงื่อนไข if/else',
+  explain:'if ใช้ตรวจเงื่อนไข ถ้าเป็นจริงจะทำงานในบล็อกนั้น ถ้าไม่ใช้ else ทำแทน เครื่องหมายเทียบ: == เท่ากับ, != ไม่เท่ากับ, >, <, >=, <= ข้อสำคัญ: บรรทัดในบล็อกต้องเยื้อง (indent) ให้ตรงกันเสมอ',
+  example:'score = 80\nif score >= 50:\n    print("ผ่าน")\nelse:\n    print("ไม่ผ่าน")',
+  task:'สร้างตัวแปร jade = 120 แล้วเขียน if ตรวจว่าถ้า jade มากกว่าหรือเท่ากับ 100 ให้พิมพ์ VIP ถ้าไม่ใช่ให้พิมพ์ Normal (ต้องได้ VIP)',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['VIP']}},
+ {id:'l5',title:'5. ลูป for',
+  explain:'for ใช้วนซ้ำ มักใช้คู่กับ range(n) ซึ่งจะไล่ตัวเลข 0 ถึง n-1 เช่น range(3) ได้ 0,1,2 ถ้าอยากเริ่มเลขอื่นใช้ range(start, stop) เช่น range(1,4) ได้ 1,2,3',
+  example:'for i in range(3):\n    print(i)',
+  task:'ใช้ for กับ range พิมพ์เลข 1 ถึง 5 ทีละบรรทัด (ใบ้: range(1,6))',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['1','2','3','4','5']}},
+ {id:'l6',title:'6. ลูป while',
+  explain:'while ใช้วนซ้ำตราบใดที่เงื่อนไขยังเป็นจริง ต้องเปลี่ยนค่าตัวแปรเองในลูปไม่งั้นจะวนไม่หยุด (infinite loop) — ถ้าโค้ดรันนานเกินไประบบจะตัดให้อัตโนมัติ',
+  example:'n = 0\nwhile n < 3:\n    print(n)\n    n = n + 1',
+  task:'เขียน while loop พิมพ์เลข 5 ลงไปถึง 1 (นับถอยหลังทีละบรรทัด)',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['5','4','3','2','1']}},
+ {id:'l7',title:'7. ลิสต์ (list)',
+  explain:'list เก็บหลายค่าไว้ในตัวแปรเดียว เขียนด้วย [ ] คั่นแต่ละค่าด้วยจุลภาค เข้าถึงสมาชิกด้วยตำแหน่ง (index) เริ่มนับที่ 0 และใช้ for วนทุกสมาชิกได้โดยตรง',
+  example:'heroes = ["Airi", "Valhein", "Zuka"]\nprint(heroes[0])\nfor h in heroes:\n    print(h)',
+  task:'สร้างลิสต์ชื่อ nums เก็บค่า 10, 20, 30 แล้วใช้ for พิมพ์สมาชิกทุกตัวออกมาทีละบรรทัด',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['10','20','30']}},
+ {id:'l8',title:'8. ฟังก์ชัน (function)',
+  explain:'function คือชุดคำสั่งที่ตั้งชื่อไว้ใช้ซ้ำได้ ประกาศด้วย def ชื่อฟังก์ชัน(พารามิเตอร์): แล้วเยื้องบรรทัดคำสั่งข้างใน ใช้ return ส่งค่ากลับออกมา เรียกใช้โดยพิมพ์ชื่อฟังก์ชัน() พร้อมวงเล็บ',
+  example:'def greet(name):\n    return "สวัสดี " + name\n\nprint(greet("ROV"))',
+  task:'แก้ฟังก์ชัน double(n) ด้านล่างให้คืนค่า n คูณ 2 (ต้องได้ 8 แล้วก็ 20)',
+  starter:'def double(n):\n    # เติมโค้ดให้คืนค่า n คูณ 2\n    pass\n\nprint(double(4))\nprint(double(10))',
+  check:{type:'lines',expect:['8','20']}},
+ {id:'l9',title:'9. จัดการข้อความ (string)',
+  explain:'string มีคำสั่งช่วยจัดการในตัว เช่น .upper() ทำตัวพิมพ์ใหญ่, .lower() ทำตัวพิมพ์เล็ก, len(ข้อความ) ใช้นับความยาว',
+  example:'s = "rov"\nprint(s.upper())\nprint(len(s))',
+  task:'สร้างตัวแปร s = "python" แล้ว print(s.upper()) และ print(len(s)) คนละบรรทัด (ต้องได้ PYTHON แล้วก็ 6)',
+  starter:'# เขียนโค้ดของคุณตรงนี้\n',
+  check:{type:'lines',expect:['PYTHON','6']}},
+ {id:'l10',title:'10. โจทย์รวบยอด: FizzBuzz',
+  explain:'โจทย์คลาสสิกที่ใช้ทุกอย่างที่เรียนมา: for, if/elif/else และ % กติกา FizzBuzz: ไล่เลข 1 ถึง 15 — ถ้าหารด้วย 3 ลงตัวให้พิมพ์ Fizz, ถ้าหารด้วย 5 ลงตัวให้พิมพ์ Buzz, ถ้าหารด้วยทั้ง 3 และ 5 ลงตัว (คือหารด้วย 15 ลงตัว) ให้พิมพ์ FizzBuzz, นอกนั้นให้พิมพ์ตัวเลขนั้นตามปกติ',
+  example:'# ตัวอย่างการใช้ elif ต่อจาก if\nx = 6\nif x % 2 == 0:\n    print("คู่")\nelif x % 3 == 0:\n    print("หาร 3 ลงตัว")\nelse:\n    print("อื่นๆ")',
+  task:'เขียนโปรแกรม FizzBuzz ตามกติกาด้านบน สำหรับเลข 1 ถึง 15',
+  starter:'for i in range(1, 16):\n    # เติมเงื่อนไข Fizz / Buzz / FizzBuzz ตรงนี้\n    pass',
+  check:{type:'lines',expect:['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz']}},
+];
+
+let pyCur=null,pyRunning=false,pyOutput='',pyLastOk=null,pySkReady=false,pySkLoading=false,pySkErr=false,pySkWaiters=[];
+
+// โหลด Skulpt (ตัวรัน Python จริงในเบราว์เซอร์ ไม่ต้องมีเซิร์ฟเวอร์) แบบขี้เกียจ (lazy) — โหลดครั้งแรกที่ผู้เล่นเปิดหน้าคอร์สเท่านั้น ผู้เล่นที่ไม่ได้ใช้ฟีเจอร์นี้จะไม่ต้องโหลดไลบรารีนี้เลย
+function pyLoadSkulpt(cb){
+ if(pySkReady){cb();return}
+ pySkWaiters.push(cb);
+ if(pySkLoading)return;
+ pySkLoading=true;pySkErr=false;
+ const s1=document.createElement('script');s1.src='https://skulpt.org/js/skulpt.min.js';
+ s1.onload=()=>{
+  const s2=document.createElement('script');s2.src='https://skulpt.org/js/skulpt-stdlib.js';
+  s2.onload=()=>{pySkReady=true;pySkLoading=false;const ws=pySkWaiters;pySkWaiters=[];ws.forEach(f=>{try{f()}catch(e){}})};
+  s2.onerror=()=>{pySkLoading=false;pySkErr=true;const ws=pySkWaiters;pySkWaiters=[];ws.forEach(f=>{try{f()}catch(e){}})};
+  document.head.appendChild(s2);
+ };
+ s1.onerror=()=>{pySkLoading=false;pySkErr=true;const ws=pySkWaiters;pySkWaiters=[];ws.forEach(f=>{try{f()}catch(e){}})};
+ document.head.appendChild(s1);
+}
+function pyOpenLesson(id){if(!pyOwned())return;pyCur=id;pyOutput='';pyLastOk=null;go('pylesson')}
+function pyCode(){S.pyDraft=S.pyDraft||{};const d=S.pyDraft[pyCur];if(d!==undefined)return d;const l=PY_LESSONS.find(x=>x.id===pyCur);return l?l.starter:''}
+function pySetCode(v){S.pyDraft=S.pyDraft||{};S.pyDraft[pyCur]=v;save()}
+function pyCheckOutput(lesson,output){
+ const trimmed=output.replace(/\s+$/,'');
+ const lines=trimmed.length?trimmed.split('\n').map(x=>x.replace(/\r$/,'')):[];
+ const c=lesson.check;
+ if(c.type==='exact')return trimmed===c.expect;
+ if(c.type==='lines')return lines.length===c.expect.length&&lines.every((x,i)=>x===c.expect[i]);
+ if(c.type==='includes')return trimmed.includes(c.expect);
+ return false}
+function pyRun(){
+ const lesson=PY_LESSONS.find(l=>l.id===pyCur);if(!lesson||pyRunning)return;
+ pyRunning=true;pyOutput='';pyLastOk=null;R();
+ pyLoadSkulpt(()=>{
+  if(pySkErr){pyRunning=false;pyOutput='โหลดตัวรันโค้ดไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง';R();return}
+  let out='';
+  try{
+   Sk.configure({output:t=>{out+=t},read:x=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles["files"][x]===undefined)throw "File not found: '"+x+"'";return Sk.builtinFiles["files"][x]},__future__:Sk.python3});
+   Sk.execLimit=8000;
+   const code=pyCode();
+   Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true)).then(()=>{
+    pyRunning=false;pyOutput=out||'(ไม่มีผลลัพธ์ — ลืม print() หรือเปล่า?)';
+    const ok=pyCheckOutput(lesson,out);pyLastOk=ok;
+    if(ok){S.pyProgress=S.pyProgress||{};if(!S.pyProgress[lesson.id]){S.pyProgress[lesson.id]=true;save()}}
+    R()
+   },(err)=>{
+    pyRunning=false;
+    const es=(err&&err.toString)?err.toString():String(err);
+    pyOutput=out+(out?'\n':'')+'⚠️ '+(/time.?limit/i.test(es)?'โค้ดรันนานเกินไป (อาจเป็นลูปไม่รู้จบ) ลองตรวจสอบเงื่อนไขลูปของคุณอีกครั้ง':es);
+    pyLastOk=false;R()
+   });
+  }catch(e){pyRunning=false;pyOutput='⚠️ '+String(e);pyLastOk=false;R()}
+ });
+}
+
+// ---------- คอร์ส Python: ซื้อ/อนุมัติ (mirror wcColorReq เป๊ะๆ) ----------
+let pyCourseReqList=[],pyCourseReqRefOff=null,myPyCourseReq=[],myPyCourseReqRefOff=null;
+function pyOpenPurchase(){
+ dlgH(`<b style="font-size:17px">🐍 ปลดล็อกคอร์สเรียนเขียนโค้ด Python</b>
+  <div class="mut" style="margin-top:6px">ปลดล็อกถาวร เรียน ${PY_LESSONS.length} บท ตั้งแต่พื้นฐานถึงโจทย์รวบยอด ลองเขียนโค้ดและรันเช็คผลลัพธ์ได้จริงในเกม ชำระเงินจริงเท่านั้น</div>
+  <div class="mut" style="margin-top:10px">โอน <b>${fmt(PYCFG.price)} บาท</b> ตามคิวอาร์โค้ดด้านล่าง แล้วแนบสลิปส่งให้แอดมินตรวจสอบ</div>
+  ${qrImage?`<img src="${qrImage}" style="width:100%;max-width:280px;display:block;margin:12px auto;border-radius:14px">`:'<div class="mut" style="margin-top:10px">แอดมินยังไม่ได้แนบคิวอาร์โค้ด — รอแอดมินอัปโหลดก่อน</div>'}
+  <label class="mut" style="display:block;margin-top:10px">แนบสลิปการโอนเงิน</label><input id="pyslip" type="file" accept="image/png,image/jpeg,image/webp" class="inp">
+  <div class="mut" id="pyst" style="margin-top:8px"></div>
+  <button class="btn gold" id="pybtn" style="width:100%;margin-top:6px" onclick="pySubmitReq()">ส่งสลิปให้ตรวจสอบ</button>`,'ปิด');
+}
+async function pySubmitReq(){
+ const st=$('#pyst'),bt=$('#pybtn'),finp=$('#pyslip'),f=finp&&finp.files[0];
+ if(!f){if(st)st.textContent='แนบสลิปก่อน';return}
+ if(f.size>2*1048576){if(st)st.textContent='ไฟล์สลิปเกิน 2MB';return}
+ if(bt)bt.disabled=true;if(st)st.textContent='กำลังส่ง...';
+ try{
+  const slip=await readB64Slip(f);
+  const id='y'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  await db.ref('pyCourseReq/'+uid+'/'+id).set({uid,email:(user&&user.email)||'',baht:PYCFG.price,slip,status:'pending',ts:firebase.database.ServerValue.TIMESTAMP});
+  if(st)st.textContent='✅ ส่งแล้ว รอแอดมินตรวจสอบ';
+  setTimeout(()=>{const d=$('#dlg');if(d)d.innerHTML=''},900);
+ }catch(e){if(bt)bt.disabled=false;if(st)st.textContent='ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "pyCourseReq")'}}
+function attachPyCourseReqAll(){pyCourseReqRefOff=db.ref('pyCourseReq');pyCourseReqRefOff.on('value',snap=>{const v=snap.val()||{};const list=[];Object.keys(v).forEach(u=>Object.keys(v[u]).forEach(id=>list.push(Object.assign({uid:u,id},v[u][id]))));pyCourseReqList=list.sort((a,b)=>(b.ts||0)-(a.ts||0));if(pg==='admin'&&adminTab==='pycourse'){const e=$('#pyreqlist');if(e)e.innerHTML=pyCourseReqAdminListHTML()}},()=>{})}
+function attachMyPyCourseReq(){myPyCourseReqRefOff=db.ref('pyCourseReq/'+uid);myPyCourseReqRefOff.on('value',snap=>{const v=snap.val()||{};myPyCourseReq=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(b.ts||0)-(a.ts||0));pyCreditApproved();if(pg==='pycourse')R()},()=>{})}
+async function pyCreditApproved(){if(!S||!uid)return;
+ for(const t of myPyCourseReq.slice()){if(t.status!=='approved'||t.credited)continue;
+  try{const r=await db.ref('pyCourseReq/'+uid+'/'+t.id+'/credited').transaction(c=>c?undefined:true);
+   if(r&&r.committed){S.pkPyCourse=true;addLog(S,'ปลดล็อกคอร์สเรียนเขียนโค้ด Python ('+fmt(t.baht)+' บาท)',0,'premium');save();R();say('🎉 ยินดีด้วย! ปลดล็อกคอร์สเรียนเขียนโค้ด Python แล้ว เริ่มเรียนบทแรกได้เลย')}
+  }catch(e){}}}
+function pyViewSlip(uid2,id){const t=pyCourseReqList.find(x=>x.uid===uid2&&x.id===id);if(t&&t.slip)dlgH('<img src="'+t.slip+'" style="width:100%;border-radius:10px">','ปิด')}
+async function approvePyCourseReq(uid2,id){const t=pyCourseReqList.find(x=>x.uid===uid2&&x.id===id);if(!t)return;
+ if(!(await dlg('ยืนยันอนุมัติให้ '+(t.email||uid2)+' ปลดล็อกคอร์ส Python ?','อนุมัติ')))return;
+ try{await db.ref('pyCourseReq/'+uid2+'/'+id+'/status').set('approved');await db.ref('pyCourseReq/'+uid2+'/'+id+'/reviewedAt').set(firebase.database.ServerValue.TIMESTAMP);say('อนุมัติแล้ว ✅')}
+ catch(e){say('ผิดพลาด: '+((e&&e.code)||'ลองใหม่'))}}
+async function rejectPyCourseReq(uid2,id){const t=pyCourseReqList.find(x=>x.uid===uid2&&x.id===id);if(!t)return;
+ if(!(await dlg('ปฏิเสธคำขอนี้?','ปฏิเสธ')))return;
+ try{await db.ref('pyCourseReq/'+uid2+'/'+id+'/status').set('rejected');await db.ref('pyCourseReq/'+uid2+'/'+id+'/note').set('หลักฐานไม่ชัดเจน กรุณาติดต่อแอดมิน');await db.ref('pyCourseReq/'+uid2+'/'+id+'/reviewedAt').set(firebase.database.ServerValue.TIMESTAMP)}
+ catch(e){say('ผิดพลาด: '+((e&&e.code)||'ลองใหม่'))}}
+function pyCourseReqAdminListHTML(){const pend=pyCourseReqList.filter(t=>t.status==='pending'),done=pyCourseReqList.filter(t=>t.status!=='pending');
+ const row=t=>`<div class="card"><div class="row"><b class="n">🐍 คอร์ส Python · ${fmt(t.baht)} บาท</b>${stChip(t.status)}</div>
+  <div class="mut" style="margin-top:4px">${esc(t.email||'')} · ${t.ts?new Date(t.ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):''}</div>
+  ${t.slip?`<img src="${t.slip}" style="max-width:180px;border-radius:10px;margin-top:8px" onclick="pyViewSlip('${t.uid}','${t.id}')">`:''}
+  ${t.status==='pending'?`<div class="row" style="margin-top:10px;gap:8px"><button class="btn gold" onclick="approvePyCourseReq('${t.uid}','${t.id}')">✅ อนุมัติ</button><button class="btn" style="color:#d32f2f" onclick="rejectPyCourseReq('${t.uid}','${t.id}')">❌ ปฏิเสธ</button></div>`
+  :t.note?`<div class="mut" style="margin-top:6px">หมายเหตุ: ${esc(t.note)}</div>`:''}</div>`;
+ return (pend.length?'<div class="mut" style="margin:8px 4px 0">⏳ รอตรวจสอบ ('+pend.length+')</div>'+pend.map(row).join(''):'<div class="card"><div class="mut">ไม่มีรายการรอตรวจสอบ</div></div>')
+  +(done.length?'<div class="mut" style="margin:14px 4px 0">ประวัติที่ตรวจแล้ว</div>'+done.slice(0,20).map(row).join(''):'')}
+function pyAdminSetEnabled(v){db.ref('settings/pyCourse/enabled').set(v==='1').catch(()=>say('บันทึกไม่สำเร็จ'))}
+function pyAdminSetPrice(v){const n=Math.max(1,Math.round(+v||1));db.ref('settings/pyCourse/price').set(n).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function vAdminPyCourse(){
+ return `<div class="card" style="margin-top:0;${PYCFG.enabled?'':'border-color:#ef4444'}"><b class="n">🐍 ตั้งค่าคอร์สเรียนเขียนโค้ด Python</b>
+  <div class="gcg" style="margin-top:10px"><label class="gcl" style="grid-column:1/-1"><span>เปิด/ปิดระบบคอร์สทั้งระบบ</span><select class="inp" onchange="pyAdminSetEnabled(this.value)"><option value="1" ${PYCFG.enabled?'selected':''}>🟢 เปิดใช้งาน</option><option value="0" ${PYCFG.enabled?'':'selected'}>🔴 ปิดใช้งาน (ซ่อนจากผู้เล่นทั้งหมดทันที)</option></select></label>
+  <label class="gcl"><span>ราคาคอร์ส (บาท)</span><input class="inp" type="number" min="1" value="${PYCFG.price}" onchange="pyAdminSetPrice(this.value)"></label></div>
+  ${PYCFG.enabled?'':'<div class="mut" style="margin-top:6px;color:#ef4444">ปิดอยู่ตอนนี้ ผู้เล่นมองไม่เห็นเมนูคอร์สเลย</div>'}
+  <div class="mut" style="margin-top:10px">ทั้งหมด ${PY_LESSONS.length} บท · รันโค้ด Python จริงในเบราว์เซอร์ผ่านไลบรารี Skulpt (โหลดจากอินเทอร์เน็ตตอนผู้เล่นเปิดหน้านี้ครั้งแรกเท่านั้น)</div></div>
+ <div class="card"><b class="n">🧾 คำขอซื้อคอร์ส (สลิปโอนเงิน)</b><div id="pyreqlist" style="margin-top:8px">${pyCourseReqAdminListHTML()}</div></div>`}
+
+// ---------- คอร์ส Python: หน้ารายการบท + หน้าบทเรียน/เขียนโค้ด/รัน ----------
+function vPyCourse(){
+ if(!PYCFG.enabled)return '<div class="card"><div class="mut">ไม่พบหน้านี้</div></div>';
+ let h=`<div class="card" style="margin-top:0"><button class="btn" onclick="go('more')">← กลับ</button>
+  <div style="margin-top:8px"><b class="n">🐍 เรียนเขียนโค้ด Python</b><div class="mut">บทเรียน + ลองเขียนโค้ดเอง + รันเช็คผลลัพธ์จริงในเกม</div></div></div>`;
+ if(!pyOwned()){
+  h+=`<div class="card"><div class="mut">คอร์สเรียนเขียนโค้ด Python เบื้องต้น ${PY_LESSONS.length} บท ตั้งแต่ print() พื้นฐาน ไปจนถึงโจทย์ FizzBuzz รวบยอด เขียนโค้ดจริงและรันเช็คผลลัพธ์ถูก/ผิดได้ทันทีในเกม ปลดล็อกถาวรด้วยการโอนเงินจริงครั้งเดียว</div>
+  <button class="btn gold" style="width:100%;margin-top:12px" onclick="pyOpenPurchase()">🔓 ปลดล็อกคอร์ส ${fmt(PYCFG.price)} บาท</button></div>`;
+  if(myPyCourseReq.length)h+='<div class="mut" style="margin:14px 4px 8px">ประวัติคำขอของฉัน</div>'+myPyCourseReq.map(t=>`<div class="card"><div class="row"><b class="n">🐍 คอร์ส Python · ${fmt(t.baht)} บาท</b>${stChip(t.status)}</div><div class="mut" style="margin-top:4px">${t.ts?new Date(t.ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):''}</div>${t.status==='rejected'&&t.note?`<div class="mut" style="margin-top:4px;color:#d32f2f">เหตุผล: ${esc(t.note)}</div>`:''}</div>`).join('');
+  return h;
+ }
+ const doneCount=Object.keys(S.pyProgress||{}).length;
+ h+=`<div class="card"><div class="row"><b class="n">ความคืบหน้า</b><span class="mut">${doneCount}/${PY_LESSONS.length} บท</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(doneCount/PY_LESSONS.length*100)}%"></i></div></div>`;
+ h+=PY_LESSONS.map(l=>{const ok=!!(S.pyProgress&&S.pyProgress[l.id]);
+  return `<button class="menu" style="width:100%;text-align:left;flex-direction:row;align-items:center;gap:12px" onclick="pyOpenLesson('${l.id}')"><span class="em">${ok?'✅':'📘'}</span><div style="flex:1"><b>${esc(l.title)}</b></div><span class="mc">${fi2('chev')}</span></button>`}).join('');
+ return h;
+}
+function vPyLesson(){
+ if(!PYCFG.enabled||!pyOwned())return '<div class="card"><div class="mut">ไม่พบหน้านี้</div></div>';
+ const lesson=PY_LESSONS.find(l=>l.id===pyCur);
+ if(!lesson)return '<div class="card"><div class="mut">ไม่พบบทเรียนนี้</div></div>';
+ const idx=PY_LESSONS.findIndex(l=>l.id===pyCur);
+ const prev=idx>0?PY_LESSONS[idx-1]:null,next=idx<PY_LESSONS.length-1?PY_LESSONS[idx+1]:null;
+ const ok=!!(S.pyProgress&&S.pyProgress[lesson.id]);
+ return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('pycourse')">← กลับรายการบท</button>
+  <div style="margin-top:8px"><b class="n">${esc(lesson.title)}</b>${ok?'<span class="chip ok" style="margin-left:8px">ผ่านแล้ว ✅</span>':''}</div></div>
+  <div class="card"><div class="mut">${esc(lesson.explain)}</div>
+  <div class="mut" style="margin-top:10px">ตัวอย่าง:</div>
+  <pre class="pycode">${esc(lesson.example)}</pre></div>
+  <div class="card"><b class="n">📝 โจทย์</b><div class="mut" style="margin-top:6px">${esc(lesson.task)}</div></div>
+  <div class="card">
+   <div class="mut">เขียนโค้ดของคุณ:</div>
+   <textarea id="pyedit" class="pyedit" spellcheck="false" autocapitalize="off" autocorrect="off" oninput="pySetCode(this.value)">${esc(pyCode())}</textarea>
+   <button class="btn pri" style="width:100%;margin-top:8px" onclick="pyRun()" ${pyRunning?'disabled':''}>${pyRunning?'⏳ กำลังรัน...':'▶ รันโค้ด'}</button>
+   ${pyOutput?`<div class="mut" style="margin-top:10px">ผลลัพธ์:</div><pre class="pyout ${pyLastOk===true?'ok':pyLastOk===false?'bad':''}">${esc(pyOutput)}</pre>${pyLastOk===true?'<div class="chip ok" style="margin-top:8px">✅ ถูกต้อง! ผ่านบทนี้แล้ว</div>':pyLastOk===false?'<div class="chip wn" style="margin-top:8px">❌ ยังไม่ตรงโจทย์ ลองดูใหม่อีกครั้ง</div>':''}`:''}
+  </div>
+  <div class="row" style="gap:8px">
+   ${prev?`<button class="btn" style="flex:1" onclick="pyOpenLesson('${prev.id}')">← บทก่อนหน้า</button>`:'<div style="flex:1"></div>'}
+   ${next?`<button class="btn" style="flex:1" onclick="pyOpenLesson('${next.id}')">บทถัดไป →</button>`:'<div style="flex:1"></div>'}
+  </div>`;
+}
+
+const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat,pycourse:vPyCourse,pylesson:vPyLesson};
 function R(){applyTheme();head();$('#v').innerHTML=pg==='login'?vLogin():userDocPending?vLoadingDoc():isRemoved()?vRemoved():isBanned()?vBan():sysMaint()?vMaint():sysNoticeH()+V[pg]();if(pg!=='login')oidR();setTimeout(checkNick,500);setTimeout(checkWhatsNew,650);setTimeout(checkAnnPopup,1300);if(pg==='home')setTimeout(hwPop,2000);if(pg==='profile'){loadMyBgVideo();setTimeout(tryPlayCoverVideo,60)}if(pg==='user')setTimeout(tryPlayCoverVideo,60);if(pg==='live'&&liveStage==='watch')setTimeout(liveWatchAttachVideo,60);if(pg==='topup')loadMyStorageUsed();if(pg==='login'&&authStage==='otp')setTimeout(otpStartTick,30);if(pg==='rank'&&rankTab==='rp')setTimeout(rankCountdownStartTick,30);if(pg==='home'||pg==='lotto')setTimeout(lottoCountdownStartTick,30);hxhHomeBgSync();hxhMoreBgSync();hxhGlobalBgSync();hxhVeilSync();document.documentElement.classList.toggle('hxhImmersive',hxhUi());hxhSongSync();defBgSync();hxhLoginBgSync()}
 setInterval(()=>{if(!S||document.visibilityState!=='visible')return;const wb=isBanned();roll();if(wb&&!isBanned()){R();return}if(wb){const e=$('#bnrem');if(e)e.innerHTML='<b>'+banRemain(S.ban)+'</b>';return}S.on++;S.life=(S.life||0)+1;bpEvt('sec');if(pg==='missions'&&missionsTab==='bpm'&&S.on%5===0&&!document.querySelector('#dlg .ov'))R();{const e=$('#onl');if(e)e.textContent='ออนไลน์วันนี้ '+mm(S.on)}
  let re=false;if(run){const m=M.find(x=>x.id===run.id);run.el++;if(run.el>=m.s)re=true;
@@ -5919,7 +6150,7 @@ function boot(){try{
    uid=u.uid;isAdmin=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();if(isAdmin){try{localStorage.setItem(HXH_HINT_KEY,'1')}catch(e){}}
    if(attachedUid===uid){ready=true;return} // auth SDK just re-validated the same session (token refresh, tab refocus, etc.) — nothing actually changed, so don't touch the screen at all
    attachedUid=uid;
-   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachMyWcColorReq();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
+   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachMyWcColorReq();attachPyCfg();attachMyPyCourseReq();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll();attachPyCourseReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
  }catch(e){$('#v').innerHTML='<div class="card" style="margin-top:0"><b class="n">เชื่อมต่อ Firebase ไม่สำเร็จ</b><div class="mut" style="margin-top:6px">'+esc((e&&e.message)||'')+'</div></div>'}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 boot();
