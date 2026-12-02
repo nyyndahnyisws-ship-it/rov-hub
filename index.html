@@ -4737,6 +4737,8 @@ function liveTeardown(){if(liveStage==='hosting')liveEndHostSilent();else if(liv
  detachLiveList();liveStage='list'}
 function liveBackToList(){liveStage='list';attachLiveList();go('live')}
 let liveFacing='user';
+function liveAttachLocalPreview(sel){ // ภาพพรีวิวกล้องตัวเองตอนเตรียม/กำลังไลฟ์ — ต้องสั่ง play() เองเสมอ แค่ตั้ง srcObject เฉยๆ กับ attribute autoplay เพียงอย่างเดียว เบราว์เซอร์มือถือ (โดยเฉพาะ Safari บน iPhone) มักไม่เล่นให้อัตโนมัติ กลายเป็นจอดำค้าง
+ const v=$(sel);if(!v)return;if(v.srcObject!==liveMyStream)v.srcObject=liveMyStream;const p=v.play();if(p&&p.catch)p.catch(()=>{})}
 async function liveStartHostPrep(){
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){say('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการไลฟ์สด');return}
  if(!(window.RTCPeerConnection)){say('อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการไลฟ์สด');return}
@@ -4744,7 +4746,7 @@ async function liveStartHostPrep(){
  try{liveMyStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:liveFacing},audio:true})}
  catch(e){say('ไม่ได้รับอนุญาตใช้กล้อง/ไมค์ กรุณาอนุญาตแล้วลองใหม่');return}
  liveStage='hostPrep';go('live');
- setTimeout(()=>{const v=$('#livePrepVid');if(v)v.srcObject=liveMyStream},50)}
+ setTimeout(()=>liveAttachLocalPreview('#livePrepVid'),50)}
 function liveCancelPrep(){if(liveMyStream){liveMyStream.getTracks().forEach(t=>t.stop());liveMyStream=null}liveBackToList()}
 async function liveSwitchCamera(){ // สลับกล้องหน้า/หลัง — ถ้ากำลังไลฟ์อยู่จะเปลี่ยนภาพที่คนดูเห็นแบบไร้รอยต่อด้วย replaceTrack ไม่ต้องตัดสายหรือรีโหลด
  const newFacing=liveFacing==='user'?'environment':'user';
@@ -4758,13 +4760,13 @@ async function liveSwitchCamera(){ // สลับกล้องหน้า/�
    if(s.track&&s.track.kind==='audio'&&newATrack)s.replaceTrack(newATrack).catch(()=>{})})})}
  if(oldStream)oldStream.getTracks().forEach(t=>t.stop());
  R();
- setTimeout(()=>{const v=$(liveStage==='hosting'?'#liveHostVid':'#livePrepVid');if(v)v.srcObject=liveMyStream},50)}
+ setTimeout(()=>liveAttachLocalPreview(liveStage==='hosting'?'#liveHostVid':'#livePrepVid'),50)}
 async function liveGoLiveNow(){const t=(($('#liveTtl')&&$('#liveTtl').value)||'').trim().slice(0,40)||pName(uid,{email:user&&user.email});
  try{await db.ref('live/active/'+uid).set({name:pName(uid,{email:user&&user.email}),title:t,viewerCount:0,ts:firebase.database.ServerValue.TIMESTAMP});
   db.ref('live/active/'+uid).onDisconnect().remove()}
  catch(e){say('เริ่มไลฟ์ไม่สำเร็จ ('+((e&&e.code)||'ลองใหม่')+')');return}
  liveViewerPCs={};liveHostAttachSignal();liveStage='hosting';R();
- setTimeout(()=>{const v=$('#liveHostVid');if(v)v.srcObject=liveMyStream},50)}
+ setTimeout(()=>liveAttachLocalPreview('#liveHostVid'),50)}
 function liveIceListen(ref,pc){const seen={};ref.on('value',snap=>{const v=snap.val()||{};Object.keys(v).forEach(k=>{if(seen[k])return;seen[k]=1;const c=v[k];if(c)pc.addIceCandidate(new RTCIceCandidate(c)).catch(()=>{})})})}
 function liveHostAttachSignal(){const ref=db.ref('live/signal/'+uid);liveSignalOff=ref;
  ref.on('value',snap=>{const v=snap.val()||{};
@@ -4793,11 +4795,13 @@ function liveEndHost(){liveEndHostSilent();liveBackToList()}
 async function liveWatch(bcUid){liveWatchBcUid=bcUid;liveStage='watch';liveWatchStatus='connecting';go('live');
  liveWatchPC=new RTCPeerConnection(RTC_CFG);liveWatchStream=new MediaStream();
  liveWatchPC.ontrack=e=>{(e.streams[0]?e.streams[0].getTracks():[e.track]).forEach(t=>{try{liveWatchStream.addTrack(t)}catch(er){}});
-  liveWatchAttachVideo();
-  if(liveWatchStatus!=='connected'){liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(er){}if(pg==='live'&&liveStage==='watch')R()}};
+  // R() ด้านล่าง (ตอนสถานะเพิ่งเปลี่ยนเป็น connected) จะวาด DOM ใหม่ทั้งหมด รวมถึง <video> ตัวเดิมที่เพิ่งผูกสตรีมไปด้านบนด้วย
+  // ต้องเรียก liveWatchAttachVideo() ซ้ำอีกทีหลัง R() เสมอ ไม่งั้น <video> ตัวใหม่จะว่างเปล่า กลายเป็นจอดำค้างตลอด
+  if(liveWatchStatus!=='connected'){liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(er){}if(pg==='live'&&liveStage==='watch')R()}
+  liveWatchAttachVideo()};
  liveWatchPC.onicecandidate=e=>{if(e.candidate)db.ref('live/signal/'+bcUid+'/'+uid+'/iceFromViewer').push(e.candidate.toJSON())};
  liveWatchPC.onconnectionstatechange=()=>{const st=liveWatchPC.connectionState;
-  if(st==='connected'){const changed=liveWatchStatus!=='connected';liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(e){}if(changed&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid)R();else liveWatchAttachVideo();return}
+  if(st==='connected'){const changed=liveWatchStatus!=='connected';liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(e){}if(changed&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid)R();liveWatchAttachVideo();return}
   if(['failed','disconnected','closed'].includes(st)&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid){
    if(liveWatchStatus==='connected')liveWatchEnded(false);else{liveWatchStatus='failed';try{clearTimeout(liveWatchConnTimer)}catch(e){}R()}}};
  try{clearTimeout(liveWatchConnTimer)}catch(e){}
