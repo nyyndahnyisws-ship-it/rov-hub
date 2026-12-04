@@ -1066,7 +1066,7 @@ function vRemoved(){const r=removedInfo||{};return `<div class="card" style="mar
  ${r.reason?`<div style="margin-top:12px;padding:10px;border-radius:12px;background:var(--gr)"><div class="mut" style="font-size:12px">เหตุผล</div><div style="white-space:pre-wrap">${esc(r.reason)}</div></div>`:''}
  <button class="btn" style="width:100%;margin-top:16px" onclick="auth.signOut()">ออกจากระบบ</button></div>`}
 function vLoadingDoc(){return '<div class="card" style="margin-top:0;text-align:center;padding:40px 18px"><div class="mut">กำลังโหลดข้อมูล...</div></div>'}
-function detachAll(){try{detachUgc()}catch(e){}if(cmLegacy){cmLegacy.off();cmLegacy=null}if(userRefOff)userRefOff.off();if(contentRefOff)contentRefOff.off();if(announceRefOff)announceRefOff.off();if(contactsRefOff)contactsRefOff.off();if(leaderboardRefOff)leaderboardRefOff.off();if(codesRefOff)codesRefOff.off();if(shopRefOff)shopRefOff.off();if(topupsRefOff)topupsRefOff.off();if(myTopupsRefOff)myTopupsRefOff.off();if(qrRefOff)qrRefOff.off();if(bpLevelsRefOff)bpLevelsRefOff.off();if(gcRefOff)gcRefOff.off();if(jumpCfgRefOff)jumpCfgRefOff.off();jumpCfgRefOff=null;gcRefOff=null;userRefOff=null;contentRefOff=null;announceRefOff=null;contactsRefOff=null;leaderboardRefOff=null;codesRefOff=null;shopRefOff=null;topupsRefOff=null;myTopupsRefOff=null;qrRefOff=null;bpLevelsRefOff=null;detachSocial();S=null;content=[];announce=[];contacts=[];leaderboard=[];codes=[];shop=[];topups=[];myTopups=[];bpLevels={};run=null;goldRun=null}
+function detachAll(){try{detachUgc()}catch(e){}if(cmLegacy){cmLegacy.off();cmLegacy=null}if(behavRefOff){behavRefOff.off();behavRefOff=null}BV={};behavInited=false;if(userRefOff)userRefOff.off();if(contentRefOff)contentRefOff.off();if(announceRefOff)announceRefOff.off();if(contactsRefOff)contactsRefOff.off();if(leaderboardRefOff)leaderboardRefOff.off();if(codesRefOff)codesRefOff.off();if(shopRefOff)shopRefOff.off();if(topupsRefOff)topupsRefOff.off();if(myTopupsRefOff)myTopupsRefOff.off();if(qrRefOff)qrRefOff.off();if(bpLevelsRefOff)bpLevelsRefOff.off();if(gcRefOff)gcRefOff.off();if(jumpCfgRefOff)jumpCfgRefOff.off();jumpCfgRefOff=null;gcRefOff=null;userRefOff=null;contentRefOff=null;announceRefOff=null;contactsRefOff=null;leaderboardRefOff=null;codesRefOff=null;shopRefOff=null;topupsRefOff=null;myTopupsRefOff=null;qrRefOff=null;bpLevelsRefOff=null;detachSocial();S=null;content=[];announce=[];contacts=[];leaderboard=[];codes=[];shop=[];topups=[];myTopups=[];bpLevels={};run=null;goldRun=null}
 function markSave(ok){saveOk=ok;if(ok)lastSave=new Date();const e=$('#sv');if(e)e.textContent=ok===false?'⚠️ บันทึกไม่สำเร็จ (เช็กอินเทอร์เน็ต)':lastSave?'☁️ บันทึกถาวรแล้ว '+p2(lastSave.getHours())+':'+p2(lastSave.getMinutes())+':'+p2(lastSave.getSeconds()):''}
 function save(){if(!S||!uid)return;S.ts=Date.now();if(pushTimer)return;pushTimer=setTimeout(()=>{pushTimer=null;pushUser()},900)}
 async function pushUser(direct){if(!S||!uid)return;if(!direct&&pushTimer){clearTimeout(pushTimer);pushTimer=null}const d=clone(S);try{await db.ref('users/'+uid).set(d);markSave(true);{const lb={email:(user&&user.email)||'',pts:S.pts,life:S.life||0,ts:Date.now(),fash:fashionScore(),rp:S.rp||0,rankMajor:S.rankMajor||0,rankDiv:S.rankDiv||0,rankStars:S.rankStars||0,rankPeakMajor:S.rankPeakMajor||0,rankPeakDiv:S.rankPeakDiv||0,rankPeakStars:S.rankPeakStars||0,pkSvip:!!S.pkSvip,pkVipUntil:S.pkVipUntil||0,banned:isBanned()};db.ref('leaderboard/'+uid).set(Object.assign({title:S.title||'',vip:vipShow(),plate:plateShow(),name:(S.prof&&S.prof.name)||'',joined:S.joined||0,theme:profTheme(),cbs:cbsMine(),csr:cbsShow()?1:0,frame:frameEquipped(),badge:(S.prof&&S.prof.badge==='dragon'&&S.ownLbBadge)?'dragon':'',namefx:!!(S.prof&&S.prof.namefx&&S.ownLbNameFx)},lb)).catch(()=>db.ref('leaderboard/'+uid).set(lb).catch(()=>{}))}}catch(e){markSave(false)}}
@@ -2080,6 +2080,7 @@ function vProfile(){const pr=S.prof||{},rk=leaderboard.slice().sort((a,b)=>(b.pt
  <div class="card"><b class="n">ข้อมูลของฉัน</b><div class="pfg">${stats.map(([k,v])=>`<div><div class="mut">${k}</div><b>${v}</b></div>`).join('')}</div>
  <div class="row" style="margin-top:12px;gap:8px"><button class="btn" style="flex:1" onclick="go('friends')">เพื่อน${Object.keys(myReq).length?' ('+Object.keys(myReq).length+' คำขอ)':''}</button><button class="btn" style="flex:1" onclick="go('mine')">คูปองและประวัติ</button></div></div>
  <div class="card"><button class="btn pri" style="width:100%" onclick="openProfEdit()">แก้ไขโปรไฟล์</button></div>
+ ${behavProfileHTML()}
  <div class="card"><b class="n">กิจกรรมล่าสุด</b><table class="tbl">${(S.log||[]).slice(0,10).map(x=>`<tr><td class="mut" width="80">${x.t}</td><td>${x.cur==='gold'?'🪙':x.cur==='jade'?'💎':'⭐'} ${esc(x.m)}</td><td align="right"><b style="color:${x.n<0?'#d32f2f':'var(--okt)'}">${x.n>0?'+':''}${fmt(x.n)}</b></td></tr>`).join('')||'<tr><td class="mut">ยังไม่มีกิจกรรม</td></tr>'}</table></div>`}
 async function openUser(id){if(id===uid){pfBgNew=undefined;go('profile');return}pu=id;userRel=null;go('user');loadRel();loadBg(id)}
 async function loadRel(){const t=pu;let sent=false;try{sent=(await db.ref('friendreq/'+t+'/'+uid).once('value')).exists()}catch(e){}let chat=null;try{const c=(await db.ref('chatreq/'+t+'/'+uid).once('value')).val();chat=c?c.st:null}catch(e){}userRel={friend:!!myFriends[t],incoming:!!myReq[t],sent,chat};if(pg==='user'&&pu===t)R()}
@@ -2101,7 +2102,7 @@ function vUser(){const id=pu,r=leaderboard.find(x=>x.uid===id)||{},p=profs[id]||
  const th=r.theme||'default';return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('rank')">← กลับอันดับ</button></div>`+(r.banned?`<div class="card" style="margin-top:10px;background:#d32f2f10;border:1px solid #d32f2f55"><b class="n" style="color:#d32f2f">🚫 บัญชีนี้ถูกระงับการใช้งาน (แบน)</b></div>`:'')+pthWrap(th,`<div class="card pcard" style="margin-top:10px"><div class="pcover" style="${bgCss(pbg[id],th)};position:relative;overflow:hidden">${pbgvid[id]?coverVideoHTML(pbgvid[id]):''}</div><div class="pcb">${avHTML(id,r,92,true)}<div style="margin-top:8px"><b class="n" style="font-size:20px">${esc(pName(id,r))}</b>${r.banned?' <span class="chip" style="background:#d32f2f;color:#fff">🚫 ถูกแบน</span>':''}</div>${isAdmin?`<div class="mut" style="word-break:break-all">${esc(r.email||'')}</div>`:''}
  <div style="margin-top:6px">${r.vip?vipImg(r.vip,44):''}${r.title?` <span class="ttl">${esc(r.title)}</span>`:''}${r.pkSvip?' <span class="chip ok">💠 SVIP</span>':(r.pkVipUntil&&r.pkVipUntil>Date.now())?` <span class="chip ok">👑 VIP ถึง ${new Date(r.pkVipUntil).toLocaleDateString('th-TH',{dateStyle:'short'})}</span>`:''}</div>${r.plate?`<div>${plateImg(r.plate,44)}</div>`:''}${pthTag(th)}${p.bio?`<div style="margin-top:8px;white-space:pre-wrap">${esc(p.bio)}</div>`:''}</div></div>
  <div id="uRankBox">${userRankBoxHTML(r)}</div>
- <div class="card"><b class="n">ประวัติผู้เล่น</b><div class="pfg"><div><div class="mut">คะแนน</div><b>${fmt(r.pts||0)}</b></div><div><div class="mut">อันดับคะแนน</div><b>${rk?'#'+rk:'-'}</b></div><div><div class="mut">เวลาออนไลน์รวม</div><b>${fmtDur(r.life)}</b></div><div><div class="mut">เริ่มเล่นเมื่อ</div><b>${r.joined?new Date(r.joined).toLocaleDateString('th-TH',{dateStyle:'medium'}):'-'}</b></div></div></div>
+ <div class="card"><b class="n">ประวัติผู้เล่น</b><div class="pfg"><div><div class="mut">คะแนน</div><b>${fmt(r.pts||0)}</b></div><div><div class="mut">อันดับคะแนน</div><b>${rk?'#'+rk:'-'}</b></div><div><div class="mut">เวลาออนไลน์รวม</div><b>${fmtDur(r.life)}</b></div><div><div class="mut">เริ่มเล่นเมื่อ</div><b>${r.joined?new Date(r.joined).toLocaleDateString('th-TH',{dateStyle:'medium'}):'-'}</b></div>${(r.behavShow!==false&&r.behavScore!=null)||(isAdmin&&r.behavScore!=null)?`<div><div class="mut">คะแนนพฤติกรรม</div><b>${r.behavScore}${isAdmin&&r.behavShow===false?' (ซ่อนอยู่)':''}</b></div>`:''}</div></div>
  <div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">${act}</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">${chatBtns(id)}</div><div class="row" style="margin-top:10px;gap:8px"><button class="btn" style="flex:1;color:#d32f2f" onclick="reportPlayer('${id}')">รายงานผู้เล่น</button>${isAdmin?`<button class="btn gold" style="flex:1" onclick="adminOpenPlayer('${id}')">จัดการผู้เล่น</button>`:''}</div><div class="mut" id="usst" style="margin-top:8px"></div></div>`)}
 const usMsg=m=>{const e=$('#usst');if(e)e.textContent=m};
 async function sendFriendReq(t){try{await db.ref('friendreq/'+t+'/'+uid).set({ts:Date.now(),name:pName(uid,{email:user&&user.email})});userRel=Object.assign(userRel||{},{sent:true});R();usMsg('ส่งคำขอเป็นเพื่อนแล้ว')}catch(e){usMsg('ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "friendreq")')}}
@@ -3147,14 +3148,15 @@ const MS_D=864e5;
 function isBanned(){if(!S||!S.ban||isAdmin)return false;const b=S.ban;return !!(b.perm||(b.until&&b.until>Date.now()))}
 function banRemain(b){if(b.perm)return 'ถาวร';const ms=Math.max(0,b.until-Date.now()),d=Math.floor(ms/MS_D),h=Math.floor(ms%MS_D/36e5),m=Math.floor(ms%36e5/6e4);return 'เหลืออีก '+(d?d+' วัน ':'')+h+' ชม. '+m+' นาที'}
 const banDt=t=>new Date(t).toLocaleString('th-TH',{dateStyle:'long',timeStyle:'short'});
-function vBan(){const b=S.ban,ap=S.banAppeal,recent=ap&&Date.now()-ap.ts<MS_D;
+function vBan(){const b=S.ban,ap=S.banAppeal,isBehav=b.src==='behav',apLocked=isBehav&&!!BV.appealUsed,recent=!isBehav&&ap&&Date.now()-ap.ts<MS_D;
  return `<div class="card banc" style="margin-top:0"><div class="bantitle">บัญชีของคุณถูกระงับการใช้งาน</div><div class="mut" style="margin:4px 0 8px">ระบบจะไม่สามารถใช้งานฟังก์ชันใดได้จนกว่าจะพ้นระยะเวลาแบนหรือได้รับการปลดแบน</div>
  <table class="tbl"><tr><td class="mut" width="42%">ประเภท</td><td><b>${b.perm?'แบนถาวร':'แบนชั่วคราว'}</b></td></tr>
  <tr><td class="mut">วันที่ถูกแบน</td><td>${banDt(b.at)}</td></tr>
  ${b.perm?'':`<tr><td class="mut">ระยะเวลาแบน</td><td>${esc(b.len||'')}</td></tr><tr><td class="mut">ปลดแบนอัตโนมัติ</td><td>${banDt(b.until)}</td></tr><tr><td class="mut">เวลาที่เหลือ</td><td id="bnrem"><b>${banRemain(b)}</b></td></tr>`}
  <tr><td class="mut">เหตุผล / หมายเหตุ</td><td style="white-space:pre-wrap">${esc(b.reason||'ไม่ได้ระบุ')}</td></tr><tr><td class="mut">ผู้ดำเนินการ</td><td>ผู้ดูแลระบบ</td></tr></table></div>
- <div class="card"><b class="n">ยื่นอุทธรณ์</b>${recent?`<div class="mut" style="margin-top:6px">ส่งคำอุทธรณ์แล้วเมื่อ ${banDt(ap.ts)} — รอแอดมินตรวจสอบ (ส่งใหม่ได้ภายหลัง 24 ชั่วโมง)</div><div style="margin-top:8px;white-space:pre-wrap;padding:10px;border-radius:12px;background:var(--gr)">${esc(ap.text)}</div>`
- :`<div class="mut" style="margin:4px 0 8px">หากคิดว่าถูกแบนโดยไม่เป็นธรรม อธิบายเหตุผลและหลักฐานให้แอดมินพิจารณา ผลการพิจารณาจะแจ้งทางอีเมลที่กรอก</div>
+ <div class="card"><b class="n">ยื่นอุทธรณ์</b>${apLocked?`<div class="mut" style="margin-top:6px">บัญชีนี้ใช้สิทธิ์ยื่นอุทธรณ์ไปแล้ว (ยื่นได้บัญชีละ 1 ครั้งตลอดอายุการใช้งาน จึงยื่นซ้ำไม่ได้)</div>${ap?`<div style="margin-top:8px;white-space:pre-wrap;padding:10px;border-radius:12px;background:var(--gr)">${esc(ap.text)}</div>`:''}`
+ :recent?`<div class="mut" style="margin-top:6px">ส่งคำอุทธรณ์แล้วเมื่อ ${banDt(ap.ts)} — รอแอดมินตรวจสอบ (ส่งใหม่ได้ภายหลัง 24 ชั่วโมง)</div><div style="margin-top:8px;white-space:pre-wrap;padding:10px;border-radius:12px;background:var(--gr)">${esc(ap.text)}</div>`
+ :`<div class="mut" style="margin:4px 0 8px">หากคิดว่าถูกแบนโดยไม่เป็นธรรม อธิบายเหตุผลและหลักฐานให้แอดมินพิจารณา ผลการพิจารณาจะแจ้งทางอีเมลที่กรอก${isBehav?' (บัญชีนี้มีสิทธิ์ยื่นอุทธรณ์ได้เพียง 1 ครั้งตลอดอายุการใช้งาน กรุณาอธิบายให้ครบถ้วนก่อนส่ง)':''}</div>
  <input id="apem" type="email" class="inp" value="${esc((user&&user.email)||'')}" placeholder="อีเมลสำหรับติดต่อกลับ"><textarea id="aptx" rows="5" class="inp" placeholder="เหตุผลที่ขออุทธรณ์ / ข้อมูลเพิ่มเติม" maxlength="1500"></textarea>
  <button class="btn pri" id="apbtn" style="width:100%;margin-top:10px" onclick="submitAppeal()">ส่งคำอุทธรณ์</button><div class="mut" id="apst" style="margin-top:6px"></div>`}</div>
  <button class="btn" style="width:100%;margin-top:12px" onclick="logout()">ออกจากระบบ</button>`}
@@ -3162,6 +3164,7 @@ async function submitAppeal(){const st=$('#apst'),bt=$('#apbtn'),email=$('#apem'
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent='กรอกอีเมลให้ถูกต้อง';return}if(text.length<10){st.textContent='อธิบายอย่างน้อย 10 ตัวอักษร';return}
  bt.disabled=true;try{const b=S.ban,id='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   await db.ref('contacts/'+id).set({email,topic:'อุทธรณ์การแบน',body:'[อุทธรณ์การแบน '+(b.perm?'ถาวร':'ชั่วคราวถึง '+banDt(b.until))+' | เหตุผลที่ถูกแบน: '+(b.reason||'-')+']\n\n'+text,img:'',ts:firebase.database.ServerValue.TIMESTAMP,uid:uid||''});
+  if(b.src==='behav'){try{await db.ref('behav/'+uid+'/appealUsed').set(true)}catch(e){}}
   S.banAppeal={text,ts:Date.now()};save();R()}catch(e){st.textContent='ส่งไม่สำเร็จ: '+((e&&e.code)||'ลองใหม่');bt.disabled=false}}
 function plBanBox(u){const b=u.ban,on=b&&(b.perm||(b.until&&b.until>Date.now()));
  const hist=(u.banHist||[]).slice(0,3).map(h=>`<div class="mut" style="font-size:12px">• ${h.perm?'ถาวร':esc(h.len||'')} · ${esc(h.reason||'')} · ${esc(h.ended||'')}${h.note?' ('+esc(h.note)+')':''}</div>`).join('');
@@ -3228,9 +3231,10 @@ function plBan(){const type=$('#bntype').value,n=Math.round(+$('#bnn').value),un
  plRun('แบนผู้เล่นแล้ว ('+len+')',o=>{o.ban={perm:type==='perm',until,reason,at:now,len};o.banAppeal=null;addLog(o,'ถูกระงับบัญชี: '+len,0,'pts')});
  plSyncBanToLeaderboard(id,true) // ให้หน้าอันดับ/โปรไฟล์ของทุกคนเห็นว่าโดนแบนทันที ไม่ต้องรอผู้เล่นคนนั้นออนไลน์มาบันทึกข้อมูลเอง
 }
-function plUnban(){const note=($('#bnun')||{}).value||'',id=plSel;plRun('ปลดแบนแล้ว',o=>{if(o.ban){o.banHist=o.banHist||[];o.banHist.unshift(Object.assign({},o.ban,{ended:'ปลดโดยแอดมิน',note:note.trim(),endAt:Date.now()}));o.banHist=o.banHist.slice(0,10)}o.ban=null;o.banAppeal=null});
- plSyncBanToLeaderboard(id,false)}
-let plSel=null,plData=null,plQ='';
+function plUnban(){const note=($('#bnun')||{}).value||'',id=plSel,wasBehav=plData&&plData.ban&&plData.ban.src==='behav';plRun('ปลดแบนแล้ว',o=>{if(o.ban){o.banHist=o.banHist||[];o.banHist.unshift(Object.assign({},o.ban,{ended:'ปลดโดยแอดมิน',note:note.trim(),endAt:Date.now()}));o.banHist=o.banHist.slice(0,10)}o.ban=null;o.banAppeal=null});
+ plSyncBanToLeaderboard(id,false);
+ if(wasBehav)behavTxn(id,x=>{const before=x.score;x.score=100;addLog(x,'คืนคะแนนเป็น 100 (ปลดแบน/อุทธรณ์ผ่าน)',100-before,'behav')}).then(o=>{if(o){plBehavData=o;const d=$('#pldet');if(d)d.innerHTML=plDet()}}).catch(()=>{})}
+let plSel=null,plData=null,plBehavData=null,plQ='';
 const CURN={pts:'คะแนน',gold:'เหรียญทอง',jade:'หยกเขียว',hxhCoin:'เหรียญกิจกรรมคอลแลป'};
 function plList(){const q=plQ.trim().toLowerCase();const l=leaderboard.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)).filter(r=>!q||(r.email||'').toLowerCase().includes(q)).slice(0,50);
  return l.length?l.map(r=>`<button class="mrow2${plSel===r.uid?' on':''}" onclick="selPlayer('${r.uid}')"><span style="min-width:0;word-break:break-all;text-align:left">${esc(r.email||r.uid)}</span><b>${fmt(r.pts||0)}</b></button>`).join(''):'<div class="mut">ไม่พบผู้เล่น</div>'}
@@ -3242,7 +3246,7 @@ function vAdminPlayers(){return `<div class="card" style="margin-top:0"><b class
  <button class="btn gold" style="width:100%;margin-top:10px" onclick="plBroadcast()">แจกให้ทุกคน</button><div class="mut" id="bcst" style="margin-top:6px"></div></div>`}
 function plDet(){if(!plSel||!plData)return plSel?'<div class="card"><div class="mut">กำลังโหลด...</div></div>':'';const u=plData,lb=leaderboard.find(r=>r.uid===plSel)||{};
  return `<div class="card"><b class="n" style="word-break:break-all">${esc(lb.email||plSel)}</b>
- <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><span class="chip">คะแนน ${fmt(u.pts||0)}</span><span class="chip wn">เหรียญทอง ${fmt(u.gold||0)}</span><span class="chip ok">หยกเขียว ${fmt(u.jade||0)}</span><span class="chip">พาสสะสม ${u.bpPasses||0}</span><span class="chip">เลเวลเวอร์พาส ${Math.min(BP_MAX_LV,Math.floor((u.bpXP||0)/BP_XP_PER_LV))}</span><span class="chip">🟡 เหรียญกิจกรรมคอลแลป ${fmt(u.hxhCoin||0)}</span><span class="chip">🎵 ตั๋วกระโดด ${fmt((u.jump&&u.jump.tix)||0)}</span><span class="chip">🪙 เหรียญกิจกรรมโดดดึ๋ง ${fmt(u.jumpCoin||0)}</span></div>
+ <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><span class="chip">คะแนน ${fmt(u.pts||0)}</span><span class="chip wn">เหรียญทอง ${fmt(u.gold||0)}</span><span class="chip ok">หยกเขียว ${fmt(u.jade||0)}</span><span class="chip">พาสสะสม ${u.bpPasses||0}</span><span class="chip">เลเวลเวอร์พาส ${Math.min(BP_MAX_LV,Math.floor((u.bpXP||0)/BP_XP_PER_LV))}</span><span class="chip">🟡 เหรียญกิจกรรมคอลแลป ${fmt(u.hxhCoin||0)}</span><span class="chip">🎵 ตั๋วกระโดด ${fmt((u.jump&&u.jump.tix)||0)}</span><span class="chip">🪙 เหรียญกิจกรรมโดดดึ๋ง ${fmt(u.jumpCoin||0)}</span>${behavChip((plBehavData&&plBehavData.score)!=null?plBehavData.score:100)}</div>
  <div class="row" style="margin-top:12px;gap:8px"><select id="plcur" class="inp" style="margin-top:0"><option value="pts">คะแนน</option><option value="gold">เหรียญทอง</option><option value="jade">หยกเขียว</option><option value="hxhCoin">เหรียญกิจกรรมคอลแลป</option></select><input id="plamt" type="number" class="inp" style="margin-top:0" placeholder="+ เพิ่ม / − หัก"></div>
  <button class="btn pri" style="width:100%;margin-top:8px" onclick="plAdjust()">ปรับยอด</button>
  <div class="row" style="margin-top:8px;gap:8px"><button class="btn" style="flex:1" onclick="plPass()">เพิ่มพาสสะสม +1</button><button class="btn" style="flex:1" onclick="plLevel()">เพิ่มเลเวลเวอร์พาส +5</button></div>
@@ -3254,9 +3258,10 @@ function plDet(){if(!plSel||!plData)return plSel?'<div class="card"><div class="
  <div class="mut" style="margin-top:4px">ใส่ % ส่วนลดค่าค้นหาแต่ละด่าน (0-100) เว้นว่างหรือ 0 = ไม่มีส่วนลด มีผลเฉพาะผู้เล่นคนนี้เท่านั้น</div>
  <div class="gcg" style="margin-top:8px">${[0,1,2,3,4,5].map(i=>`<label class="gcl"><span>ด่านที่ ${i+1}</span><input id="plhxhd${i}" type="number" min="0" max="100" class="inp" value="${(u.hxhDisc&&u.hxhDisc[i])||''}"></label>`).join('')}</div>
  <button class="btn" style="width:100%;margin-top:8px" onclick="plHxhDisc()">บันทึกส่วนลด</button></div>
- ${plBanBox(u)}<div class="mut" id="plst" style="margin-top:8px"></div></div>${plMediaBox()}`}
-async function selPlayer(id){plSel=id;plData=null;plAvNew=undefined;plBgNew=undefined;const e=$('#pldet');if(e)e.innerHTML=plDet();const l=$('#pllist');if(l)l.innerHTML=plList();
+ ${behavAdminBoxHTML(plSel,plBehavData)}${plBanBox(u)}<div class="mut" id="plst" style="margin-top:8px"></div></div>${plMediaBox()}`}
+async function selPlayer(id){plSel=id;plData=null;plBehavData=null;plAvNew=undefined;plBgNew=undefined;const e=$('#pldet');if(e)e.innerHTML=plDet();const l=$('#pllist');if(l)l.innerHTML=plList();
  try{plData=(await db.ref('users/'+id).once('value')).val()||{}}catch(e){plData={};}
+ try{plBehavData=(await db.ref('behav/'+id).once('value')).val()||null}catch(e){plBehavData=null}
  const d=$('#pldet');if(d)d.innerHTML=plDet()}
 async function adminPatch(uid2,fn){const r=db.ref('users/'+uid2);await r.once('value');
  const res=await r.transaction(u=>{if(!u)return u;const o=JSON.parse(JSON.stringify(u));fn(o);o.ts=Math.max((u.ts||0)+1,Date.now());return o});return !!(res&&res.committed&&res.snapshot&&res.snapshot.val())}
@@ -3264,6 +3269,87 @@ async function plRun(msg,fn){const st=$('#plst');if(!plSel)return;st.textContent
  try{const ok=await adminPatch(plSel,fn);if(!ok){st.textContent='ไม่พบข้อมูลผู้เล่นคนนี้';return}plData=(await db.ref('users/'+plSel).once('value')).val()||{};st.textContent='✅ '+msg;const d=$('#pldet');if(d){d.innerHTML=plDet();const s2=$('#plst');if(s2)s2.textContent='✅ '+msg}}
  catch(e){st.textContent='ผิดพลาด: '+((e&&e.code)||'ลองใหม่')}}
 function addLog(o,m,n,cur){o.log=o.log||[];o.log.unshift({t:tstr(),m,n,cur});o.log=o.log.slice(0,80)}
+// ---------- ระบบคะแนนพฤติกรรม (Behavior Score System) ----------
+// เก็บแยกเป็นโหนดใหม่ behav/{uid} ทั้งหมด ไม่ยุ่งกับ users/$uid เดิม (กันกระทบกฎ Database เดิมที่ซับซ้อนอยู่แล้ว)
+const BEHAV_VIOLATIONS=[
+ [['ใช้คำพูดไม่สุภาพเล็กน้อย',-2],['ส่งข้อความรบกวนผู้อื่นซ้ำ ๆ',-2],['ก่อกวนในระบบแชท',-3],['ส่งข้อความโฆษณาซ้ำโดยไม่ได้รับอนุญาต',-3],['ใช้ชื่อโปรไฟล์ไม่เหมาะสม',-3]],
+ [['ด่าทอหรือดูหมิ่นผู้เล่นอื่น',-5],['กลั่นแกล้งผู้เล่นอื่นซ้ำ ๆ',-6],['เจตนาก่อกวนการแข่งขัน',-7],['แอบอ้างเป็นแอดมิน',-7],['ส่งเนื้อหาที่ไม่เหมาะสมซ้ำ ๆ',-8]],
+ [['คุกคามหรือข่มขู่ผู้เล่นอื่น',-10],['ใช้ช่องโหว่เพื่อแสวงหาประโยชน์โดยเจตนา',-12],['พยายามเข้าถึงบัญชีผู้อื่นโดยไม่ได้รับอนุญาต',-15],['หลอกลวงหรือฉ้อโกงผู้เล่น',-15],['กระทำผิดร้ายแรงซ้ำหลังได้รับคำเตือน',-20]]
+];
+const BEHAV_TIER_NAME=['ระดับ 1 — ปกติ','ระดับ 2 — กลาง','ระดับ 3 — สูง'];
+const BEHAV_CAP_PRICE={3:0,4:1000,5:2500,6:4500,7:5500,8:7500};
+let BV={},behavRefOff=null,behavInited=false,behavTimeOffset=0,behavClockOn=false;
+function behavFresh(){return{score:100,capTier:3,dailyEarned:0,dayKey:'',show:true,appealUsed:false,log:[]}}
+function behavStatusInfo(score){if(score<=0)return{label:'ถูกแบน',cls:'bad'};if(score<80)return{label:'เสี่ยงถูกแบน',cls:'bad'};if(score<90)return{label:'แจ้งเตือนครั้งที่ 1',cls:'wn'};return{label:'ปกติ',cls:'ok'}}
+function behavChip(score){const s=behavStatusInfo(score);return `<span class="chip ${s.cls==='ok'?'ok':s.cls==='wn'?'wn':''}"${s.cls==='bad'?' style="background:#d32f2f;color:#fff"':''}>${score}/100 · ${esc(s.label)}</span>`}
+function attachBehavClock(){if(behavClockOn)return;behavClockOn=true;try{db.ref('.info/serverTimeOffset').on('value',snap=>{behavTimeOffset=snap.val()||0})}catch(e){}}
+function behavNow(){return Date.now()+behavTimeOffset}
+function behavDayKey(){return new Date(behavNow()+7*36e5).toISOString().slice(0,10)} // เวลาไทย (UTC+7) จากเวลาเซิร์ฟเวอร์ ไม่ใช่นาฬิกาเครื่องผู้เล่น กันผู้เล่นปรับเวลาเครื่องเพื่อรีเซ็ตขีดจำกัดก่อนเวลาจริง
+function behavRoll(o){const dk=behavDayKey();if(o.dayKey!==dk){o.dayKey=dk;o.dailyEarned=0}}
+function attachBehav(){attachBehavClock();behavInited=false;behavRefOff=db.ref('behav/'+uid);
+ behavRefOff.on('value',snap=>{const v=snap.val()||behavFresh(),prev=BV.score;BV=v;
+  try{db.ref('leaderboard/'+uid).update({behavScore:v.show!==false?v.score:null,behavShow:v.show!==false}).catch(()=>{})}catch(e){}
+  if(behavInited&&typeof prev==='number'){
+   if(v.score<90&&prev>=90)notifyC({title:'แจ้งเตือนคะแนนพฤติกรรม',txt:'คะแนนพฤติกรรมของคุณลดลงต่ำกว่า 90 คะแนน ('+v.score+'/100) กรุณาตรวจสอบประวัติการกระทำผิดของบัญชีคุณ'});
+   if(v.score<80&&prev>=80)notifyC({title:'แจ้งเตือนคะแนนพฤติกรรม',txt:'คะแนนพฤติกรรมของคุณลดลงต่ำกว่า 80 คะแนน ('+v.score+'/100) เข้าสู่สถานะเสี่ยงถูกแบน หากทำผิดซ้ำอาจถูกระงับบัญชีทันที'});
+  }
+  behavInited=true;if(pg==='profile')R()},()=>{})}
+async function behavTxn(uid2,fn){if(!uid2)return null;const r=db.ref('behav/'+uid2);
+ const res=await r.transaction(o=>{o=o?JSON.parse(JSON.stringify(o)):behavFresh();behavRoll(o);fn(o);
+  if(typeof o.score==='number')o.score=Math.max(0,Math.min(100,Math.round(o.score)));
+  if(typeof o.capTier==='number')o.capTier=Math.max(3,Math.min(8,Math.round(o.capTier)));
+  if(typeof o.dailyEarned==='number')o.dailyEarned=Math.max(0,Math.round(o.dailyEarned));
+  return o});
+ return(res&&res.committed&&res.snapshot&&res.snapshot.exists())?res.snapshot.val():null}
+function behavEarnFromDuel(){if(!uid||isBanned())return;behavTxn(uid,o=>{const cap=o.capTier||3;if(o.dailyEarned<cap){o.dailyEarned+=1;const before=o.score,after=Math.min(100,before+1);if(after!==before){o.score=after;addLog(o,'เล่นแรงค์จบเกม ได้รับคะแนนพฤติกรรม',after-before,'behav')}}}).catch(()=>{})}
+async function behavToggleShow(){const cur=BV.show!==false;try{await behavTxn(uid,o=>{o.show=!cur});R()}catch(e){say('เปลี่ยนไม่สำเร็จ ลองใหม่')}}
+async function behavBuyCap(tier){const cur=BV.capTier||3;if(tier<=cur||!BEHAV_CAP_PRICE[tier])return;
+ const cost=BEHAV_CAP_PRICE[tier]-(BEHAV_CAP_PRICE[cur]||0);
+ if((S.gold||0)<cost){say('เหรียญทองไม่พอ ต้องการ '+fmt(cost)+' เหรียญทอง');return}
+ if(!(await dlg('ปลดล็อกขีดจำกัดคะแนนพฤติกรรม '+tier+' คะแนน/วัน แบบถาวร ด้วยเหรียญทอง '+fmt(cost)+'?','ปลดล็อก')))return;
+ try{const o=await behavTxn(uid,x=>{if((x.capTier||3)>=tier)return;x.capTier=tier;addLog(x,'ปลดล็อกขีดจำกัดคะแนนพฤติกรรม '+tier+' คะแนน/วัน (ถาวร)',0,'cap')});
+  if(!o||o.capTier<tier){say('ปลดล็อกไม่สำเร็จ ลองใหม่');return}
+  S.gold=(S.gold||0)-cost;addLog(S,'ปลดล็อกขีดจำกัดคะแนนพฤติกรรม '+tier+' คะแนน/วัน',-cost,'gold');save();
+  notifyC({title:'ปลดล็อกขีดจำกัดคะแนนสำเร็จ',txt:'คุณปลดล็อกขีดจำกัดคะแนนพฤติกรรม '+tier+' คะแนนต่อวันแบบถาวรแล้ว ไม่ต้องซื้อซ้ำในวันถัดไป'});
+  R()}catch(e){say('เกิดข้อผิดพลาด ลองใหม่')}}
+function behavProfileHTML(){const b=BV||{},score=b.score!=null?b.score:100,cap=b.capTier||3,earned=b.dailyEarned||0,show=b.show!==false;
+ const tierRow=t=>{const price=BEHAV_CAP_PRICE[t],owned=cap>=t,cost=price-(BEHAV_CAP_PRICE[cap]||0);
+  return `<div class="row" style="margin-top:6px"><span>สูงสุด ${t} คะแนน/วัน</span>${owned?'<span class="chip ok" style="margin-left:auto">ปลดล็อกแล้ว</span>':`<button class="btn gold" style="margin-left:auto" onclick="behavBuyCap(${t})">${fmt(cost)} 🪙</button>`}</div>`};
+ return `<div class="card"><b class="n">📋 คะแนนพฤติกรรม</b>
+ <div class="row" style="margin-top:8px;align-items:center;gap:12px"><b style="font-size:30px">${score}</b><div><div class="mut" style="font-size:12px">จากคะแนนเต็ม 100</div>${behavChip(score)}</div></div>
+ <div class="mut" style="margin-top:10px">รับคะแนนจากดวลแรงค์วันนี้แล้ว ${earned}/${cap} คะแนน (ระบบรีเซ็ตเที่ยงคืนตามเวลาไทย)</div>
+ <div class="row" style="margin-top:10px"><span class="mut">แสดงคะแนนให้ผู้เล่นอื่นเห็น</span><button class="btn" style="margin-left:auto" onclick="behavToggleShow()">${show?'ปิดการแสดง':'เปิดการแสดง'}</button></div>
+ <div class="mut" style="margin:14px 4px 2px">ปลดล็อกขีดจำกัดคะแนนต่อวันถาวรด้วยเหรียญทอง</div>
+ ${[4,5,6,7,8].map(tierRow).join('')}
+ <div class="mut" style="margin:14px 4px 2px">ประวัติคะแนนพฤติกรรม</div>
+ <table class="tbl">${(b.log||[]).slice(0,10).map(x=>`<tr><td class="mut" width="80">${x.t}</td><td>${esc(x.m)}</td><td align="right"><b style="color:${x.n<0?'#d32f2f':'var(--okt)'}">${x.n?(x.n>0?'+':'')+fmt(x.n):''}</b></td></tr>`).join('')||'<tr><td class="mut">ยังไม่มีประวัติ</td></tr>'}</table></div>`}
+function behavAdminBoxHTML(uid2,bd){const b=bd||behavFresh(),cap=b.capTier||3;
+ const vrow=(sev,idx)=>{const it=BEHAV_VIOLATIONS[sev][idx];return `<button class="mrow2" style="text-align:left" onclick="plBehavApply(${sev},${idx})"><span style="min-width:0">${esc(it[0])}</span><b style="color:#d32f2f">${it[1]}</b></button>`};
+ const tier=sev=>`<div class="mut" style="margin:8px 4px 4px;font-size:12px">${esc(BEHAV_TIER_NAME[sev])}</div><div style="display:grid;gap:4px">${BEHAV_VIOLATIONS[sev].map((_,i)=>vrow(sev,i)).join('')}</div>`;
+ return `<div class="card" style="margin-top:8px"><b class="n">📋 คะแนนพฤติกรรม</b>
+ <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px">${behavChip(b.score!=null?b.score:100)}<span class="chip">รับวันนี้ ${b.dailyEarned||0}/${cap}</span><span class="chip">ขีดจำกัด ${cap}/วัน</span>${b.appealUsed?'<span class="chip wn">ใช้สิทธิ์อุทธรณ์แล้ว</span>':''}</div>
+ <div style="max-height:260px;overflow:auto;margin-top:4px">${[0,1,2].map(tier).join('')}</div>
+ <div class="row" style="margin-top:10px;gap:8px"><input id="bvamt" type="number" class="inp" style="margin-top:0" placeholder="กำหนดเอง + เพิ่ม/− หัก"><button class="btn" style="margin-top:0" onclick="plBehavCustom()">ปรับ</button></div>
+ <textarea id="bvrs" rows="2" class="inp" placeholder="เหตุผล (สำหรับการปรับแบบกำหนดเอง)" maxlength="300"></textarea>
+ <div class="mut" style="font-size:11px;margin-top:6px">คะแนนเหลือ 0 ระบบจะแบนบัญชีอัตโนมัติ (ถาวร) ทันที</div></div>`}
+async function behavApplyDelta(delta,reason){if(!plSel)return;const id=plSel,st=$('#plst');st.textContent='กำลังบันทึก...';
+ try{let before=0;const o=await behavTxn(id,x=>{before=x.score;const after=Math.max(0,Math.min(100,before+delta));x.score=after;addLog(x,(delta>0?'แอดมินเพิ่มคะแนน: ':'แอดมินหักคะแนน: ')+reason,after-before,'behav')});
+  if(!o){st.textContent='บันทึกไม่สำเร็จ';return}
+  plBehavData=o;
+  const already=plData&&plData.ban&&(plData.ban.perm||(plData.ban.until&&plData.ban.until>Date.now()));
+  if(o.score<=0&&!already){
+   await plRun('แบนบัญชีอัตโนมัติ (คะแนนพฤติกรรมเหลือ 0)',u=>{u.ban={perm:true,reason:'คะแนนพฤติกรรมเหลือ 0 คะแนน (ระบบแบนอัตโนมัติจากคะแนนพฤติกรรม)',at:Date.now(),len:'ถาวร',src:'behav'};u.banAppeal=null;addLog(u,'ถูกระงับบัญชีอัตโนมัติ: คะแนนพฤติกรรมเหลือ 0',0,'pts')});
+   plSyncBanToLeaderboard(id,true);
+  }else{st.textContent='✅ บันทึกแล้ว ('+before+' → '+o.score+')';const d=$('#pldet');if(d)d.innerHTML=plDet()}
+  if($('#bvamt'))$('#bvamt').value='';if($('#bvrs'))$('#bvrs').value='';
+ }catch(e){st.textContent='ผิดพลาด: ลองใหม่'}}
+async function plBehavApply(sev,idx){const item=BEHAV_VIOLATIONS[sev]&&BEHAV_VIOLATIONS[sev][idx];if(!item||!plSel)return;
+ if(!(await dlg('หักคะแนนพฤติกรรม '+Math.abs(item[1])+' คะแนน จาก "'+item[0]+'"?','ยืนยัน')))return;
+ await behavApplyDelta(item[1],item[0])}
+async function plBehavCustom(){const amt=Math.round(+(($('#bvamt')||{}).value||0)),reason=(($('#bvrs')||{}).value||'').trim(),st=$('#plst');
+ if(!amt){st.textContent='ใส่จำนวนที่ไม่ใช่ 0';return}if(!reason){st.textContent='กรอกเหตุผล';return}
+ if(!(await dlg((amt>0?'เพิ่ม':'หัก')+'คะแนนพฤติกรรม '+Math.abs(amt)+' คะแนน?','ยืนยัน')))return;
+ await behavApplyDelta(amt,reason)}
 function plAdjust(){const cur=$('#plcur').value,amt=Math.round(+$('#plamt').value);if(!amt){$('#plst').textContent='ใส่จำนวนที่ไม่ใช่ 0';return}
  plRun((amt>0?'เพิ่ม ':'หัก ')+fmt(Math.abs(amt))+' '+CURN[cur]+' แล้ว',o=>{o[cur]=Math.max(0,(o[cur]||0)+amt);addLog(o,'แอดมินปรับยอด',amt,cur)})}
 function plHxhDisc(){const d=[0,1,2,3,4,5].map(i=>{const e=$('#plhxhd'+i);return e?Math.max(0,Math.min(100,Math.round(+e.value||0))):0});
@@ -3598,6 +3684,7 @@ async function duelSubmitRounds(){
   const before=rankState();rankApplyResult(won);
   const rec=arenaRecord1v1(won,false);
   duelResult={win:won,draw:false,before,after:rankState(),oppName:'คู่ต่อสู้จำลอง (บอท)',bot:true,gold:rec.gold,stats:rec.stats,heroId:arenaHeroId,oppHeroId:botHeroId};
+  behavEarnFromDuel();
   duelState='done';R();return}
  try{await db.ref('rankDuels/'+duelId+'/rounds/'+duelMySlot).set(duelRounds)}catch(e){}
  if(duelState==='play'){duelState='waitResult';R()} // อาจมีการสรุปผลไปแล้ว (duelFinish) ระหว่างรอ set() ถ้าคู่แข่งส่งผลไปก่อนแล้ว — อย่าทับสถานะ
@@ -3613,6 +3700,7 @@ function duelFinish(d){if(duelProcessed)return;duelProcessed=true;
  const rec=arenaRecord1v1(won,draw);
  duelResult={win:won,draw,before,after:rankState(),oppName:(d[oppSlot]&&d[oppSlot].email)||'คู่แข่ง',gold:rec.gold,stats:rec.stats,heroId:(d[mySlot]&&d[mySlot].heroId)||arenaHeroId,oppHeroId:(d[oppSlot]&&d[oppSlot].heroId)||'h1'};
  try{if(duelOff)duelOff.off()}catch(e){}duelOff=null;
+ behavEarnFromDuel();
  duelState='done';R()}
 function vDuel(){if(duelState==='queue')return duelQueueHTML();if(duelState==='matched')return duelMatchedHTML();if(duelState==='play')return duelPlayHTML();if(duelState==='waitResult')return duelWaitHTML();if(duelState==='done')return duelDoneHTML();return duelIdleHTML()}
 function duelIdleHTML(){const st=rankState();
@@ -4737,6 +4825,9 @@ const RTC_CFG={iceServers:[
  {urls:'turns:global.relay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}
 ]};
 let liveStage='list',liveActive={},liveActiveOff=null,liveMyStream=null,liveViewerPCs={},liveSignalOff=null,liveWatchPC=null,liveWatchBcUid=null,liveWatchStream=null,liveWatchBcOff=null,liveWatchStatus='connecting',liveWatchConnTimer=null;
+// เก็บข้อมูลวินิจฉัยไว้เฉยๆ เผื่อเชื่อมต่อไม่สำเร็จ จะได้รู้ว่าติดตรงไหน (ไม่ได้ offer เลย? ได้ offer แต่หาเส้นทางเชื่อมต่อไม่เจอ? ฯลฯ) แทนที่จะเดาสุ่ม — โชว์เป็นรหัสสั้นๆ ในหน้าจอ ถ้ายังเชื่อมต่อไม่ได้อีกให้ขอภาพหน้าจอตรงนี้มาดู
+let liveWatchDiag={types:{},answer:false,ice:'',conn:''};
+function liveDiagStr(){const d=liveWatchDiag,t=['host','srflx','relay'].map(k=>k+(d.types[k]?'✓':'✗')).join(' ');return `offer→host | answer${d.answer?'✓':'✗'} | ${t} | ice:${d.ice||'-'} conn:${d.conn||'-'}`}
 function goLive(){liveStage='list';attachLiveList();go('live')}
 function attachLiveList(){if(liveActiveOff)return;liveActiveOff=db.ref('live/active');liveActiveOff.on('value',snap=>{liveActive=snap.val()||{};if(pg==='live'&&liveStage==='list')R()},()=>{})}
 function detachLiveList(){if(liveActiveOff){try{liveActiveOff.off()}catch(e){}liveActiveOff=null}}
@@ -4802,15 +4893,16 @@ function liveEndHostSilent(){try{db.ref('live/active/'+uid).remove()}catch(e){}t
  Object.keys(liveViewerPCs).forEach(liveHostDropViewer);
  if(liveMyStream){liveMyStream.getTracks().forEach(t=>t.stop());liveMyStream=null}}
 function liveEndHost(){liveEndHostSilent();liveBackToList()}
-async function liveWatch(bcUid){liveWatchBcUid=bcUid;liveStage='watch';liveWatchStatus='connecting';go('live');
+async function liveWatch(bcUid){liveWatchBcUid=bcUid;liveStage='watch';liveWatchStatus='connecting';liveWatchDiag={types:{},answer:false,ice:'',conn:''};go('live');
  liveWatchPC=new RTCPeerConnection(RTC_CFG);liveWatchStream=new MediaStream();
  liveWatchPC.ontrack=e=>{(e.streams[0]?e.streams[0].getTracks():[e.track]).forEach(t=>{try{liveWatchStream.addTrack(t)}catch(er){}});
   // R() ด้านล่าง (ตอนสถานะเพิ่งเปลี่ยนเป็น connected) จะวาด DOM ใหม่ทั้งหมด รวมถึง <video> ตัวเดิมที่เพิ่งผูกสตรีมไปด้านบนด้วย
   // ต้องเรียก liveWatchAttachVideo() ซ้ำอีกทีหลัง R() เสมอ ไม่งั้น <video> ตัวใหม่จะว่างเปล่า กลายเป็นจอดำค้างตลอด
   if(liveWatchStatus!=='connected'){liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(er){}if(pg==='live'&&liveStage==='watch')R()}
   liveWatchAttachVideo()};
- liveWatchPC.onicecandidate=e=>{if(e.candidate)db.ref('live/signal/'+bcUid+'/'+uid+'/iceFromViewer').push(e.candidate.toJSON())};
- liveWatchPC.onconnectionstatechange=()=>{const st=liveWatchPC.connectionState;
+ liveWatchPC.onicecandidate=e=>{if(e.candidate){db.ref('live/signal/'+bcUid+'/'+uid+'/iceFromViewer').push(e.candidate.toJSON());if(e.candidate.type)liveWatchDiag.types[e.candidate.type]=true}};
+ liveWatchPC.oniceconnectionstatechange=()=>{liveWatchDiag.ice=liveWatchPC.iceConnectionState};
+ liveWatchPC.onconnectionstatechange=()=>{const st=liveWatchPC.connectionState;liveWatchDiag.conn=st;
   if(st==='connected'){const changed=liveWatchStatus!=='connected';liveWatchStatus='connected';try{clearTimeout(liveWatchConnTimer)}catch(e){}if(changed&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid)R();liveWatchAttachVideo();return}
   if(['failed','disconnected','closed'].includes(st)&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid){
    if(liveWatchStatus==='connected')liveWatchEnded(false);else{liveWatchStatus='failed';try{clearTimeout(liveWatchConnTimer)}catch(e){}R()}}};
@@ -4819,7 +4911,7 @@ async function liveWatch(bcUid){liveWatchBcUid=bcUid;liveStage='watch';liveWatch
  try{const offer=await liveWatchPC.createOffer({offerToReceiveVideo:true,offerToReceiveAudio:true});await liveWatchPC.setLocalDescription(offer);
   const myPath='live/signal/'+bcUid+'/'+uid;db.ref(myPath).onDisconnect().remove();
   await db.ref(myPath+'/offer').set({type:offer.type,sdp:offer.sdp});
-  db.ref(myPath+'/answer').on('value',snap=>{const a=snap.val();if(a&&liveWatchPC&&!liveWatchPC.currentRemoteDescription)liveWatchPC.setRemoteDescription(new RTCSessionDescription(a)).then(()=>{if(liveWatchPC&&liveWatchPC.__flushIce)liveWatchPC.__flushIce()}).catch(()=>{})});
+  db.ref(myPath+'/answer').on('value',snap=>{const a=snap.val();if(a)liveWatchDiag.answer=true;if(a&&liveWatchPC&&!liveWatchPC.currentRemoteDescription)liveWatchPC.setRemoteDescription(new RTCSessionDescription(a)).then(()=>{if(liveWatchPC&&liveWatchPC.__flushIce)liveWatchPC.__flushIce()}).catch(()=>{})});
   liveIceListen(db.ref(myPath+'/iceFromBroadcaster'),liveWatchPC);
   liveWatchBcOff=db.ref('live/active/'+bcUid);liveWatchBcOff.on('value',snap=>{if(!snap.exists()&&pg==='live'&&liveStage==='watch'&&liveWatchBcUid===bcUid)liveWatchEnded(true)})}
  catch(e){say('เข้าชมไลฟ์ไม่สำเร็จ ลองใหม่');liveLeaveWatch();liveBackToList()}}
@@ -4847,7 +4939,7 @@ function liveWatchHTML(){const bc=liveActive[liveWatchBcUid]||{};
  const overlay=liveWatchStatus==='connecting'
   ?`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;background:rgba(0,0,0,.55)"><div style="font-size:30px">⏳</div><div style="font-size:13px">กำลังเชื่อมต่อไลฟ์สด...</div><div class="mut" style="font-size:11px;color:#ccc">อาจใช้เวลาสักครู่ ถ้าเครือข่ายของทั้งสองฝั่งไม่เอื้อ</div></div>`
   :liveWatchStatus==='failed'
-  ?`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;background:rgba(0,0,0,.75);padding:16px;text-align:center"><div style="font-size:34px">📡</div><b style="font-size:14px">เชื่อมต่อไลฟ์สดไม่สำเร็จ</b><div class="mut" style="font-size:12px;color:#ddd">อาจเป็นเพราะเครือข่าย/อินเทอร์เน็ตของคนไลฟ์หรือของคุณไม่เอื้อให้เชื่อมต่อถึงกัน ลองใหม่อีกครั้ง หรือเปลี่ยนจาก WiFi เป็นเน็ตมือถือ (หรือสลับกัน) แล้วลองดู</div><button class="btn gold" onclick="liveWatchRetry()">🔄 ลองเชื่อมต่อใหม่</button></div>`
+  ?`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;background:rgba(0,0,0,.75);padding:16px;text-align:center"><div style="font-size:34px">📡</div><b style="font-size:14px">เชื่อมต่อไลฟ์สดไม่สำเร็จ</b><div class="mut" style="font-size:12px;color:#ddd">อาจเป็นเพราะเครือข่าย/อินเทอร์เน็ตของคนไลฟ์หรือของคุณไม่เอื้อให้เชื่อมต่อถึงกัน ลองใหม่อีกครั้ง หรือเปลี่ยนจาก WiFi เป็นเน็ตมือถือ (หรือสลับกัน) แล้วลองดู</div><button class="btn gold" onclick="liveWatchRetry()">🔄 ลองเชื่อมต่อใหม่</button><div class="mut" style="font-size:10px;color:#888;margin-top:4px;word-break:break-all">${esc(liveDiagStr())}</div></div>`
   :'';
  return `<div class="card" style="margin-top:0"><button class="btn" onclick="liveLeaveAndBack()">← ออกจากไลฟ์</button></div>
  <div class="card"><div class="liveVidWrap"><video id="liveWatchVid" autoplay playsinline></video><span class="liveBadge">🔴 LIVE</span><button id="liveUnmuteBtn" class="chip" style="position:absolute;right:10px;bottom:10px;display:none" onclick="liveUnmute()">🔇 แตะเพื่อเปิดเสียง</button>${overlay}</div>
@@ -6164,7 +6256,7 @@ function boot(){try{
    uid=u.uid;isAdmin=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();if(isAdmin){try{localStorage.setItem(HXH_HINT_KEY,'1')}catch(e){}}
    if(attachedUid===uid){ready=true;return} // auth SDK just re-validated the same session (token refresh, tab refocus, etc.) — nothing actually changed, so don't touch the screen at all
    attachedUid=uid;
-   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachMyWcColorReq();attachPyCfg();attachMyPyCourseReq();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll();attachPyCourseReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
+   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachMyWcColorReq();attachPyCfg();attachMyPyCourseReq();attachBehav();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll();attachPyCourseReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
  }catch(e){$('#v').innerHTML='<div class="card" style="margin-top:0"><b class="n">เชื่อมต่อ Firebase ไม่สำเร็จ</b><div class="mut" style="margin-top:6px">'+esc((e&&e.message)||'')+'</div></div>'}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 boot();
