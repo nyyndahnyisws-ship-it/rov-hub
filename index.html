@@ -2498,7 +2498,7 @@ function vRedeemCode(){return `<div class="card" style="margin-top:0"><b class="
 <div class="mut" id="rcst" style="margin-top:8px"></div>
 <button class="btn gold" id="rcbtn" style="width:100%;margin-top:6px" onclick="redeemCode()">ใช้โค้ด</button></div>`}
 function showCodeReward(code,data){return new Promise(res=>{
- const rows=[['points','คะแนน',''],['gold','เหรียญทอง','🪙'],['jade','หยกเขียว','💎'],['coin','เหรียญกิจกรรม','🪂'],['tix','ตั๋วกระโดด','🎵']]
+ const rows=[['points','คะแนน',''],['gold','เหรียญทอง','🪙'],['jade','หยกเขียว','💎'],['coin','เหรียญกิจกรรม','🪂'],['tix','ตั๋วกระโดด','🎵'],['wpnIron','เหล็ก','🔩'],['wpnWood','ไม้','🪵'],['wpnVib','ไวเบเนียม','💠'],['wpnCoin','เหรียญฟาร์ม','⚒️']]
   .filter(([k])=>data[k]>0).map(([k,label,ic])=>`<div style="margin-top:14px"><div style="font-size:30px;font-weight:800;animation:boxpop .4s ease-out">${ic?ic+' ':''}+${fmt(data[k])}</div><div style="opacity:.9">${label}</div></div>`).join('');
  $('#dlg').innerHTML=`<div class="ov" style="align-items:center;justify-content:center;background:var(--pri)"><div style="text-align:center;color:#fff;padding:20px;width:100%;max-width:340px">
  <div style="font-size:44px">🎁</div>
@@ -2527,6 +2527,12 @@ async function redeemCode(){const st=$('#rcst'),bt=$('#rcbtn'),code=$('#rcin').v
   if(data.jade){S.jade=(S.jade||0)+data.jade;S.log=S.log||[];S.log.unshift({t:tstr(),m:tag,n:data.jade,cur:'jade'});S.log=S.log.slice(0,80);save()}
   if(data.coin){S.jumpCoin=(S.jumpCoin||0)+data.coin;save()}
   if(data.tix){S.jump=S.jump||{};S.jump.tix=(S.jump.tix||0)+data.tix;save()}
+  if(data.wpnIron||data.wpnWood||data.wpnVib||data.wpnCoin){try{await wpnTxn(x=>{
+   if(data.wpnIron){x.iron=(x.iron||0)+data.wpnIron;wpnAddLog(x,tag,data.wpnIron,'iron')}
+   if(data.wpnWood){x.wood=(x.wood||0)+data.wpnWood;wpnAddLog(x,tag,data.wpnWood,'wood')}
+   if(data.wpnVib){x.vib=(x.vib||0)+data.wpnVib;wpnAddLog(x,tag,data.wpnVib,'vib')}
+   if(data.wpnCoin){x.coin=(x.coin||0)+data.wpnCoin;wpnAddLog(x,tag,data.wpnCoin,'coin')}
+  })}catch(e){}}
   $('#rcin').value='';R()}
  catch(e){await wait;st.textContent='ผิดพลาด: '+((e&&e.code)||'ลองใหม่')}bt.disabled=false}
 
@@ -3372,6 +3378,14 @@ function plDet(){if(!plSel||!plData)return plSel?'<div class="card"><div class="
  <div class="mut" style="margin-top:4px">ใส่ % ส่วนลดค่าค้นหาแต่ละด่าน (0-100) เว้นว่างหรือ 0 = ไม่มีส่วนลด มีผลเฉพาะผู้เล่นคนนี้เท่านั้น</div>
  <div class="gcg" style="margin-top:8px">${[0,1,2,3,4,5].map(i=>`<label class="gcl"><span>ด่านที่ ${i+1}</span><input id="plhxhd${i}" type="number" min="0" max="100" class="inp" value="${(u.hxhDisc&&u.hxhDisc[i])||''}"></label>`).join('')}</div>
  <button class="btn" style="width:100%;margin-top:8px" onclick="plHxhDisc()">บันทึกส่วนลด</button></div>
+ <div class="card" style="margin-top:8px"><b class="n" style="font-size:14px">🗡️ ระบบอาวุธ/ฟาร์ม (เสกให้ผู้เล่นคนนี้โดยตรง)</b>
+ <div class="mut" style="margin-top:4px">ไม่ผ่านโค้ด มีผลทันที เลขติดลบ = หัก (เหล็ก/ไม้ถูกเพดานตามค่า resCap ที่ตั้งในแท็บ 🗡️ อาวุธ)</div>
+ <div class="row" style="margin-top:8px;gap:8px"><select id="plwcur" class="inp" style="margin-top:0"><option value="iron">🔩 เหล็ก</option><option value="wood">🪵 ไม้</option><option value="vib">💠 ไวเบเนียม</option><option value="coin">⚒️ เหรียญฟาร์ม</option></select><input id="plwamt" type="number" class="inp" style="margin-top:0" placeholder="+ เพิ่ม / − หัก"></div>
+ <button class="btn pri" style="width:100%;margin-top:8px" onclick="plWpnAdjust()">ปรับยอดอาวุธ/ฟาร์ม</button>
+ <div class="mut" style="margin-top:12px">ตั้งอาวุธที่ถืออยู่ (เผื่อบั๊ก/ตีบวกพลาดแล้วอยากคืนของให้)</div>
+ <div class="row" style="margin-top:6px;gap:8px"><select id="plwtype" class="inp" style="margin-top:0"><option value="">ไม่มีอาวุธ</option><option value="knife">มีด</option><option value="cue">ไม้พลู</option></select><select id="plwtier" class="inp" style="margin-top:0"><option value="0">พื้นฐาน</option><option value="1">+0</option><option value="2">+1</option><option value="3">+2 (สูงสุด)</option></select></div>
+ <button class="btn" style="width:100%;margin-top:8px" onclick="plWpnSetWeapon()">ตั้งอาวุธ</button>
+ <div class="mut" id="plwst" style="margin-top:6px"></div></div>
  ${behavAdminBoxHTML(plSel,plBehavData)}${plBanBox(u)}<div class="mut" id="plst" style="margin-top:8px"></div></div>${plMediaBox()}`}
 async function selPlayer(id){plSel=id;plData=null;plBehavData=null;plAvNew=undefined;plBgNew=undefined;const e=$('#pldet');if(e)e.innerHTML=plDet();const l=$('#pllist');if(l)l.innerHTML=plList();
  try{plData=(await db.ref('users/'+id).once('value')).val()||{}}catch(e){plData={};}
@@ -3475,6 +3489,20 @@ function plTheme(){plRun('ปลดล็อกธีมแล้ว',o=>{o.them
 function plHxhTheme(){plRun('ปลดล็อกธีมคอลแลป HxH แล้ว (ตั้งคริสตัลครบ 6/6)',o=>{o.hxhThemeUnlocked=true;o.hxhCry=[{won:true},{won:true},{won:true},{won:true},{won:true},{won:true}]})}
 function plItem(){const n=$('#plitem').value.trim();if(!n){$('#plst').textContent='กรอกชื่อไอเทม';return}
  plRun('มอบ "'+n+'" แล้ว',o=>{o.inventory=o.inventory||[];o.inventory.unshift({name:n,icon:'',desc:'เวอร์พาส Lv.0 (มอบโดยแอดมิน)',price:0,t:tstr()});addLog(o,'แอดมินมอบไอเทม: '+n,0,'pts')})}
+const WPNCURN={iron:'เหล็ก',wood:'ไม้',vib:'ไวเบเนียม',coin:'เหรียญฟาร์ม'};
+async function plWpnAdjust(){if(!plSel)return;const cur=$('#plwcur').value,amt=Math.round(+$('#plwamt').value),st=$('#plwst');
+ if(!amt){st.textContent='ใส่จำนวนที่ไม่ใช่ 0';return}
+ st.textContent='กำลังบันทึก...';
+ try{const o=await wpnTxn(x=>{x[cur]=Math.max(0,(x[cur]||0)+amt);wpnAddLog(x,'แอดมินปรับยอด',amt,cur)},plSel);
+  if(!o){st.textContent='ผิดพลาด ลองใหม่';return}
+  st.textContent='✅ '+(amt>0?'เพิ่ม ':'หัก ')+fmt(Math.abs(amt))+' '+WPNCURN[cur]+' แล้ว'}
+ catch(e){st.textContent='ผิดพลาด: '+((e&&e.code)||'ลองใหม่')}}
+async function plWpnSetWeapon(){if(!plSel)return;const ty=$('#plwtype').value,tier=+$('#plwtier').value,st=$('#plwst');
+ st.textContent='กำลังบันทึก...';
+ try{const o=await wpnTxn(x=>{if(!ty){x.wtype=null;x.wtier=-1;wpnAddLog(x,'แอดมินปลดอาวุธ',0,null)}else{x.wtype=ty;x.wtier=tier;wpnAddLog(x,'แอดมินตั้งอาวุธ: '+(ty==='knife'?'มีด':'ไม้พลู')+' '+(tier===0?'พื้นฐาน':wpnEnhLabel(tier)),0,null)}},plSel);
+  if(!o){st.textContent='ผิดพลาด ลองใหม่';return}
+  st.textContent='✅ ตั้งอาวุธแล้ว'}
+ catch(e){st.textContent='ผิดพลาด: '+((e&&e.code)||'ลองใหม่')}}
 async function plBroadcast(){const cur=$('#bccur').value,amt=Math.round(+$('#bcamt').value),st=$('#bcst');if(!amt){st.textContent='ใส่จำนวน';return}
  if(!(await dlg((amt>0?'แจก ':'หัก ')+fmt(Math.abs(amt))+' '+CURN[cur]+' ให้ผู้เล่นทั้งหมด '+leaderboard.length+' คน ?','ยืนยัน')))return;
  let ok=0;for(let i=0;i<leaderboard.length;i++){st.textContent='กำลังดำเนินการ '+(i+1)+'/'+leaderboard.length;try{if(await adminPatch(leaderboard[i].uid,o=>{o[cur]=Math.max(0,(o[cur]||0)+amt);addLog(o,'แอดมินแจก/ปรับยอดทั้งระบบ',amt,cur)}))ok++}catch(e){}}
@@ -3541,24 +3569,36 @@ function vAdminCodes(){const I="width:100%;font:15px 'Noto Sans Thai';padding:11
   <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">🪂 เหรียญกิจกรรม</span><input id="cdcoin" type="number" min="0" max="1000000" value="0" class="inp"></label>
   <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">🎵 ตั๋วกระโดด</span><input id="cdtix" type="number" min="0" max="100000" value="0" class="inp"></label>
  </div>
+ <div class="mut" style="margin-top:10px">ระบบอาวุธ/ฟาร์ม (ใหม่)</div>
+ <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap">
+  <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">🔩 เหล็ก</span><input id="cdwiron" type="number" min="0" max="100000" value="0" class="inp"></label>
+  <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">🪵 ไม้</span><input id="cdwwood" type="number" min="0" max="100000" value="0" class="inp"></label>
+  <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">💠 ไวเบเนียม</span><input id="cdwvib" type="number" min="0" max="100000" value="0" class="inp"></label>
+  <label style="flex:1;min-width:120px"><span class="mut" style="font-size:12px">⚒️ เหรียญฟาร์ม</span><input id="cdwcoin" type="number" min="0" max="2000000" value="0" class="inp"></label>
+ </div>
  <label class="mut" style="display:block;margin-top:10px">คำอธิบาย (ไม่บังคับ)</label><input id="cddesc" class="inp" placeholder="เช่น โค้ดฉลองเปิดตัว">
  <label class="mut" style="display:block;margin-top:10px">วันและเวลาหมดอายุ</label><input id="cdexp" type="datetime-local" class="inp">
  <button class="btn pri" id="cdbtn" style="width:100%;margin-top:12px" onclick="addCode()">สร้างโค้ด</button><div class="mut" id="cdst" style="margin-top:6px"></div></div>
  <div class="card"><b class="n">โค้ดที่สร้างไว้</b><div id="cdlist">${codesList()}</div></div>`}
 function genCode(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let v='';for(let i=0;i<8;i++)v+=ch[Math.floor(Math.random()*ch.length)];$('#cdcode').value=v}
-function codeFillAll(){ // ปุ่มลัด: เติมรางวัลทุกชนิดในเกมให้ในคลิกเดียว (คะแนน/เหรียญทอง/หยกเขียว/เหรียญกิจกรรม/ตั๋วกระโดด)
+function codeFillAll(){ // ปุ่มลัด: เติมรางวัลทุกชนิดในเกมให้ในคลิกเดียว (คะแนน/เหรียญทอง/หยกเขียว/เหรียญกิจกรรม/ตั๋วกระโดด/ระบบอาวุธ)
  $('#cdpts').value=500;$('#cdgold').value=200;$('#cdjade').value=50;$('#cdcoin').value=300;$('#cdtix').value=10;
+ $('#cdwiron').value=20;$('#cdwwood').value=20;$('#cdwvib').value=1;$('#cdwcoin').value=500;
  if(!$('#cddesc').value)$('#cddesc').value='โค้ดรางวัลรวมทุกอย่าง'}
 function codeReadRewards(){return {
  points:Math.max(0,Math.round(+$('#cdpts').value||0)),
  gold:Math.max(0,Math.round(+$('#cdgold').value||0)),
  jade:Math.max(0,Math.round(+$('#cdjade').value||0)),
  coin:Math.max(0,Math.round(+$('#cdcoin').value||0)),
- tix:Math.max(0,Math.round(+$('#cdtix').value||0))}}
+ tix:Math.max(0,Math.round(+$('#cdtix').value||0)),
+ wpnIron:Math.max(0,Math.round(+$('#cdwiron').value||0)),
+ wpnWood:Math.max(0,Math.round(+$('#cdwwood').value||0)),
+ wpnVib:Math.max(0,Math.round(+$('#cdwvib').value||0)),
+ wpnCoin:Math.max(0,Math.round(+$('#cdwcoin').value||0))}}
 async function addCode(){const st=$('#cdst'),bt=$('#cdbtn');let code=$('#cdcode').value.trim().toUpperCase().replace(/\s+/g,'');
  const rw=codeReadRewards(),desc=$('#cddesc').value.trim(),exp=$('#cdexp').value;
  if(!code){st.textContent='กรอกโค้ด';return}
- if(!(rw.points>0||rw.gold>0||rw.jade>0||rw.coin>0||rw.tix>0)){st.textContent='ใส่รางวัลอย่างน้อย 1 ชนิด (มากกว่า 0)';return}
+ if(!(rw.points>0||rw.gold>0||rw.jade>0||rw.coin>0||rw.tix>0||rw.wpnIron>0||rw.wpnWood>0||rw.wpnVib>0||rw.wpnCoin>0)){st.textContent='ใส่รางวัลอย่างน้อย 1 ชนิด (มากกว่า 0)';return}
  if(!exp){st.textContent='เลือกวันและเวลาหมดอายุ';return}
  const expiresAt=new Date(exp).getTime();if(isNaN(expiresAt)){st.textContent='วันที่ไม่ถูกต้อง';return}
  if(expiresAt<=Date.now()){st.textContent='เวลาหมดอายุต้องอยู่ในอนาคต';return}
@@ -3573,6 +3613,10 @@ function codeRewardSummary(c){const parts=[];
  if(c.jade)parts.push('+'+fmt(c.jade)+' 💎');
  if(c.coin)parts.push('+'+fmt(c.coin)+' 🪂เหรียญกิจกรรม');
  if(c.tix)parts.push('+'+fmt(c.tix)+' 🎵ตั๋ว');
+ if(c.wpnIron)parts.push('+'+fmt(c.wpnIron)+' 🔩เหล็ก');
+ if(c.wpnWood)parts.push('+'+fmt(c.wpnWood)+' 🪵ไม้');
+ if(c.wpnVib)parts.push('+'+fmt(c.wpnVib)+' 💠ไวเบเนียม');
+ if(c.wpnCoin)parts.push('+'+fmt(c.wpnCoin)+' ⚒️เหรียญฟาร์ม');
  return parts.join(' · ')||'ไม่มีรางวัล'}
 const codesList=()=>codes.length?`<table class="tbl">${codes.map(c=>{const used=Object.keys(c.usedBy||{}).length,exp=c.expiresAt?new Date(c.expiresAt):null,isExp=exp&&Date.now()>exp.getTime();
  return `<tr><td><span class="code">${esc(c.code)}</span><div class="mut">${codeRewardSummary(c)}${c.desc?' · '+esc(c.desc):''}</div><div class="mut">${isExp?'<span style="color:#d32f2f">หมดอายุแล้ว</span>':exp?'หมดอายุ '+exp.toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'ไม่มีวันหมดอายุ'} · ใช้ไปแล้ว ${used} คน</div></td><td align="right"><button class="chip" onclick="delCode('${c.code}')">ลบ</button></td></tr>`}).join('')}</table>`:'<div class="mut" style="margin-top:6px">ยังไม่มีโค้ด</div>';
@@ -5944,7 +5988,7 @@ function attachWpnInv(){wpnInvRefOff=db.ref('wpnInv/'+uid);
   if(['wpnfarm','wpncraft','wpnmarket'].includes(pg))R()
  },()=>{})}
 function wpnAddLog(o,m,n,cur){o.log=o.log||[];o.log.unshift({t:tstr(),m,n,cur});o.log=o.log.slice(0,60)}
-async function wpnTxn(fn){if(!uid)return null;const r=db.ref('wpnInv/'+uid);
+async function wpnTxn(fn,targetUid){const u=targetUid||uid;if(!u)return null;const r=db.ref('wpnInv/'+u);
  const res=await r.transaction(o=>{o=o?JSON.parse(JSON.stringify(o)):wpnInvFresh();
   const ok=fn(o);if(ok===false)return;
   if(typeof o.iron==='number')o.iron=Math.max(0,Math.min(WPNCFG.resCap,Math.round(o.iron)));
