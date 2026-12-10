@@ -131,9 +131,11 @@
 .wctxt-neon{color:#d86bff;text-shadow:0 0 6px #b14bff,0 0 14px #8a2be2;animation:wcPulse 1.4s ease-in-out infinite;font-weight:700}
 .wctxt-fire{background:linear-gradient(90deg,#ff2d00,#ff9900,#ffd400,#ff2d00);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2s linear infinite;font-weight:700}
 .wctxt-blood{background:linear-gradient(90deg,#0a0000,#7a0000,#ff1744,#7a0000,#0a0000);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2.4s linear infinite,wcBloodGlow 1.6s ease-in-out infinite;font-weight:800}
+.wctxt-bullet{background:linear-gradient(90deg,#1b1d24,#c9a227,#fff3c4,#1b1d24);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 1.8s linear infinite,wcBulletFlash .9s ease-in-out infinite;font-weight:800}
 @keyframes wcRainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes wcBloodGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(122,0,0,.35))}50%{filter:drop-shadow(0 0 9px rgba(255,23,68,.95)) drop-shadow(0 0 16px rgba(0,0,0,.75))}}
+@keyframes wcBulletFlash{0%,78%,100%{filter:drop-shadow(0 0 1px rgba(255,255,255,.2))}88%{filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,210,80,.65))}}
 .pycode{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre;margin-top:6px}
 .pyedit{width:100%;min-height:160px;margin-top:8px;background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;resize:vertical;box-sizing:border-box}
 .pyout{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-top:6px;border:1px solid var(--line)}
@@ -1972,7 +1974,7 @@ const HWNI={home:'nhome',missions:'ntarget',lib:'nbook',rank:'ntrophy',more:'nme
 const NAV=[['home','🏠','หน้าหลัก'],['missions','🎯','ภารกิจ'],['lib','📚','คลัง'],['rank','🏆','อันดับ'],['more','☰','เพิ่มเติม']];
 const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์'],pycourse:['เรียนเขียนโค้ด Python','บทเรียน + ลองเขียนโค้ดเอง + เช็คผลลัพธ์จริง'],pylesson:['บทเรียน Python','อ่าน ลองเขียน รันโค้ด แล้วเช็คคำตอบ']};
 const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',wpnfarm:'rank',wpncraft:'rank',wpnmarket:'rank',live:'more',worldchat:'more',pycourse:'more',pylesson:'more'}[pg]||pg)===k;
-function go(k){if(k!=='chat')stopChat();if(pg==='live'&&k!=='live')liveTeardown();if(pg==='photos'&&k!=='photos')phDetach();pg=k;cur=null;if(k==='shop'&&!S.shopSeen){S.shopSeen=true;save()}R();window.scrollTo(0,0)}
+function go(k){wpnMsg='';wpnMsg2='';if(k!=='chat')stopChat();if(pg==='live'&&k!=='live')liveTeardown();if(pg==='photos'&&k!=='photos')phDetach();pg=k;cur=null;if(k==='shop'&&!S.shopSeen){S.shopSeen=true;save()}R();window.scrollTo(0,0)}
 function openC(id){const c0=content.find(x=>x.id===id);if(c0&&c0.type==='video'){openVF(id);return}cur=id;pg='view';R();window.scrollTo(0,0)}
 function claimC(id){const c=content.find(x=>x.id===id);if(!c||S.seen[id])return;S.seen[id]=true;bpEvt('content');add(c.pts,(tn(c.type)||'เนื้อหา')+': '+c.title);R()}
 
@@ -5522,7 +5524,7 @@ function wcFreeColorActive(){return !!(WCCFG.freeColorUntil&&Date.now()<WCCFG.fr
 function wcImgAllowed(){return isSvipTier()||wcFreeImgActive()}
 function wcColorAllowed(){return wcColorUnlocked()||wcFreeColorActive()}
 const WC_PLAIN_COLORS=['#e8edf0','#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899','#94a3b8'];
-const WC_SPECIAL_COLORS=[{id:'rainbow',label:'🌈 รุ้งไหลลื่น'},{id:'gold',label:'✨ ประกายทอง'},{id:'neon',label:'💜 นีออนพัลส์'},{id:'fire',label:'🔥 เปลวไฟ'},{id:'blood',label:'🖤 ราชันเลือด'}];
+const WC_SPECIAL_COLORS=[{id:'rainbow',label:'🌈 รุ้งไหลลื่น'},{id:'gold',label:'✨ ประกายทอง'},{id:'neon',label:'💜 นีออนพัลส์'},{id:'fire',label:'🔥 เปลวไฟ'},{id:'blood',label:'🖤 ราชันเลือด'},{id:'bullet',label:'🔫 วิถีกระสุน'}];
 function wcColTxt(m){if(m.colT==='s'&&WC_SPECIAL_COLORS.some(c=>c.id===m.col))return `<span class="wctxt-${m.col}">${esc(m.t||'')}</span>`;if(m.colT==='p'&&m.col)return `<span style="color:${esc(m.col)}">${esc(m.t||'')}</span>`;return esc(m.t||'')}
 // ตัวกรองคำต้องห้าม: ฝั่งไคลเอนต์เท่านั้น (เหมือน rate/minStake ของหวย) กัน spam/คำหยาบทั่วไป ไม่ใช่ระบบความปลอดภัยระดับเซิร์ฟเวอร์
 function wcBanned(t){const low=t.toLowerCase();return (WCCFG.bannedWords||[]).some(w=>w&&low.includes(String(w).toLowerCase()))}
@@ -6000,10 +6002,10 @@ async function wpnTxn(fn,targetUid){const u=targetUid||uid;if(!u)return null;con
  return(res&&res.committed&&res.snapshot&&res.snapshot.exists())?res.snapshot.val():null}
 
 // ---------- ขุดเหล็ก / ตัดไม้ ----------
-let wpnMineBusy=false,wpnMineKind=null,wpnMineUntil=0,wpnMineTick=null;
+let wpnMsg='',wpnMsg2='';let wpnMineBusy=false,wpnMineKind=null,wpnMineUntil=0,wpnMineTick=null;
 function wpnMineStart(kind){if(wpnMineBusy||isBanned()||!uid)return;
- const cur=WI[kind]||0;if(cur>=WPNCFG.resCap){const e=$('#wpnst');if(e)e.textContent='กระเป๋าเต็มแล้ว ('+WPNCFG.resCap+'/'+WPNCFG.resCap+')';return}
- wpnMineBusy=true;wpnMineKind=kind;const dur=kind==='iron'?WPNCFG.mineMs:WPNCFG.chopMs;wpnMineUntil=Date.now()+dur;R();
+ const cur=WI[kind]||0;if(cur>=WPNCFG.resCap){wpnMsg='กระเป๋าเต็มแล้ว ('+WPNCFG.resCap+'/'+WPNCFG.resCap+')';R();return}
+ wpnMsg='';wpnMineBusy=true;wpnMineKind=kind;const dur=kind==='iron'?WPNCFG.mineMs:WPNCFG.chopMs;wpnMineUntil=Date.now()+dur;R();
  wpnMineTick=setInterval(()=>{
   const left=Math.max(0,wpnMineUntil-Date.now());
   const e=$('#wpnMineBar');if(e)e.style.width=(100-left/dur*100)+'%';
@@ -6014,7 +6016,7 @@ function wpnMineStop(){if(!wpnMineBusy)return;wpnMineBusy=false;wpnMineKind=null
 async function wpnMineFinish(kind){wpnMineBusy=false;wpnMineKind=null;
  const got=wpnRoll(WPNCFG.dropTable);const before=WI[kind]||0;
  const o=await wpnTxn(x=>{x[kind]=(x[kind]||0)+got;wpnAddLog(x,(kind==='iron'?'ขุดเหล็กได้ ':'ตัดไม้ได้ ')+got+' ชิ้น',got,kind)});
- const e=$('#wpnst');if(e)e.textContent=(kind==='iron'?'⛏️ ขุดได้เหล็ก ':'🪓 ตัดไม้ได้ ')+got+' ชิ้น'+((o&&o[kind]===before&&before>=WPNCFG.resCap)?' (กระเป๋าเต็มพอดี)':'');
+ wpnMsg=(kind==='iron'?'⛏️ ขุดได้เหล็ก ':'🪓 ตัดไม้ได้ ')+got+' ชิ้น'+((o&&o[kind]===before&&before>=WPNCFG.resCap)?' (กระเป๋าเต็มพอดี)':'');
  R()}
 
 // ---------- ตลาดซื้อขาย เหล็ก/ไม้/ไวเบเนียม ----------
@@ -6039,14 +6041,14 @@ async function wpnSell(kind,qty){if(!uid||isBanned())return;qty=Math.max(1,Math.
  const cur=WI[kind]||0;if(cur<qty){say('มี'+(kind==='iron'?'เหล็ก':'ไม้')+'ไม่พอ');return}
  const price=(kind==='iron'?WM.ironPrice:WM.woodPrice)||2;const earn=Math.round(qty/10*price);
  const o=await wpnTxn(x=>{if((x[kind]||0)<qty)return false;x[kind]-=qty;x.coin=(x.coin||0)+earn;wpnAddLog(x,'ขาย'+(kind==='iron'?'เหล็ก':'ไม้')+' '+qty+' ชิ้น',earn,'coin')});
- const e=$('#wpnst');if(!o){if(e)e.textContent='ขายไม่สำเร็จ ลองใหม่';return}
- if(e)e.textContent='ขาย'+(kind==='iron'?'เหล็ก':'ไม้')+' '+qty+' ชิ้น ได้ '+fmt(earn)+' เหรียญฟาร์ม';R()}
+ if(!o){wpnMsg2='ขายไม่สำเร็จ ลองใหม่';R();return}
+ wpnMsg2='ขาย'+(kind==='iron'?'เหล็ก':'ไม้')+' '+qty+' ชิ้น ได้ '+fmt(earn)+' เหรียญฟาร์ม';R()}
 async function wpnBuyVib(){if(!uid||isBanned())return;const price=WM.vibPrice||WPNCFG.vibPrice;
  if((WI.coin||0)<price){say('เหรียญฟาร์มไม่พอ ต้องการ '+fmt(price));return}
  if(!(await dlg('ซื้อไวเบเนียม 1 ชิ้น ด้วยเหรียญฟาร์ม '+fmt(price)+'?','ซื้อ')))return;
  const o=await wpnTxn(x=>{if((x.coin||0)<price)return false;x.coin-=price;x.vib=(x.vib||0)+1;wpnAddLog(x,'ซื้อไวเบเนียม 1 ชิ้น',-price,'coin')});
  if(!o){say('ซื้อไม่สำเร็จ ลองใหม่');return}
- R()}
+ wpnMsg2='💠 ซื้อไวเบเนียม 1 ชิ้นแล้ว';R()}
 
 function wpnResBarHTML(){
  if(!wpnMineBusy)return '';
@@ -6072,7 +6074,7 @@ function vWpnFarm(){
  <div class="card" style="display:flex;align-items:center;gap:12px">
   <div style="font-size:26px">⚒️</div><div style="flex:1"><b class="n">เหรียญฟาร์ม</b><div class="mut">${fmt(WI.coin||0)}</div></div>
  </div>
- <div class="mut" id="wpnst" style="min-height:18px;margin:4px 2px"></div>
+ <div class="mut" id="wpnst" style="min-height:18px;margin:4px 2px">${esc(wpnMsg||'')}</div>
  <div class="row" style="gap:8px">
   <button class="btn" style="flex:1" onclick="go('wpnmarket')">🏪 ตลาดซื้อขาย</button>
   <button class="btn" style="flex:1" onclick="go('wpncraft')">🔨 คราฟอาวุธ</button>
@@ -6107,7 +6109,7 @@ function vWpnMarket(){
   <div class="mut" style="margin:4px 0">คุณมี ${WI.vib||0} ชิ้น · เหรียญฟาร์ม ${fmt(WI.coin||0)}</div>
   <button class="btn pri" style="width:100%" onclick="wpnBuyVib()">ซื้อ 1 ชิ้น</button>
  </div>
- <div class="mut" id="wpnst2" style="min-height:18px;margin:4px 2px"></div>
+ <div class="mut" id="wpnst2" style="min-height:18px;margin:4px 2px">${esc(wpnMsg2||'')}</div>
  </div>`}
 
 // ---------- สูตรคำนวณค่าอาวุธปัจจุบัน (ใช้ทั้งหน้าคราฟและระบบต่อสู้) ----------
@@ -6130,19 +6132,20 @@ async function wpnCraftStart(kind){if(wpnCraftBusy||isBanned()||!uid)return;
   if((x[resKey]||0)<WPNCFG.craftRes)return false;
   x.coin-=WPNCFG.craftCost;x[resKey]-=WPNCFG.craftRes;
   wpnAddLog(x,'เริ่มคราฟ'+wpnCraftLabel(kind),-WPNCFG.craftCost,'coin')});
- const e=$('#wpnst');
- if(!o){if(e)e.textContent=(WI.wtier>-1)?'คุณมีอาวุธอยู่แล้ว ไม่สามารถคราฟซ้อนได้':'เงินหรือวัตถุดิบไม่พอ';return}
- wpnCraftBusy=true;wpnCraftKind=kind;wpnCraftUntil=Date.now()+WPNCFG.craftMs;R();
+ if(!o){wpnMsg=(WI.wtier>-1)?'คุณมีอาวุธอยู่แล้ว ไม่สามารถคราฟซ้อนได้':'เงินหรือวัตถุดิบไม่พอ';R();return}
+ wpnMsg='';wpnCraftBusy=true;wpnCraftKind=kind;wpnCraftUntil=Date.now()+WPNCFG.craftMs;R();
  wpnCraftTick=setInterval(()=>{
   const left=Math.max(0,wpnCraftUntil-Date.now());
   const b=$('#wpnCraftBar');if(b)b.style.width=(100-left/WPNCFG.craftMs*100)+'%';
   const t=$('#wpnCraftT');if(t)t.textContent=(left/1000).toFixed(1)+' วิ';
   if(left<=0){clearInterval(wpnCraftTick);wpnCraftTick=null;wpnCraftFinish(kind)}
  },100)}
-async function wpnCraftFinish(kind){wpnCraftBusy=false;wpnCraftKind=null;
+async function wpnCraftFinish(kind){
  const win=Math.random()*100<WPNCFG.craftPct;
- await wpnTxn(x=>{if(win){x.wtype=kind;x.wtier=0;wpnAddLog(x,'คราฟ'+wpnCraftLabel(kind)+'สำเร็จ!',0,null)}else{wpnAddLog(x,'คราฟ'+wpnCraftLabel(kind)+'ล้มเหลว วัตถุดิบสูญเสีย',0,null)}});
- const e=$('#wpnst');if(e)e.textContent=win?('🎉 คราฟ'+wpnCraftLabel(kind)+'สำเร็จ!'):'💥 คราฟล้มเหลว เสียดายวัตถุดิบ';
+ const o=await wpnTxn(x=>{if(win){x.wtype=kind;x.wtier=0;wpnAddLog(x,'คราฟ'+wpnCraftLabel(kind)+'สำเร็จ!',0,null)}else{wpnAddLog(x,'คราฟ'+wpnCraftLabel(kind)+'ล้มเหลว วัตถุดิบสูญเสีย',0,null)}});
+ wpnCraftBusy=false;wpnCraftKind=null;
+ const ok=!!(o&&win&&o.wtier===0&&o.wtype===kind);
+ wpnMsg=ok?('🎉 คราฟ'+wpnCraftLabel(kind)+'สำเร็จ!'):(o?'💥 คราฟล้มเหลว เสียดายวัตถุดิบ':'เกิดข้อผิดพลาด ลองเช็คของในกระเป๋าอีกครั้ง');
  R()}
 
 // ---------- ตีบวกอาวุธ (ของพื้น → +0 → +1 → +2) ----------
@@ -6155,7 +6158,7 @@ async function wpnEnhance(){if(wpnEnhBusy||isBanned()||!uid)return;
   say('ต้องการ เหรียญฟาร์ม '+fmt(WPNCFG.enhCost)+' + เหล็ก '+WPNCFG.enhIron+' + ไวเบเนียม '+WPNCFG.enhVib+'\nตอนนี้มี เหรียญ '+fmt(WI.coin||0)+' เหล็ก '+(WI.iron||0)+' ไวเบเนียม '+(WI.vib||0));return}
  const pct=WPNCFG.plusUpPct[tier]||0;
  if(!(await dlg('ตีบวกอาวุธ ('+wpnEnhLabel(tier)+' → '+wpnEnhLabel(tier+1)+')?\nใช้เหรียญฟาร์ม '+fmt(WPNCFG.enhCost)+' + เหล็ก '+WPNCFG.enhIron+' + ไวเบเนียม '+WPNCFG.enhVib+'\nโอกาสสำเร็จ '+pct+'% (ถ้าล้มเหลวจะเสียวัตถุดิบแต่อาวุธไม่หาย)','ตีบวก')))return;
- wpnEnhBusy=true;
+ wpnMsg='';wpnEnhBusy=true;
  const o=await wpnTxn(x=>{
   const xt=x.wtier==null?-1:x.wtier;
   if(xt!==tier)return false;
@@ -6164,10 +6167,10 @@ async function wpnEnhance(){if(wpnEnhBusy||isBanned()||!uid)return;
   const win=Math.random()*100<pct;
   if(win){x.wtier=tier+1;wpnAddLog(x,'ตีบวกสำเร็จ! ได้ '+wpnEnhLabel(x.wtier),-WPNCFG.enhCost,'coin')}
   else{wpnAddLog(x,'ตีบวกล้มเหลว (วัตถุดิบสูญเสีย)',-WPNCFG.enhCost,'coin')}});
- wpnEnhBusy=false;const e=$('#wpnst');
- if(!o){if(e)e.textContent='ตีบวกไม่สำเร็จ (ข้อมูลไม่ตรง ลองใหม่)';R();return}
+ wpnEnhBusy=false;
+ if(!o){wpnMsg='ตีบวกไม่สำเร็จ (ข้อมูลไม่ตรง ลองใหม่)';R();return}
  const win=o.wtier===tier+1;
- if(e)e.textContent=win?('🎉 ตีบวกสำเร็จ! ได้ '+wpnEnhLabel(o.wtier)):('💥 ตีบวกล้มเหลว เสียดายวัตถุดิบ (อาวุธยังอยู่ที่ '+wpnEnhLabel(o.wtier)+')');
+ wpnMsg=win?('🎉 ตีบวกสำเร็จ! ได้ '+wpnEnhLabel(o.wtier)):('💥 ตีบวกล้มเหลว เสียดายวัตถุดิบ (อาวุธยังอยู่ที่ '+wpnEnhLabel(o.wtier)+')');
  R()}
 
 function wpnCraftBarHTML(){if(!wpnCraftBusy)return '';
@@ -6199,7 +6202,7 @@ function vWpnCraft(){
   <button class="btn pri" ${wpnCraftBusy?'disabled':''} onclick="wpnCraftStart('cue')">คราฟ</button>
  </div>
  <div class="mut">โอกาสคราฟสำเร็จ ${WPNCFG.craftPct}% · ใช้เวลา ${(WPNCFG.craftMs/1000)}วิ (ถ้าล้มเหลว วัตถุดิบจะสูญเสีย)</div>`}
- <div class="mut" id="wpnst" style="min-height:18px;margin:8px 2px"></div>
+ <div class="mut" id="wpnst" style="min-height:18px;margin:8px 2px">${esc(wpnMsg||'')}</div>
  </div>`}
 
 const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat,pycourse:vPyCourse,pylesson:vPyLesson,wpnfarm:vWpnFarm,wpncraft:vWpnCraft,wpnmarket:vWpnMarket};
