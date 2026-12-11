@@ -136,6 +136,11 @@
 @keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes wcBloodGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(122,0,0,.35))}50%{filter:drop-shadow(0 0 9px rgba(255,23,68,.95)) drop-shadow(0 0 16px rgba(0,0,0,.75))}}
 @keyframes wcBulletFlash{0%,78%,100%{filter:drop-shadow(0 0 1px rgba(255,255,255,.2))}88%{filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,210,80,.65))}}
+#bulletLayer{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 8px);height:170px;overflow:hidden;z-index:59;pointer-events:none}
+.blt{position:absolute;left:0;top:0;white-space:nowrap;font-size:14.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.6);animation-name:bltFly;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform;transform:translateX(100vw)}
+.blt .bfrom{color:#ffd54a}
+.blt .bfrom.pc{color:#7be3ff}
+@keyframes bltFly{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
 .pycode{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre;margin-top:6px}
 .pyedit{width:100%;min-height:160px;margin-top:8px;background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;resize:vertical;box-sizing:border-box}
 .pyout{background:#0d1117;color:#c9d1d9;padding:12px;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-top:6px;border:1px solid var(--line)}
@@ -4622,6 +4627,20 @@ function notifSoundCardHTML(){const on=S.sndOn!==false,vip=rovVipActive()||rovSv
 function notifyC(o){if(isBanned())return;osNotify(o.title,o.txt);playNotifSound();let t=document.getElementById('ctoast');if(!t){t=document.createElement('div');t.id='ctoast';document.body.appendChild(t)}
  t.innerHTML=`<div class="ctin" onclick="${o.act}">${o.av||''}<div style="min-width:0;flex:1"><b class="n">${esc(o.title)}</b><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(o.txt)}</div></div></div>`;t.className='on';clearTimeout(toastTm);toastTm=setTimeout(()=>{t.className=''},5500)}
 function hideToast(){const t=document.getElementById('ctoast');if(t)t.className=''}
+const BLT={lanes:[0,0,0,0,0]};
+function bltLayer(){let l=document.getElementById('bulletLayer');if(!l){l=document.createElement('div');l.id='bulletLayer';document.body.appendChild(l)}return l}
+function bltPickLane(){const now=Date.now();for(let i=0;i<BLT.lanes.length;i++){if(BLT.lanes[i]<=now)return i}let b=0;for(let i=1;i<BLT.lanes.length;i++){if(BLT.lanes[i]<BLT.lanes[b])b=i}return b}
+function bltTrim(t){t=String(t||'');return t.length>80?t.slice(0,80)+'…':t}
+function bulletSpawn(html,weight){if(isBanned())return;const layer=bltLayer(),lane=bltPickLane(),dur=Math.max(4.5,Math.min(9,3.2+(weight||0)*0.055));
+ const el=document.createElement('div');el.className='blt';el.style.top=(lane*34)+'px';el.style.animationDuration=dur+'s';el.innerHTML=html;layer.appendChild(el);
+ BLT.lanes[lane]=Date.now()+Math.min(dur*450,2400);
+ const rm=()=>{if(el.parentNode)el.parentNode.removeChild(el)};el.addEventListener('animationend',rm);setTimeout(rm,dur*1000+1500)}
+function bulletSpawnWorld(name,text){if(!(S&&S.wcBulletOn!==false))return;const t=bltTrim(text);if(!t)return;
+ bulletSpawn(`<b class="bfrom">${esc(name||'...')}: </b>${esc(t)}`,t.length+(name?name.length:0))}
+function bulletSpawnPrivate(from,text){if(!(S&&S.pcBulletOn!==false))return;const t=bltTrim(text);if(!t)return;
+ bulletSpawn(`<b class="bfrom pc">${esc(from||'ข้อความใหม่')}: </b>${esc(t)}`,t.length+(from?from.length:0))}
+function toggleWcBullet(){S.wcBulletOn=S.wcBulletOn===false?true:false;save();R()}
+function toggleCBullet(){S.pcBulletOn=S.pcBulletOn===false?true:false;save();R()}
 function chatRefresh(){fabUpdate();if(pg==='chats'||pg==='user')R();else if(pg==='more')R();else head()}
 function attachChat(){chatIdxInit=chatReqInit=false;
  chatOkOff=db.ref('chatok/'+uid);chatOkOff.on('value',snap=>{chatOk=snap.val()||{};chatRefresh();if(pg==='chat'&&chatWith&&!chatOk[chatWith])R()},()=>{});
@@ -4629,7 +4648,7 @@ function attachChat(){chatIdxInit=chatReqInit=false;
   if(chatReqInit)Object.keys(n).forEach(k=>{if(n[k].st==='p'&&!chatReqSeen[k]){chatReqSeen[k]=1;const r=leaderboard.find(x=>x.uid===k)||{name:n[k].name};notifyC({title:'คำขอส่งข้อความ',txt:pName(k,r)+' ขอส่งข้อความหาคุณ',av:avHTML(k,r,38),act:"hideToast();go('chats')"})}});
   else Object.keys(n).forEach(k=>chatReqSeen[k]=1);chatReqInit=true;chatReqIn=n;chatRefresh()},()=>{});
  chatIdxOff=db.ref('chatidx/'+uid);chatIdxOff.on('value',snap=>{const n=snap.val()||{};
-  Object.keys(n).forEach(p=>{const v=n[p]||{};if(chatIdxInit&&v.by!==uid&&(v.ts||0)>(chatSeen[p]||0)&&!(pg==='chat'&&chatWith===p)){const r=leaderboard.find(x=>x.uid===p)||{name:v.name};notifyC({title:pName(p,r),txt:v.last||'ข้อความใหม่',av:avHTML(p,r,38),act:"hideToast();openChat('"+p+"')"})}chatSeen[p]=Math.max(chatSeen[p]||0,v.ts||0)});
+  Object.keys(n).forEach(p=>{const v=n[p]||{};if(chatIdxInit&&v.by!==uid&&(v.ts||0)>(chatSeen[p]||0)&&!(pg==='chat'&&chatWith===p)){const r=leaderboard.find(x=>x.uid===p)||{name:v.name};notifyC({title:pName(p,r),txt:v.last||'ข้อความใหม่',av:avHTML(p,r,38),act:"hideToast();openChat('"+p+"')"});bulletSpawnPrivate(pName(p,r),v.last)}chatSeen[p]=Math.max(chatSeen[p]||0,v.ts||0)});
   chatIdxInit=true;chatIdx=n;chatRefresh()},()=>{})}
 function stopChat(){if(chatRef){chatRef.off();chatRef=null}chatWith=null;chatMsgs=[]}
 function detachChat(){[chatOkOff,chatReqOff,chatIdxOff].forEach(r=>{if(r)r.off()});chatOkOff=chatReqOff=chatIdxOff=null;stopChat();chatOk={};chatReqIn={};chatIdx={};chatSeen={};chatReqSeen={};chatIdxInit=chatReqInit=false;const f=document.getElementById('cfab');if(f)f.style.display='none';hideToast()}
@@ -4648,8 +4667,9 @@ async function sendChat(){const p=chatWith,i=$('#cmi');if(!p||!i)return;const t=
   await db.ref('chatidx/'+uid+'/'+p).set({ts,by:uid,last,name:pName(p,leaderboard.find(x=>x.uid===p)||{})});markRead(p)}
  catch(e){i.value=t;say('ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "chats", "chatidx", "chatok")')}}
 function vChat(){const p=chatWith,r=leaderboard.find(x=>x.uid===p)||{};if(!p)return '<div class="card" style="margin-top:0"><button class="btn" onclick="go(\'chats\')">← กลับ</button></div>';
- const ok=!!chatOk[p];
- return `<div class="card" style="margin-top:0"><div class="row"><button class="btn" onclick="go('chats')">← กลับ</button><div class="gap" style="flex:1;min-width:0;cursor:pointer;justify-content:center" onclick="openUser('${p}')">${avHTML(p,r,38)}<b class="n" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pName(p,r))}</b></div></div>${ok?`<div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1;color:#d32f2f" onclick="reportPlayer('${p}')">รายงาน</button><button class="btn" style="flex:1" onclick="endChat('${p}')">ปิดแชทนี้</button></div>`:''}<button class="btn pri" style="width:100%;margin-top:8px" onclick="chatStyleOpen()">ตกแต่งกล่องข้อความของฉัน</button></div>
+ const ok=!!chatOk[p],pbon=S.pcBulletOn!==false;
+ return `<div class="card" style="margin-top:0"><div class="row"><button class="btn" onclick="go('chats')">← กลับ</button><div class="gap" style="flex:1;min-width:0;cursor:pointer;justify-content:center" onclick="openUser('${p}')">${avHTML(p,r,38)}<b class="n" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(pName(p,r))}</b></div></div>${ok?`<div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1;color:#d32f2f" onclick="reportPlayer('${p}')">รายงาน</button><button class="btn" style="flex:1" onclick="endChat('${p}')">ปิดแชทนี้</button></div>`:''}<button class="btn pri" style="width:100%;margin-top:8px" onclick="chatStyleOpen()">ตกแต่งกล่องข้อความของฉัน</button>
+ <div class="row" style="margin-top:10px;align-items:center"><span class="mut" style="flex:1">💬 ซับกระสุนเมื่อมีทักมา (ทุกแชท)</span><span class="chip ${pbon?'ok':'wn'}">${pbon?'เปิดอยู่':'ปิดอยู่'}</span><button class="btn" style="margin-left:8px" onclick="toggleCBullet()">${pbon?'ปิด':'เปิด'}</button></div></div>
  <div class="card chatbox"><div id="cmsgs" class="cmsgs"></div>${ok?`<div class="row cin"><input id="cmi" class="inp" style="margin:0" maxlength="300" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn pri" onclick="sendChat()">ส่ง</button></div>`:'<div class="mut" style="text-align:center;margin-top:10px">การสนทนานี้ถูกปิดแล้ว</div>'}</div>`}
 async function endChat(p){if(!(await dlg('ปิดแชทกับผู้เล่นคนนี้? เขาจะส่งข้อความหาคุณไม่ได้อีก (คุณอนุมัติใหม่ได้ภายหลัง)','ปิดแชท')))return;
  try{await db.ref('chatreq/'+uid+'/'+p).set({ts:Date.now(),st:'d',name:pName(p,{})});await db.ref('chatok/'+uid+'/'+p).remove();await db.ref('chatok/'+p+'/'+uid).remove();stopChat();go('chats')}catch(e){say('ปิดแชทไม่สำเร็จ')}}
@@ -5511,7 +5531,11 @@ let WC={list:[],ref:null,last:0},wcReplyTarget=null;
 const WCCFG_DEF={enabled:true,colorPrice:59,bannedWords:[],freeImgUntil:0,freeColorUntil:0};
 let WCCFG=Object.assign({},WCCFG_DEF),wcCfgRefOff=null;
 function attachWcCfg(){wcCfgRefOff=db.ref('settings/worldChat');wcCfgRefOff.on('value',snap=>{WCCFG=Object.assign({},WCCFG_DEF,snap.val()||{});if(!Array.isArray(WCCFG.bannedWords))WCCFG.bannedWords=[];if(pg==='home'||pg==='worldchat'||pg==='more')R();if(pg==='admin'&&adminTab==='wchat')R()},()=>{})}
-function attachWorldChat(){WC.ref=db.ref('worldChat').limitToLast(120);WC.ref.on('value',snap=>{const v=snap.val()||{};WC.list=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(a.ts||0)-(b.ts||0));wcPatch()},()=>{})}
+function attachWorldChat(){WC.ref=db.ref('worldChat').limitToLast(120);WC.blt=null;WC.ref.on('value',snap=>{const v=snap.val()||{};WC.list=Object.keys(v).map(id=>Object.assign({id},v[id])).sort((a,b)=>(a.ts||0)-(b.ts||0));wcBulletCheck();wcPatch()},()=>{})}
+function wcBulletCheck(){const mx=WC.list.reduce((a,m)=>Math.max(a,m.ts||0),0);
+ if(WC.blt==null){WC.blt=mx;return}
+ WC.list.filter(m=>(m.ts||0)>WC.blt).forEach(m=>bulletSpawnWorld(m.n,m.t));
+ if(mx>WC.blt)WC.blt=mx}
 function wcPinMsg(){return WC.list.filter(m=>m.pin).slice(-1)[0]||null}
 // หมายเหตุความปลอดภัย: isChatBanned คือ "แบนไม่ให้พิมพ์ในแชทโลกเท่านั้น" แยกจาก isBanned() (แบนทั้งบัญชี) โดยตั้งใจ — ไม่อยากให้แอดมินต้องแบนทั้งบัญชีแค่เพราะปัญหาในแชทโลกอย่างเดียว
 function isChatBanned(){if(!S||!S.chatBan||isAdmin)return false;const b=S.chatBan;return !!(b.perm||(b.until&&b.until>Date.now()))}
@@ -5700,8 +5724,10 @@ function worldChatMiniHTML(){
 function vWorldChat(){
  if(!WCCFG.enabled)return '<div class="card"><div class="mut">ไม่พบหน้านี้</div></div>';
  setTimeout(()=>{const e=$('#wcfulllist');if(e)e.scrollTop=e.scrollHeight},0);
+ const wbon=S.wcBulletOn!==false;
  return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('home')">← กลับ</button>
-  <div style="margin-top:8px"><b class="n">🌐 แชทโลก</b><div class="mut">พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์</div></div></div>
+  <div style="margin-top:8px"><b class="n">🌐 แชทโลก</b><div class="mut">พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์</div></div>
+  <div class="row" style="margin-top:10px;align-items:center"><span class="mut" style="flex:1">💬 ข้อความวิ่งซับหน้าจอ (ซับกระสุน)</span><span class="chip ${wbon?'ok':'wn'}">${wbon?'เปิดอยู่':'ปิดอยู่'}</span><button class="btn" style="margin-left:8px" onclick="toggleWcBullet()">${wbon?'ปิด':'เปิด'}</button></div></div>
   <div class="card wcfullcard">
    <div id="wcpinned">${wcPinnedHTML()}</div>
    <div id="wcfulllist" class="wclist full">${WC.list.slice(-120).map(m=>wcMsgRow(m,false)).join('')||'<div class="mut" style="padding:14px;text-align:center">ยังไม่มีข้อความ เริ่มคุยกันเลย!</div>'}</div>
