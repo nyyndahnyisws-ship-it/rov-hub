@@ -2016,8 +2016,8 @@ function head(){const F=FX(),P=PG[pg]||PG.home;
  const ic=document.querySelector('header .ico');if(ic){if(hxhUi())ic.innerHTML='<img src="'+HXH.logo+'" alt="ROV Point Hub">';else if(hwUi())ic.innerHTML='<img src="'+HWUA.logo+'" alt="ROV Point Hub">';else if(F)ic.innerHTML='<img src="'+IMG.lg+'" alt="X">';else ic.textContent='🎮'}
  if(S&&S.theme==='fantasy'&&themeOk('fantasy')&&pg==='home'){$('#h1').innerHTML='<span class="xl">X</span> ตำนานเทพกู้จักรวาล';$('#hp').innerHTML='รวมพลัง • ตำนาน • จักรวาล<br>สู่การกู้โลกและทุกมิติ'}else if(pg==='hxhgacha'&&hxhLaunched()){$('#h1').textContent=P[0];$('#hp').textContent='สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล'}else{$('#h1').textContent=P[0];$('#hp').textContent=P[1]}
  {const hd=document.querySelector('header');if(hd)hd.setAttribute('data-hw',hwUi()?(pg==='home'?'home':'in'):'')}
- $('#hact').innerHTML=(pg==='login'||isBanned()||isRemoved()||userDocPending)?'':F?bellHTML()+`<button class="fp" onclick="go('redeem')">${curI('star')}<b>${fmt(S?S.pts:0)}</b>${fi2('chev')}</button><button class="fp" onclick="go('shop')">${curI('coin')}<b>${fmt(S?S.gold||0:0)}</b>${fi2('chev')}</button>${(hwUi()||hxhUi())?`<button class="fp" onclick="go('topup')">${curI('jade')}<b>${fmt(S?S.jade||0:0)}</b>${fi2('chev')}</button>`:''}<button class="fp" onclick="guide(1)">${fi2('q')}<b>วิธีใช้</b>${fi2('chev')}</button>`
- :bellHTML()+`<span class="sw" style="margin:0">⭐ ${fmt(S?S.pts:0)}</span><span class="sw" style="margin:0">🪙 ${fmt(S?S.gold||0:0)}</span><span class="sw" style="margin:0">💎 ${fmt(S?S.jade||0:0)}</span><button class="sw" style="margin:0" onclick="guide(1)">❓ วิธีใช้</button>`;
+ $('#hact').innerHTML=(pg==='login'||isBanned()||isRemoved()||userDocPending)?'':F?bellHTML()+`<button class="fp" onclick="go('redeem')">${curI('star')}<b>${fmt(S?(S.pts||0):0)}</b>${fi2('chev')}</button><button class="fp" onclick="go('shop')">${curI('coin')}<b>${fmt(S?S.gold||0:0)}</b>${fi2('chev')}</button>${(hwUi()||hxhUi())?`<button class="fp" onclick="go('topup')">${curI('jade')}<b>${fmt(S?S.jade||0:0)}</b>${fi2('chev')}</button>`:''}<button class="fp" onclick="guide(1)">${fi2('q')}<b>วิธีใช้</b>${fi2('chev')}</button>`
+ :bellHTML()+`<span class="sw" style="margin:0">⭐ ${fmt(S?(S.pts||0):0)}</span><span class="sw" style="margin:0">🪙 ${fmt(S?S.gold||0:0)}</span><span class="sw" style="margin:0">💎 ${fmt(S?S.jade||0:0)}</span><button class="sw" style="margin:0" onclick="guide(1)">❓ วิธีใช้</button>`;
  $('#nav').style.display=(pg==='login'||isBanned()||isRemoved()||userDocPending)?'none':'flex';
  if(F){const NI={home:'home',missions:'target',lib:'book',rank:'trophy',more:'menu'},b=([k,i,l])=>`<button class="nv ${navOn(k)&&pg!=='bp'?'on':''}" onclick="go('${k}')"><span>${hwUi()?`<img class="hwni" src="${HW3['nv_'+NI[k]]}" alt="">`:fi2(NI[k])}</span>${l}</button>`;
   $('#nav').innerHTML=NAV.slice(0,2).map(b).join('')+`<button class="nvx ${pg==='bp'?'on':''}" onclick="go('bp')"><img src="${hxhUi()?HXH.logo:hwUi()?HW3.nvx:IMG.lg}" alt="X"></button>`+NAV.slice(2).map(b).join('')}
@@ -3826,7 +3826,7 @@ function duelListen(){const ref=db.ref('rankDuels/'+duelId);duelOff=ref;
   if(d.status==='done'){duelFinish(d);return}
   const rdy=d.ready||{};duelReadyMine=!!rdy[duelMySlot];duelReadyOpp=!!rdy[oppSlot];
   if(duelState==='matched'){
-   if(rdy.a&&rdy.b&&!duelStarted){duelStarted=true;try{clearTimeout(duelReadyTimer)}catch(e){}duelState='play';R();wpnFightStart();wpnClockStart();return}
+   if(rdy.a&&rdy.b&&!duelStarted){duelStarted=true;try{clearTimeout(duelReadyTimer)}catch(e){}duelState='play';R();wpnFightStart();wpnClockStart();wpnPrepWatchStart();return}
    if(pg==='duel')R();return}
   const ra=(d.rounds&&d.rounds.a)||[],rb=(d.rounds&&d.rounds.b)||[];
   if(ra.length>=3&&rb.length>=3){
@@ -3886,7 +3886,30 @@ function wpnFightTeardown(){
  try{clearTimeout(wpnBotTimer)}catch(e){}wpnBotTimer=null;
  try{clearTimeout(wpnBotPendingTimer)}catch(e){}wpnBotPendingTimer=null;
  try{clearInterval(wpnClockTick)}catch(e){}wpnClockTick=null;
+ try{clearTimeout(wpnPrepTimer)}catch(e){}wpnPrepTimer=null;
+ try{clearTimeout(wpnPrepTimer2)}catch(e){}wpnPrepTimer2=null;
+ wpnPrepMsg='';wpnPrepStuck=false;
  wpnFightState=null;wpnBotFight=null;wpnFightProcessed=false}
+// ถ้าเข้าหน้า "กำลังเตรียมการต่อสู้" แล้วธุรกรรม wpnFight ไม่มาสักที (เน็ตหลุด/ช้า/ข้อมูลเพี้ยนจนกฎปฏิเสธ)
+// ให้ลองใหม่อัตโนมัติ 1 ครั้ง แล้วถ้ายังไม่ได้ ให้โชว์ปุ่มลองใหม่/ออกจากการต่อสู้ แทนที่จะค้างจอเงียบๆตลอดไป
+function wpnPrepWatchStart(){
+ try{clearTimeout(wpnPrepTimer)}catch(e){}try{clearTimeout(wpnPrepTimer2)}catch(e){}
+ wpnPrepMsg='';wpnPrepStuck=false;
+ wpnPrepTimer=setTimeout(()=>{
+  if(wpnCurFight()||duelState!=='play')return;
+  wpnPrepMsg='ใช้เวลานานกว่าปกติ กำลังลองใหม่ให้อัตโนมัติ...';R();
+  wpnFightStart();
+  wpnPrepTimer2=setTimeout(()=>{
+   if(wpnCurFight()||duelState!=='play')return;
+   wpnPrepMsg='เตรียมการต่อสู้ไม่สำเร็จ เช็คอินเทอร์เน็ตแล้วลองใหม่ หรือออกจากการต่อสู้นี้';wpnPrepStuck=true;R()
+  },7000)
+ },7000)}
+function wpnPrepRetry(){wpnPrepMsg='กำลังลองใหม่...';wpnPrepStuck=false;R();wpnFightStart();
+ try{clearTimeout(wpnPrepTimer2)}catch(e){}
+ wpnPrepTimer2=setTimeout(()=>{
+  if(wpnCurFight()||duelState!=='play')return;
+  wpnPrepMsg='เตรียมการต่อสู้ไม่สำเร็จ เช็คอินเทอร์เน็ตแล้วลองใหม่ หรือออกจากการต่อสู้นี้';wpnPrepStuck=true;R()
+ },7000)}
 function wpnClockStart(){try{clearInterval(wpnClockTick)}catch(e){}
  wpnClockTick=setInterval(()=>{
   const f=wpnCurFight(),e=$('#wpnMatchClock');
@@ -3915,11 +3938,13 @@ async function wpnFightStart(){
  const mySlot=duelMySlot;
  try{
   const inv=await db.ref('wpnInv/'+uid).once('value').then(s=>s.val()||wpnInvFresh()).catch(()=>wpnInvFresh());
-  const st=wpnStats(inv.wtype,inv.wtier==null?-1:inv.wtier);
+  let wt=inv.wtier;if(typeof wt!=='number'||!isFinite(wt))wt=-1;wt=Math.max(-1,Math.min(3,Math.round(wt))); // กันค่าเพี้ยน/เก่าจนกฎ validate ของ wpnFight ปฏิเสธการเขียน (ค้างหน้าเตรียมต่อสู้)
+  const wty=wt<0?null:(inv.wtype||null);
+  const st=wpnStats(wty,wt);
   // ทำทีเดียวจบในธุรกรรมเดียว: สร้างห้องถ้ายังไม่มี + แปะอาวุธของตัวเองลงช่องตัวเอง กันแข่งกันเขียนตอนทั้งสองฝั่งเริ่มพร้อมกัน
   await db.ref('wpnFight/'+duelId).transaction(f=>{
    if(!f||!f.startTs){const now=Date.now();f={startTs:now,matchEndAt:now+WPNCFG.matchMs,gamesA:0,gamesB:0,gameNum:1,status:'fighting',pending:null,a:wpnFightDefaultSlot(),b:wpnFightDefaultSlot()}}
-   const me=f[mySlot];me.wtype=inv.wtype||null;me.wtier=inv.wtier==null?-1:inv.wtier;me.dmg=st.dmg;me.critPct=st.critPct;
+   const me=f[mySlot];me.wtype=wty;me.wtier=wt;me.dmg=st.dmg;me.critPct=st.critPct;
    return f});
  }catch(e){}
  wpnFightListen()}
@@ -3929,6 +3954,7 @@ function wpnFightListen(){
  wpnFightOff.on('value',snap=>{
   const f=snap.val();if(!f)return;
   wpnFightState=f;
+  try{clearTimeout(wpnPrepTimer)}catch(e){}try{clearTimeout(wpnPrepTimer2)}catch(e){}wpnPrepMsg='';wpnPrepStuck=false;
   wpnClearFightTimers();
   if(f.status==='fighting'){
    if(f.pending){const left=Math.max(0,f.pending.resolveAt-Date.now());wpnFightTimers.push(setTimeout(()=>wpnResolveAttack(),left+30))}
@@ -4134,7 +4160,7 @@ function wpnHpBarHTML(label,me){
  </div>`}
 function duelPlayHTML(){
  const f=wpnCurFight();
- if(!f||!f.a||!f.b)return `<div class="card" style="margin-top:0;text-align:center;padding:28px 16px"><div class="mut">กำลังเตรียมการต่อสู้...</div></div>`;
+ if(!f||!f.a||!f.b)return `<div class="card" style="margin-top:0;text-align:center;padding:28px 16px"><div class="mut">${esc(wpnPrepMsg||'กำลังเตรียมการต่อสู้...')}</div>${wpnPrepStuck?`<button class="btn pri" style="width:100%;margin-top:14px" onclick="wpnPrepRetry()">ลองใหม่</button><button class="btn" style="width:100%;margin-top:8px;color:#d32f2f" onclick="duelForfeit()">ออกจากการต่อสู้</button>`:''}</div>`;
  const mySlot=duelMySlot==='b'?'b':'a',oppSlot=mySlot==='a'?'b':'a';
  const me=f[mySlot],opp=f[oppSlot];
  const now=Date.now();
@@ -6028,7 +6054,7 @@ async function wpnTxn(fn,targetUid){const u=targetUid||uid;if(!u)return null;con
  return(res&&res.committed&&res.snapshot&&res.snapshot.exists())?res.snapshot.val():null}
 
 // ---------- ขุดเหล็ก / ตัดไม้ ----------
-let wpnMsg='',wpnMsg2='';let wpnMineBusy=false,wpnMineKind=null,wpnMineUntil=0,wpnMineTick=null;
+let wpnMsg='',wpnMsg2='';let wpnPrepTimer=null,wpnPrepTimer2=null,wpnPrepMsg='',wpnPrepStuck=false;let wpnMineBusy=false,wpnMineKind=null,wpnMineUntil=0,wpnMineTick=null;
 function wpnMineStart(kind){if(wpnMineBusy||isBanned()||!uid)return;
  const cur=WI[kind]||0;if(cur>=WPNCFG.resCap){wpnMsg='กระเป๋าเต็มแล้ว ('+WPNCFG.resCap+'/'+WPNCFG.resCap+')';R();return}
  wpnMsg='';wpnMineBusy=true;wpnMineKind=kind;const dur=kind==='iron'?WPNCFG.mineMs:WPNCFG.chopMs;wpnMineUntil=Date.now()+dur;R();
