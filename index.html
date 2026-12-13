@@ -5462,9 +5462,14 @@ function phToggleMusic(id){
  if(phAudioEl){try{phAudioEl.pause()}catch(e){}}
  try{phAudioEl=new Audio(url);phAudioEl.loop=true;phAudioEl.volume=0.8;phAudioEl.play().catch(()=>{});phAudioPlayingId=id;phAudioEl.onended=()=>{phAudioPlayingId=null;R()}}catch(e){}
  R()}
+// ลายน้ำจางๆ สกรีนซ้ำเต็มรูป กันเอารูปจากเว็บไปใช้ที่อื่นโดยไม่ให้เครดิต (ถ้ามีคนแคปจอ/หาทางโหลดได้ ลายน้ำก็ยังติดไปด้วย)
+// หมายเหตุ: ปิดปุ่ม "บันทึกรูปภาพ" ตอนกดค้าง + ลาก + คลิกขวาได้ แต่การแคปหน้าจอนั้นกันไม่ได้จริงๆ ไม่มีเว็บ/แอปไหนทำได้ (เป็นข้อจำกัดของระบบปฏิบัติการเอง)
+const PH_WM_SVG='<svg xmlns="http://www.w3.org/2000/svg" width="170" height="130"><text x="8" y="72" transform="rotate(-28 85 65)" font-size="13" font-family="Kanit,Arial,sans-serif" fill="rgba(255,255,255,0.32)" stroke="rgba(0,0,0,0.28)" stroke-width="0.4">ROV Point Hub</text></svg>';
+const PH_WM_BG='background-image:url("data:image/svg+xml,'+encodeURIComponent(PH_WM_SVG)+'");background-repeat:repeat;background-size:170px 130px';
+function phWatermarkHTML(){return `<div style='position:absolute;inset:0;pointer-events:none;${PH_WM_BG}'></div>`}
 function phPostHTML(p){const own=p.uid===uid,liked=!!(S.ph&&S.ph[p.id]),reposted=!!(S.phr&&S.phr[p.id]),rpCount=Object.keys(p.reposters||{}).length;
  const imgs=Array.isArray(p.imgs)?p.imgs:Object.values(p.imgs||{});
- const slides=imgs.map(u=>`<img src="${esc(u)}" loading="lazy" style="width:100%;flex:0 0 100%;scroll-snap-align:center;object-fit:cover;max-height:460px;background:#111">`).join('');
+ const slides=imgs.map(u=>`<div style="position:relative;flex:0 0 100%;scroll-snap-align:center;max-height:460px;overflow:hidden;background:#111"><img src="${esc(u)}" loading="lazy" draggable="false" oncontextmenu="return false" ondragstart="return false" style="width:100%;height:100%;max-height:460px;object-fit:cover;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none">${phWatermarkHTML()}</div>`).join('');
  const dots=imgs.length>1?`<div style="display:flex;gap:4px;justify-content:center;margin-top:6px">${imgs.map(()=>'<span style="width:5px;height:5px;border-radius:50%;background:var(--line)"></span>').join('')}</div>`:'';
  return `<div class="card" style="margin-top:12px;padding:0;overflow:hidden">
  <div class="row" style="padding:12px 14px 8px"><div class="gap" style="min-width:0">${avHTML(p.uid,{name:p.name},40)}<div style="min-width:0"><b class="n">${esc(p.name||'ผู้เล่น')}</b><div class="mut" style="font-size:11px">${ntfAgo(p.ts)}</div></div></div>${(own||isAdmin)?`<button class="chip" onclick="phDelete('${p.id}')">ลบ</button>`:''}</div>
