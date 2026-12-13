@@ -3066,7 +3066,7 @@ function wpnCfgRow(label,path,opt){opt=opt||{};let v=wpnCfgGet(path);if(v==null)
  const unitMs=opt.unitMs||(opt.sec?1000:0);
  if(unitMs)v=+(v/unitMs).toFixed(2);
  const step=opt.step!=null?opt.step:(unitMs?0.1:(opt.float?0.01:1)),mn=opt.min!=null?opt.min:0,mx=opt.max!=null?opt.max:999999;
- const setExpr=unitMs?`wpnCfgSet('${path}',Math.max(0,Math.round((+this.value||0)*${unitMs})))`:(opt.float?`wpnCfgSet('${path}',Math.max(0,+this.value||0))`:`wpnCfgSet('${path}',Math.max(0,Math.round(+this.value||0)))`);
+ const setExpr=unitMs?`wpnCfgSet('${path}',Math.round(Math.max(0,Math.min(${mx},+this.value||0))*${unitMs}))`:(opt.float?`wpnCfgSet('${path}',Math.max(0,Math.min(${mx},+this.value||0)))`:`wpnCfgSet('${path}',Math.max(0,Math.min(${mx},Math.round(+this.value||0))))`);
  return `<label class="gcl"><span>${label}</span><input class="inp" type="number" min="${mn}" max="${mx}" step="${step}" value="${v}" oninput="${setExpr}"></label>`}
 function wpnCfgLootRows(path,n){let h='';
  for(let i=0;i<n-1;i++)h+=`<div class="gcg" style="margin-top:6px">
@@ -6027,6 +6027,9 @@ const WPNCFG_DEF={
 let WPNCFG=Object.assign({},WPNCFG_DEF),wpnCfgRefOff=null;
 function attachWpnCfg(){wpnCfgRefOff=db.ref('settings/wpnCfg');wpnCfgRefOff.on('value',snap=>{
  WPNCFG=Object.assign({},WPNCFG_DEF,snap.val()||{});
+ // กันค่าเพี้ยน/เกินเพดานที่กฎ validate ของ wpnFight อนุญาต (0-100000) ไม่งั้นทุกแมตช์จะสร้างห้องไม่ได้เลย (ค้างหน้าเตรียมต่อสู้ทุกคน)
+ if(typeof WPNCFG.hp!=='number'||!isFinite(WPNCFG.hp))WPNCFG.hp=WPNCFG_DEF.hp;else WPNCFG.hp=Math.max(0,Math.min(100000,Math.round(WPNCFG.hp)));
+ if(typeof WPNCFG.shield!=='number'||!isFinite(WPNCFG.shield))WPNCFG.shield=WPNCFG_DEF.shield;else WPNCFG.shield=Math.max(0,Math.min(100000,Math.round(WPNCFG.shield)));
  if(['wpnfarm','wpncraft','wpnmarket'].includes(pg))R();
  if(pg==='duel'||pg==='arena')R();
  if(pg==='admin'&&adminTab==='wpn')R()
@@ -6044,11 +6047,12 @@ function attachWpnInv(){wpnInvRefOff=db.ref('wpnInv/'+uid);
 function wpnAddLog(o,m,n,cur){o.log=o.log||[];o.log.unshift({t:tstr(),m,n,cur});o.log=o.log.slice(0,60)}
 async function wpnTxn(fn,targetUid){const u=targetUid||uid;if(!u)return null;const r=db.ref('wpnInv/'+u);
  const res=await r.transaction(o=>{o=o?JSON.parse(JSON.stringify(o)):wpnInvFresh();
+  const coinBefore=typeof o.coin==='number'?o.coin:0;
   const ok=fn(o);if(ok===false)return;
-  if(typeof o.iron==='number')o.iron=Math.max(0,Math.min(WPNCFG.resCap,Math.round(o.iron)));
-  if(typeof o.wood==='number')o.wood=Math.max(0,Math.min(WPNCFG.resCap,Math.round(o.wood)));
-  if(typeof o.vib==='number')o.vib=Math.max(0,Math.round(o.vib));
-  if(typeof o.coin==='number')o.coin=Math.max(0,Math.round(o.coin));
+  if(typeof o.iron==='number')o.iron=Math.max(0,Math.min(Math.min(WPNCFG.resCap,100000),Math.round(o.iron)));
+  if(typeof o.wood==='number')o.wood=Math.max(0,Math.min(Math.min(WPNCFG.resCap,100000),Math.round(o.wood)));
+  if(typeof o.vib==='number')o.vib=Math.max(0,Math.min(100000,Math.round(o.vib))); // กันเกินเพดานที่กฎ Firebase อนุญาต (0-100000) ไม่งั้นถูกปฏิเสธ (PERMISSION_DENIED)
+  if(typeof o.coin==='number')o.coin=Math.max(0,Math.min(coinBefore+2000000,Math.round(o.coin))); // กันเพิ่มเกินเพดานต่อครั้งที่กฎอนุญาต (+2,000,000) ไม่งั้นถูกปฏิเสธ
   if(typeof o.wtier==='number')o.wtier=Math.max(-1,Math.min(3,Math.round(o.wtier))); // -1=ไม่มี 0=อาวุธพื้น 1=+0 2=+1 3=+2(สูงสุด)
   return o});
  return(res&&res.committed&&res.snapshot&&res.snapshot.exists())?res.snapshot.val():null}
