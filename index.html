@@ -3804,7 +3804,11 @@ async function duelAttemptClaim(){ // ลองสแกนคิวและจ
     duelQueueCleanup();
     const did=uid+'_'+c.uid+'_'+Date.now();
     const room={a:duelMyInfo(),b:c,status:'active',ts:Date.now(),ready:{a:false,b:false},rounds:{a:[],b:[]}};
-    try{await db.ref('rankDuels/'+did).set(room);await db.ref('rankMatchOf/'+c.uid).set(did)}catch(e){}
+    // สร้างห้อง wpnFight ไว้ล่วงหน้าตั้งแต่จับคู่เจอกันเลย (ก่อนทั้งสองฝั่งกดเตรียมพร้อมด้วยซ้ำ)
+    // กันปัญหาทั้งสองฝั่งแข่งกัน "สร้างห้องใหม่จากศูนย์" พร้อมกันเป๊ะตอนกดเตรียมพร้อมพร้อมกัน ซึ่งเป็นจังหวะเสี่ยงสุด
+    // ที่ทำให้ธุรกรรมชนกันซ้ำแล้วซ้ำเล่าบนเน็ตมือถือที่ไม่นิ่ง จนค้างหน้า "กำลังเตรียมการต่อสู้" ไม่ไปไหน
+    const fightSkeleton={startTs:0,matchEndAt:0,gamesA:0,gamesB:0,gameNum:1,status:'fighting',pending:null,a:wpnFightDefaultSlot(),b:wpnFightDefaultSlot()};
+    try{await db.ref('rankDuels/'+did).set(room);await db.ref('wpnFight/'+did).set(fightSkeleton);await db.ref('rankMatchOf/'+c.uid).set(did)}catch(e){}
     duelId=did;duelMySlot='a';duelOppInfo=room.b;duelIsBot=false;duelState='matched';R();duelListen();duelReadyAbandonStart();
     return true}}
  }catch(e){}
@@ -3928,14 +3932,14 @@ function wpnPrepWatchStart(){
   wpnPrepTimer2=setTimeout(()=>{
    if(wpnCurFight()||duelState!=='play')return;
    wpnPrepMsg='เตรียมการต่อสู้ไม่สำเร็จ เช็คอินเทอร์เน็ตแล้วลองใหม่ หรือออกจากการต่อสู้นี้';wpnPrepStuck=true;R()
-  },7000)
- },7000)}
+  },4000)
+ },3000)}
 function wpnPrepRetry(){wpnPrepMsg='กำลังลองใหม่...';wpnPrepStuck=false;R();wpnFightStart();
  try{clearTimeout(wpnPrepTimer2)}catch(e){}
  wpnPrepTimer2=setTimeout(()=>{
   if(wpnCurFight()||duelState!=='play')return;
   wpnPrepMsg='เตรียมการต่อสู้ไม่สำเร็จ เช็คอินเทอร์เน็ตแล้วลองใหม่ หรือออกจากการต่อสู้นี้';wpnPrepStuck=true;R()
- },7000)}
+ },4000)}
 function wpnClockStart(){try{clearInterval(wpnClockTick)}catch(e){}
  wpnClockTick=setInterval(()=>{
   const f=wpnCurFight(),e=$('#wpnMatchClock');
@@ -3967,9 +3971,11 @@ async function wpnFightStart(){
   let wt=inv.wtier;if(typeof wt!=='number'||!isFinite(wt))wt=-1;wt=Math.max(-1,Math.min(3,Math.round(wt))); // กันค่าเพี้ยน/เก่าจนกฎ validate ของ wpnFight ปฏิเสธการเขียน (ค้างหน้าเตรียมต่อสู้)
   const wty=wt<0?null:(inv.wtype||null);
   const st=wpnStats(wty,wt);
-  // ทำทีเดียวจบในธุรกรรมเดียว: สร้างห้องถ้ายังไม่มี + แปะอาวุธของตัวเองลงช่องตัวเอง กันแข่งกันเขียนตอนทั้งสองฝั่งเริ่มพร้อมกัน
+  // ห้อง wpnFight ถูกสร้างไว้ล่วงหน้าแล้วตั้งแต่ตอนจับคู่เจอกัน (ดู fightSkeleton ใน duelAttemptClaim)
+  // ตรงนี้แค่เติม startTs/matchEndAt ตอนเริ่มจริง + แปะอาวุธของตัวเองลงช่องตัวเอง ไม่ต้อง "สร้างห้องจากศูนย์" แข่งกันอีกแล้ว
   await db.ref('wpnFight/'+duelId).transaction(f=>{
-   if(!f||!f.startTs){const now=Date.now();f={startTs:now,matchEndAt:now+WPNCFG.matchMs,gamesA:0,gamesB:0,gameNum:1,status:'fighting',pending:null,a:wpnFightDefaultSlot(),b:wpnFightDefaultSlot()}}
+   if(!f)f={startTs:0,matchEndAt:0,gamesA:0,gamesB:0,gameNum:1,status:'fighting',pending:null,a:wpnFightDefaultSlot(),b:wpnFightDefaultSlot()}; // เผื่อกรณีพิเศษที่ห้องล่วงหน้าหายไปจริงๆ ยังสร้างใหม่ได้เหมือนเดิม
+   if(!f.startTs){const now=Date.now();f.startTs=now;f.matchEndAt=now+WPNCFG.matchMs}
    const me=f[mySlot];me.wtype=wty;me.wtier=wt;me.dmg=st.dmg;me.critPct=st.critPct;
    return f});
  }catch(e){}
