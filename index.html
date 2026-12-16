@@ -5708,13 +5708,17 @@ async function giftConfirm(targetUid,giftId){
  await giftDoSend(targetUid,nm,giftId,g,net);
 }
 async function giftDoSend(targetUid,recipientName,giftId,g,net){
+ // เขียนสองจังหวะแยกกัน (ไม่ใช่ update() หลายพาธพร้อมกันแบบเดิม): สร้างใบของขวัญจริงก่อน
+ // แล้วค่อยประกาศในแชทโลกทีหลัง เพราะกฎ worldChat/$mid ต้องอ้างอิงใบของขวัญที่ "มีอยู่แล้วจริง"
+ // ผ่าน root.child('gifts')... ซึ่งจะเช็คได้ชัวร์ก็ต่อเมื่อใบของขวัญถูกบันทึกลง Firebase ไปก่อนแล้วจริงๆ
  const giftRef=db.ref('gifts/'+targetUid).push();const gid=giftRef.key;
- const wcRef=db.ref('worldChat').push();const wcMid=wcRef.key;
  const myName=(S.name||(S.prof&&S.prof.name)||'ผู้เล่น').toString().slice(0,40);
- const updates={};
- updates['gifts/'+targetUid+'/'+gid]={from:uid,to:targetUid,giftId,price:g.price,net,ts:Date.now(),credited:0,claimed:false};
- updates['worldChat/'+wcMid]={u:uid,n:myName,ts:Date.now(),gift:{gid,to:targetUid,toName:recipientName.toString().slice(0,40),giftId,price:g.price}};
- try{await db.ref().update(updates)}catch(e){say('ส่งของขวัญไม่สำเร็จ ลองใหม่อีกครั้ง');return}
+ const rec={from:uid,to:targetUid,giftId,price:g.price,net,ts:Date.now(),credited:0,claimed:false};
+ try{await giftRef.set(rec)}catch(e){say('ส่งของขวัญไม่สำเร็จ ลองใหม่อีกครั้ง');return}
+ try{
+  const wcRef=db.ref('worldChat').push();
+  await wcRef.set({u:uid,n:myName,ts:Date.now(),gift:{gid,to:targetUid,toName:recipientName.toString().slice(0,40),giftId,price:g.price}});
+ }catch(e){/* ของขวัญส่งสำเร็จแล้ว (หักหยก/เครดิตไม่กระทบ) แค่ประกาศในแชทโลกไม่ขึ้น ไม่ต้องแจ้งเตือนผู้ใช้ */}
  S.jade=Math.max(0,(S.jade||0)-g.price);
  S.log=S.log||[];S.log.unshift({t:Date.now(),k:'gift_send',txt:'ส่งของขวัญ '+g.name+' ให้ '+recipientName});
  save();
