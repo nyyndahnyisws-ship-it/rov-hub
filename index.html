@@ -135,6 +135,8 @@ img{-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;us
 .wctxt-blood{background:linear-gradient(90deg,#0a0000,#7a0000,#ff1744,#7a0000,#0a0000);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 2.4s linear infinite,wcBloodGlow 1.6s ease-in-out infinite;font-weight:800}
 .wctxt-bullet{background:linear-gradient(90deg,#1b1d24,#c9a227,#fff3c4,#1b1d24);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wcRainbow 1.8s linear infinite,wcBulletFlash .9s ease-in-out infinite;font-weight:800}
 @keyframes wcRainbow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes xmasPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4)}50%{box-shadow:0 0 0 9px rgba(220,38,38,0)}}
+.xmasglow{animation:xmasPulse 2.4s ease-in-out infinite}
 @keyframes wcPulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes wcBloodGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(122,0,0,.35))}50%{filter:drop-shadow(0 0 9px rgba(255,23,68,.95)) drop-shadow(0 0 16px rgba(0,0,0,.75))}}
 @keyframes wcBulletFlash{0%,78%,100%{filter:drop-shadow(0 0 1px rgba(255,255,255,.2))}88%{filter:drop-shadow(0 0 10px rgba(255,255,255,.95)) drop-shadow(0 0 18px rgba(255,210,80,.65))}}
@@ -1979,7 +1981,7 @@ function rankValHTML(r){const ri=rankInfo(r.rankMajor||0,r.rankDiv||0,r.rankStar
 // ---------- nav / pages ----------
 const HWNI={home:'nhome',missions:'ntarget',lib:'nbook',rank:'ntrophy',more:'nmenu'};
 const NAV=[['home','🏠','หน้าหลัก'],['missions','🎯','ภารกิจ'],['lib','📚','คลัง'],['rank','🏆','อันดับ'],['more','☰','เพิ่มเติม']];
-const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์'],pycourse:['เรียนเขียนโค้ด Python','บทเรียน + ลองเขียนโค้ดเอง + เช็คผลลัพธ์จริง'],pylesson:['บทเรียน Python','อ่าน ลองเขียน รันโค้ด แล้วเช็คคำตอบ']};
+const PG={home:['ROV Point Hub','สะสมคะแนน → แลกคูปอง ROV'],xmas:['🎄 กิจกรรมฤดูคริสต์มาสสิ้นปี','ลุ้นรับของขวัญสุดพิเศษ ก่อนสิ้นปี'],missions:['ภารกิจประจำวัน','ทำภารกิจเพื่อรับคะแนน'],lib:['คลังเนื้อหา','ดู/อ่านเนื้อหาจริง รับคะแนน'],view:['ดู/อ่านเนื้อหา','อยู่ในหน้านี้จนครบเวลา'],redeem:['แลกคูปอง','ใช้คะแนนแลกคูปอง ROV'],more:['เพิ่มเติม','เมนูอื่นๆ'],mine:['คูปองและประวัติ','โค้ดที่แลกแล้ว'],admin:['หน้าแอดมิน','อัปโหลดเนื้อหาจริง'],contact:['ติดต่อแอดมิน','ส่งข้อความถึงผู้ดูแลระบบ'],rank:['อันดับผู้เล่น','เหรียญคะแนน และเวลาออนไลน์สะสม'],redeemcode:['กรอกโค้ดรับของรางวัล','ใช้โค้ดที่แอดมินแจกเพื่อรับคะแนน'],shop:['ร้านค้า','ใช้เหรียญทองซื้อของ (แลกคืนไม่ได้)'],topup:['เติมหยกเขียว','สแกนจ่าย แนบสลิป รอแอดมินตรวจสอบ'],bp:['เวอร์พาส','เลเวล 1-70 · รีเซ็ตทุกเดือน'],settings:['ตั้งค่า','คลังธีม UI และบัญชี'],profile:['โปรไฟล์ของฉัน','ข้อมูลทั้งหมดของคุณ'],user:['โปรไฟล์ผู้เล่น','ประวัติและเพื่อน'],chats:['ช่องแชท','ข้อความส่วนตัว'],gacha:['ตู้กาชาฮาโลวีน','สุ่มรับกรอบ ธีม และหินเพชร'],chat:['แชท','ข้อความส่วนตัว'],friends:['เพื่อน','คำขอและรายชื่อเพื่อน'],login:['ROV Point Hub','เข้าสู่ระบบ'],daily:['เช็กอินและภารกิจ','รับรางวัลทุกวัน ชวนเพื่อน'],explore:['ค้นหาและอันดับ','แฮชแท็ก ครีเอเตอร์ประจำสัปดาห์'],team:['ทีม','สร้างทีม แข่งอันดับ'],rewards:['ของรางวัลจำกัด','แลกด้วยคะแนน ของมีจำนวนจำกัด'],decor:['ของตกแต่ง','ซื้อตรงด้วยเหรียญทองหรือหยกเขียว'],jump:['โดดดึ๋ง รับรางวัลฟรี','กระโดดเก็บกล่อง รับบัตรเวอร์พาสและคูปองส่วนลด'],duel:['ดวลแรงค์','หาคู่แข่งจริง แพ้/ชนะมีผลกับดาวแรงค์'],photos:['โพสต์รูปภาพ','แชร์รูปภาพกับเพื่อนๆ ถูกใจ/คอมเมนต์/รีโพสต์'],hxhgacha:['ล่าชิ้นส่วนโซ่นักล่า','สะสมชิ้นส่วนโซ่ เปิดหินฮันเตอร์ลุ้นรางวัล (ทดสอบ เฉพาะแอดมิน)'],worldchat:['แชทโลก','พิมคุยกับผู้เล่นทุกคนแบบเรียลไทม์'],pycourse:['เรียนเขียนโค้ด Python','บทเรียน + ลองเขียนโค้ดเอง + เช็คผลลัพธ์จริง'],pylesson:['บทเรียน Python','อ่าน ลองเขียน รันโค้ด แล้วเช็คคำตอบ']};
 const navOn=k=>({view:'lib',mine:'more',admin:'more',contact:'more',redeem:'more',redeemcode:'more',shop:'more',topup:'more',bp:'more',settings:'more',profile:'more',friends:'more',chats:'more',chat:'more',gacha:'more',decor:'more',jump:'more',user:'rank',duel:'rank',arena:'rank',wpnfarm:'rank',wpncraft:'rank',wpnmarket:'rank',live:'more',worldchat:'more',pycourse:'more',pylesson:'more'}[pg]||pg)===k;
 function go(k){wpnMsg='';wpnMsg2='';if(k!=='chat')stopChat();if(pg==='live'&&k!=='live')liveTeardown();if(pg==='photos'&&k!=='photos')phDetach();pg=k;cur=null;if(k==='shop'&&!S.shopSeen){S.shopSeen=true;save()}R();window.scrollTo(0,0)}
 function openC(id){const c0=content.find(x=>x.id===id);if(c0&&c0.type==='video'){openVF(id);return}cur=id;pg='view';R();window.scrollTo(0,0)}
@@ -2077,7 +2079,7 @@ function avHTML(id,r,sz,big){const p=profs[id],a=(id===uid&&S&&S.prof&&S.prof.av
  return `<span class="avfr" style="width:${W}px;height:${H}px"><span class="avin" style="left:${(g.cx*W-d/2).toFixed(1)}px;top:${(g.cy*H-d/2).toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px">${core(d.toFixed(1))}</span><img class="avfi" src="${g.img}" alt=""></span>`}
 function attachSocial(){profRefOff=db.ref('profiles');profRefOff.on('value',snap=>{profs=snap.val()||{};if(pg==='rank'||pg==='user'||pg==='friends')R()},()=>{});
  frRefOff=db.ref('friends/'+uid);frRefOff.on('value',snap=>{myFriends=snap.val()||{};if(pg==='friends'||pg==='user')R()},()=>{});
- rqRefOff=db.ref('friendreq/'+uid);rqRefOff.on('value',snap=>{myReq=snap.val()||{};if(pg==='friends'||pg==='user')R();else head()},()=>{});attachChat()}
+ rqRefOff=db.ref('friendreq/'+uid);rqRefOff.on('value',snap=>{myReq=snap.val()||{};if(pg==='friends'||pg==='user')R();else head()},()=>{});attachChat();attachXmas()}
 function detachSocial(){detachChat();[profRefOff,frRefOff,rqRefOff].forEach(r=>{if(r)r.off()});profRefOff=frRefOff=rqRefOff=null;profs={};myFriends={};myReq={};userRel=null}
 const BGP=['linear-gradient(135deg,#0f766e,#14b8a6)','linear-gradient(135deg,#1e3a8a,#7c3aed)','linear-gradient(135deg,#be123c,#f59e0b)','linear-gradient(135deg,#0f172a,#334155)','linear-gradient(135deg,#065f46,#a3e635)','linear-gradient(135deg,#312e81,#ec4899)'];
 let pbg={},pfBgNew;
@@ -2240,7 +2242,7 @@ function homeF(nx,nw){
  <div class="card" id="oidc"></div>
  ${rulesHomeBannerHTML()}
  <div class="grid3">${tiles.map(([k,ic,t,d])=>`<button class="menu ft" onclick="go('${k}')"><span class="ic">${hwUi()&&HWTI[ic]?`<img class="hwti" src="${HWUA[HWTI[ic]]}" alt="">`:fi2(ic)}</span><span class="tx"><b>${t}</b><span class="mut">${d}</span></span></button>`).join('')}</div>`}
-function vHome(){return worldChatMiniHTML()+lottoHomeCard()+dailyCard()+jumpCard()+vHome0()}
+function vHome(){return xmasHomeCard()+worldChatMiniHTML()+lottoHomeCard()+dailyCard()+jumpCard()+vHome0()}
 function vHome0(){const nx=T.find(t=>S.pts<t[1]),nw=content.filter(c=>!S.seen[c.id]).length,F=FX();if(F)return hwPromo()+homeF(nx,nw);
  return hwPromo()+bnHTML(false)+(announce.filter(a=>!a.img).length?'<div class="mut" style="margin:2px 4px 6px">📢 ประกาศ</div>'+announce.filter(a=>!a.img).slice(0,5).map(annCard).join(''):'')
  +`<div class="card" style="margin-top:0"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'} · ข้อมูลผูกกับบัญชีนี้ถาวร</div></div></div></div></div>
@@ -3045,9 +3047,9 @@ function vAdminLotto(){
 function lottoResultSet(slot,v){const d=lottoResultsGetDraft();d[slot]=String(v).replace(/\D/g,'').slice(0,LOTTO_SLOT_DIGITS[slot]||6)}
 
 function vAdmin(){if(!isAdmin)return '<div class="card"><div class="mut">เฉพาะบัญชีแอดมินเท่านั้น</div></div>';
- const tabs=[['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['wchat','🌐 แชทโลก'],['pycourse','🐍 คอร์ส Python'],['rankcfg','⚔️ แรงค์'],['wpn','🗡️ อาวุธ'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
+ const tabs=[['xmas','🎄 คริสต์มาส'],['content','📁 เนื้อหา'],['announce','📢 ประกาศ'],['contact','📬 ข้อความ'],['codes','🎟️ โค้ด'],['shop','🛒 ร้านค้า'],['topup','💎 เติมหยก'],['promo','🎉 โปรโมชั่น'],['bp','🎫 เวอร์พาส'],['players','👥 ผู้เล่น'],['gacha','🎰 กาชา'],['hxh','⛓️ คอลแลป HxH'],['lb','🐉 กล่องสุ่ม'],['decor','✨ ของตกแต่ง'],['jump','🪂 โดดดึ๋ง'],['lotto','🎱 หวย'],['wchat','🌐 แชทโลก'],['pycourse','🐍 คอร์ส Python'],['rankcfg','⚔️ แรงค์'],['wpn','🗡️ อาวุธ'],['stats','📊 สถิติ'],['sys','🛠️ ระบบ'],['ugc','🎬 คลิปผู้เล่น'],['mus','🎵 เพลงเสริม'],['rpt','🚩 รายงาน'],['rw','🎁 ของรางวัล']];
  let h=`<div class="tabs" style="margin:0 0 4px">${tabs.map(([k,l])=>`<button class="tab ${adminTab===k?'on':''}" onclick="adminTab='${k}';R()">${l}</button>`).join('')}</div>`;
- if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='wchat')h+=vAdminWChat();else if(adminTab==='pycourse')h+=vAdminPyCourse();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='wpn')h+=vAdminWpn();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
+ if(adminTab==='xmas')h+=vAdminXmas();else if(adminTab==='content')h+=vAdminContent();else if(adminTab==='announce')h+=vAdminAnnounce();else if(adminTab==='contact')h+=vAdminContact();else if(adminTab==='codes')h+=vAdminCodes();else if(adminTab==='shop')h+=vAdminShop();else if(adminTab==='topup')h+=vAdminTopup();else if(adminTab==='promo')h+=vAdminPromo();else if(adminTab==='players')h+=vAdminPlayers();else if(adminTab==='gacha')h+=vAdminGacha();else if(adminTab==='hxh')h+=vAdminHxh();else if(adminTab==='lotto')h+=vAdminLotto();else if(adminTab==='wchat')h+=vAdminWChat();else if(adminTab==='pycourse')h+=vAdminPyCourse();else if(adminTab==='lb')h+=vAdminLB();else if(adminTab==='decor')h+=vAdminDecor();else if(adminTab==='jump')h+=vAdminJump();else if(adminTab==='rankcfg')h+=vAdminRankCfg();else if(adminTab==='wpn')h+=vAdminWpn();else if(adminTab==='ugc')h+=vAdminUgc();else if(adminTab==='mus')h+=vAdminMus();else if(adminTab==='rpt')h+=vAdminRpt();else if(adminTab==='rw')h+=vAdminRw();else if(adminTab==='stats')h+=vAdminStats();else if(adminTab==='sys')h+=vAdminSys();else h+=vAdminBp();
  return h}
 
 // ---------- admin: system settings + stats ----------
@@ -3430,6 +3432,154 @@ async function plRun(msg,fn){const st=$('#plst');if(!plSel)return;st.textContent
  try{const ok=await adminPatch(plSel,fn);if(!ok){st.textContent='ไม่พบข้อมูลผู้เล่นคนนี้';return}plData=(await db.ref('users/'+plSel).once('value')).val()||{};st.textContent='✅ '+msg;const d=$('#pldet');if(d){d.innerHTML=plDet();const s2=$('#plst');if(s2)s2.textContent='✅ '+msg}}
  catch(e){st.textContent='ผิดพลาด: '+((e&&e.code)||'ลองใหม่')}}
 function addLog(o,m,n,cur){o.log=o.log||[];o.log.unshift({t:tstr(),m,n,cur});o.log=o.log.slice(0,80)}
+// ============================================================
+// กิจกรรมฤดูคริสต์มาสสิ้นปี (Christmas / year-end event)
+// ============================================================
+let XMASCFG={},xmasCfgOff=null,XMASJOIN={},xmasJoinOff=null,XMASCHATDONE={},xmasChatDoneOff=null,XMASSTATUS={},xmasStatusOff=null;
+const XMASCFG_DEF={
+ enabled:true,
+ title:'กิจกรรมฤดูคริสต์มาสสิ้นปี',
+ subtitle:'ร่วมสนุกลุ้นรับของขวัญสุดพิเศษ มีเพียง 2 รางวัลเท่านั้น!',
+ requiredPhrase:'เข้าร่วมกิจกรรมฤดูคริสต์มาสสิ้นปี',
+ announceText:'ประกาศผลวันที่ 25/12/69',
+ rules:[
+  'กดปุ่มเข้าร่วมกิจกรรมด้านล่าง แล้วรอให้ขึ้นคำว่า "เข้าร่วมกิจกรรมแล้ว"',
+  'พิมพ์ในแชทโลกว่า "เข้าร่วมกิจกรรมฤดูคริสต์มาสสิ้นปี" (ต้องพิมพ์ตรงตามนี้เป๊ะ)',
+  'ตีอาวุธมีดหรือไม้ให้ติด +0 สำเร็จ แล้วแคปหน้าจอส่งในแชทส่วนตัวของแอดมินเท่านั้น',
+  'เขียนข้อความที่ทำให้ทางเราโดนใจที่สุด ส่งทางแชทส่วนตัวแอดมิน ❤️'
+ ],
+ prizes:[
+  {id:'p1',rank:1,name:'มังกรเพลิง',emoji:'🐉',amount:19999,qty:1,winnerUid:null,winnerName:null,creditedAt:null},
+  {id:'p2',rank:2,name:'เป็นเพื่อนกันนะ',emoji:'💜',amount:1000,qty:1,winnerUid:null,winnerName:null,creditedAt:null}
+ ]
+};
+function xmasNorm(v){
+ const o=Object.assign({},XMASCFG_DEF,v||{});
+ o.rules=Array.isArray(v&&v.rules)&&v.rules.length?v.rules:XMASCFG_DEF.rules.slice();
+ o.prizes=Array.isArray(v&&v.prizes)&&v.prizes.length?v.prizes:JSON.parse(JSON.stringify(XMASCFG_DEF.prizes));
+ return o;
+}
+function attachXmas(){
+ try{xmasCfgOff=db.ref('settings/xmasEvent');xmasCfgOff.on('value',sn=>{XMASCFG=xmasNorm(sn.val());if(pg==='xmas'||pg==='home'||(pg==='admin'&&adminTab==='xmas'))R()},()=>{})}catch(e){}
+ try{xmasJoinOff=db.ref('xmasJoin');xmasJoinOff.on('value',sn=>{XMASJOIN=sn.val()||{};if(pg==='xmas'||(pg==='admin'&&adminTab==='xmas'))R()},()=>{})}catch(e){}
+ try{xmasChatDoneOff=db.ref('xmasChatDone');xmasChatDoneOff.on('value',sn=>{XMASCHATDONE=sn.val()||{};if(pg==='worldchat'||pg==='xmas'||(pg==='admin'&&adminTab==='xmas'))R()},()=>{})}catch(e){}
+ try{xmasStatusOff=db.ref('xmasStatus');xmasStatusOff.on('value',sn=>{XMASSTATUS=sn.val()||{};if(pg==='xmas'||(pg==='admin'&&adminTab==='xmas'))R()},()=>{})}catch(e){}
+}
+async function xmasJoinEvent(){
+ if(!XMASCFG.enabled){say('กิจกรรมนี้ปิดอยู่ตอนนี้');return}
+ if(isBanned()){say('บัญชีนี้ถูกระงับอยู่');return}
+ if(XMASJOIN[uid])return;
+ try{await db.ref('xmasJoin/'+uid).set({ts:firebase.database.ServerValue.TIMESTAMP,name:((S.prof&&S.prof.name)||pName(uid,{})).slice(0,40)});R()}
+ catch(e){say('เข้าร่วมไม่สำเร็จ ลองใหม่อีกครั้ง')}
+}
+function xmasGoChat(){
+ go('worldchat');
+ setTimeout(()=>{const i=document.getElementById('wcfullinput');if(i){i.value=XMASCFG.requiredPhrase||'';i.focus()}},30);
+}
+function xmasHomeCard(){
+ if(!XMASCFG.enabled)return'';
+ const joined=!!XMASJOIN[uid];
+ const prizeChips=(XMASCFG.prizes||[]).slice(0,2).map(p=>`<div style="flex:1;text-align:center;background:#ffffff14;border-radius:10px;padding:8px;min-width:0"><div style="font-size:22px">${p.emoji||'🎁'}</div><div style="font-size:11px;color:#e2e8f0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div><div style="font-size:11px;color:#86efac">💎${fmt(p.amount)}</div></div>`).join('');
+ return `<div class="card xmasglow" style="margin-top:0;cursor:pointer;position:relative;overflow:hidden;border-color:#e63946;background:linear-gradient(135deg,#0f172a,#163a5f 60%,#113a2b)" onclick="go('xmas')">
+  <div style="position:absolute;top:-14px;right:-6px;font-size:40px;opacity:.3">🎄</div>
+  <b class="n" style="color:#fbbf24;position:relative">🎅 ${esc(XMASCFG.title)}</b>
+  <div class="mut" style="margin-top:4px;color:#cbd5e1;position:relative">${esc(XMASCFG.announceText||'')} · มีเพียง ${(XMASCFG.prizes||[]).length} รางวัลเท่านั้น!</div>
+  <div style="display:flex;gap:8px;margin-top:10px;position:relative">${prizeChips}</div>
+  <button class="btn pri" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#dc2626,#16a34a)">${joined?'🎄 ดูกิจกรรม (เข้าร่วมแล้ว)':'🎄 เข้าร่วมกิจกรรมเลย'}</button>
+ </div>`;
+}
+function vXmas(){
+ if(!XMASCFG.enabled)return'<div class="card" style="margin-top:0;text-align:center;padding:28px 18px"><div style="font-size:40px">🎄</div><b class="n" style="display:block;margin-top:6px">กิจกรรมนี้ปิดอยู่ตอนนี้</b></div>';
+ const joined=!!XMASJOIN[uid],chatDone=!!XMASCHATDONE[uid],myStatus=XMASSTATUS[uid]||'';
+ const chatRuleIdx=(XMASCFG.rules||[]).findIndex(r=>r&&r.indexOf('แชทโลก')>=0);
+ const rulesHtml=(XMASCFG.rules||[]).map((r,i)=>`<div class="row" style="align-items:flex-start;gap:8px;margin-top:12px">
+  <b style="flex:none;width:20px">${i+1}.</b>
+  <div style="flex:1;min-width:0">
+   <div>${esc(r)}</div>
+   ${i===chatRuleIdx?`<button class="btn" style="margin-top:6px" onclick="xmasGoChat()">💬 ไปดู</button>${chatDone?'<span class="chip ok" style="margin-left:6px">✅ พิมพ์แล้ว</span>':''}`:''}
+  </div></div>`).join('');
+ const prizesHtml=(XMASCFG.prizes||[]).map(p=>`<div class="card" style="margin-top:8px;${p.winnerUid?'border-color:#f5b82e':''}">
+  <div class="row"><div style="min-width:0"><b class="n">${p.emoji||'🎁'} รางวัลที่ ${p.rank||''}: ${esc(p.name)}</b><div class="mut">💎${fmt(p.amount)} หยกเขียว${(p.qty>1)?' × '+p.qty:''}</div></div></div>
+  ${p.winnerUid?`<div class="mut" style="margin-top:6px;color:#f5b82e">🏆 ผู้ชนะ: <b>${esc(p.winnerName||p.winnerUid)}</b></div>`:'<div class="mut" style="margin-top:6px">ยังไม่ประกาศผู้ชนะ</div>'}
+ </div>`).join('');
+ return `<div class="card" style="margin-top:0;border-color:#e63946;background:linear-gradient(135deg,#0f172a,#163a5f 60%,#113a2b)"><b class="n" style="font-size:19px;color:#fbbf24">🎅 ${esc(XMASCFG.title)}</b><div class="mut" style="margin-top:6px;color:#cbd5e1">${esc(XMASCFG.subtitle||'')}</div><div style="margin-top:6px">📅 <b>${esc(XMASCFG.announceText||'')}</b></div></div>
+ <div class="card"><b class="n">📜 กติกาการเข้าร่วม</b>${rulesHtml}</div>
+ <div class="card" style="text-align:center">
+  ${joined?'<div class="chip ok" style="font-size:15px;padding:10px 16px;display:inline-block">✅ เข้าร่วมกิจกรรมแล้ว</div>':'<button class="btn pri" style="width:100%" onclick="xmasJoinEvent()">🎄 กดเข้าร่วมกิจกรรม</button>'}
+  ${joined?`<div class="mut" style="margin-top:12px">สถานะของคุณ: ${myStatus==='done'?'<b style="color:#4ade80">✅ ผ่านกติกาครบแล้ว รอประกาศผล</b>':'<span><b style="color:#f5b82e">⏳ รอตรวจสอบ</b><div style="margin-top:2px">(ส่งสกรีนช็อตอาวุธ +0 และข้อความทางแชทส่วนตัวแอดมินแล้วหรือยัง?)</div></span>'}</div>`:''}
+ </div>
+ <div class="card"><b class="n">🏆 รางวัล</b>${prizesHtml}</div>`;
+}
+// ---------- admin: จัดการกิจกรรมคริสต์มาส ----------
+function xmasAdminSetEnabled(v){db.ref('settings/xmasEvent/enabled').set(!!(+v)).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function xmasAdminSetField(k,v){db.ref('settings/xmasEvent/'+k).set(v).catch(()=>say('บันทึกไม่สำเร็จ'))}
+let xmasRulesDraft=null;
+function xmasRulesGetDraft(){if(!xmasRulesDraft)xmasRulesDraft=(XMASCFG.rules||XMASCFG_DEF.rules).slice();return xmasRulesDraft}
+function xmasRuleSet(i,v){const d=xmasRulesGetDraft();d[i]=v}
+function xmasRuleAdd(){const d=xmasRulesGetDraft();d.push('กติกาใหม่');R()}
+function xmasRuleDel(i){const d=xmasRulesGetDraft();d.splice(i,1);R()}
+function xmasRulesSave(){db.ref('settings/xmasEvent/rules').set(xmasRulesGetDraft().filter(r=>r&&r.trim())).then(()=>{xmasRulesDraft=null;say('บันทึกกติกาแล้ว')}).catch(()=>say('บันทึกไม่สำเร็จ'))}
+let xmasPrizesDraft=null;
+function xmasPrizesGetDraft(){if(!xmasPrizesDraft)xmasPrizesDraft=JSON.parse(JSON.stringify(XMASCFG.prizes||XMASCFG_DEF.prizes));return xmasPrizesDraft}
+function xmasPrizeSet(i,k,v){const d=xmasPrizesGetDraft();if(k==='amount'||k==='qty'||k==='rank')v=Math.max(0,+v||0);d[i][k]=v}
+function xmasPrizeAdd(){const d=xmasPrizesGetDraft();d.push({id:'p'+Date.now(),rank:d.length+1,name:'รางวัลใหม่',emoji:'🎁',amount:100,qty:1,winnerUid:null,winnerName:null,creditedAt:null});R()}
+function xmasPrizeDel(i){const d=xmasPrizesGetDraft();d.splice(i,1);R()}
+function xmasPrizesSave(){db.ref('settings/xmasEvent/prizes').set(xmasPrizesGetDraft()).then(()=>{xmasPrizesDraft=null;say('บันทึกรางวัลแล้ว')}).catch(()=>say('บันทึกไม่สำเร็จ'))}
+function xmasAdminSetStatus(targetUid,val){db.ref('xmasStatus/'+targetUid).set(val).catch(()=>say('บันทึกไม่สำเร็จ'))}
+async function xmasAdminPickWinner(prizeId){
+ const prizes=XMASCFG.prizes||[];const idx=prizes.findIndex(p=>p.id===prizeId);if(idx<0)return;
+ const p=prizes[idx];if(p.winnerUid){say('รางวัลนี้ประกาศผู้ชนะไปแล้ว');return}
+ const joiners=Object.keys(XMASJOIN).map(u=>({uid:u,name:(XMASJOIN[u]&&XMASJOIN[u].name)||pName(u,leaderboard.find(x=>x.uid===u)||{})}));
+ if(!joiners.length){say('ยังไม่มีใครเข้าร่วมกิจกรรมเลย');return}
+ const h='<b style="font-size:16px">เลือกผู้ชนะ: '+esc(p.name)+'</b><div class="mut" style="margin-top:4px">แตะชื่อผู้เล่นที่จะให้รางวัลนี้</div>'+joiners.map(j=>`<button class="menu" style="width:100%;margin-top:8px" onclick="xmasConfirmWinner('${prizeId}','${j.uid}')"><b>${esc(j.name)}</b></button>`).join('');
+ dlgH(h,'ยกเลิก');
+}
+async function xmasConfirmWinner(prizeId,winnerUid){
+ $('#dlg').innerHTML='';
+ const prizes=XMASCFG.prizes||[];const idx=prizes.findIndex(p=>p.id===prizeId);if(idx<0)return;
+ const p=prizes[idx];
+ const winnerName=(XMASJOIN[winnerUid]&&XMASJOIN[winnerUid].name)||pName(winnerUid,leaderboard.find(x=>x.uid===winnerUid)||{});
+ const net=Math.floor(p.amount*(1-GIFTCFG.taxPct/100));
+ if(!(await dlg('ยืนยันมอบรางวัล "'+p.name+'" ให้ '+winnerName+'?\n\nผู้เล่นจะได้รับ '+net.toLocaleString()+' หยกเขียว (หักภาษี '+GIFTCFG.taxPct+'% ตามแชทโลก) เข้าบัญชีทันที ย้อนกลับไม่ได้','มอบรางวัลเลย','ยกเลิก')))return;
+ try{
+  const ok=await adminPatch(winnerUid,o=>{o.jade=(o.jade||0)+net;addLog(o,'รางวัล'+(p.rank?' ที่ '+p.rank:'')+': '+p.name+' (กิจกรรมคริสต์มาสสิ้นปี)',net,'jade')});
+  if(!ok){say('ไม่พบบัญชีผู้เล่นคนนี้');return}
+  const newPrizes=JSON.parse(JSON.stringify(prizes));newPrizes[idx].winnerUid=winnerUid;newPrizes[idx].winnerName=winnerName;newPrizes[idx].creditedAt=Date.now();newPrizes[idx].creditedNet=net;
+  await db.ref('settings/xmasEvent/prizes').set(newPrizes);
+  try{ntfSend(winnerUid,'xmas','','🎉 คุณได้รับรางวัล '+p.name+' จากกิจกรรมคริสต์มาสสิ้นปี! ได้รับ '+net.toLocaleString()+' หยกเขียว')}catch(e){}
+  say('มอบรางวัลเรียบร้อยแล้ว');
+ }catch(e){say('ผิดพลาด ลองใหม่อีกครั้ง')}
+}
+function xmasAdminListHTML(){
+ const joiners=Object.keys(XMASJOIN).map(u=>({uid:u,ts:(XMASJOIN[u]&&XMASJOIN[u].ts)||0,name:(XMASJOIN[u]&&XMASJOIN[u].name)||pName(u,leaderboard.find(x=>x.uid===u)||{})})).sort((a,b)=>b.ts-a.ts);
+ if(!joiners.length)return '<div class="mut" style="margin-top:8px">ยังไม่มีใครเข้าร่วม</div>';
+ return joiners.map(j=>{const done=XMASSTATUS[j.uid]==='done';const chat=!!XMASCHATDONE[j.uid];
+  return `<div class="row" style="padding:6px 0;border-top:1px solid #ffffff14"><div style="min-width:0"><b>${esc(j.name)}</b><div class="mut" style="font-size:11px">${chat?'✅ พิมพ์แชทโลกแล้ว':'⏳ ยังไม่พิมพ์แชทโลก'}</div></div><select class="inp" style="flex:none;width:auto" onchange="xmasAdminSetStatus('${j.uid}',this.value)"><option value="" ${done?'':'selected'}>⏳ รอตรวจสอบ</option><option value="done" ${done?'selected':''}>✅ ผ่านครบแล้ว</option></select></div>`}).join('');
+}
+function vAdminXmas(){
+ const rd=xmasRulesGetDraft(),pd=xmasPrizesGetDraft();
+ const rulesHtml=rd.map((r,i)=>`<div class="row" style="margin-top:8px;gap:6px"><input class="inp" value="${esc(r)}" oninput="xmasRuleSet(${i},this.value)"><button class="btn" style="flex:none" onclick="xmasRuleDel(${i})">ลบ</button></div>`).join('');
+ const prizesHtml=pd.map((p,i)=>`<div class="gcg" style="margin-top:8px;border-top:1px solid #ffffff14;padding-top:8px">
+  <label class="gcl"><span>ลำดับที่</span><input class="inp" type="number" min="1" value="${p.rank}" oninput="xmasPrizeSet(${i},'rank',this.value)"></label>
+  <label class="gcl"><span>อีโมจิ</span><input class="inp" value="${esc(p.emoji||'')}" oninput="xmasPrizeSet(${i},'emoji',this.value)"></label>
+  <label class="gcl" style="grid-column:1/-1"><span>ชื่อรางวัล</span><input class="inp" value="${esc(p.name)}" oninput="xmasPrizeSet(${i},'name',this.value)"></label>
+  <label class="gcl"><span>จำนวนหยกเขียว</span><input class="inp" type="number" min="0" value="${p.amount}" oninput="xmasPrizeSet(${i},'amount',this.value)"></label>
+  <label class="gcl"><span>จำนวนชิ้น</span><input class="inp" type="number" min="1" value="${p.qty||1}" oninput="xmasPrizeSet(${i},'qty',this.value)"></label>
+  <button class="btn" style="grid-column:1/-1" onclick="xmasPrizeDel(${i})">ลบรางวัลนี้</button>
+  ${p.winnerUid?`<div class="mut" style="grid-column:1/-1;color:#f5b82e">🏆 ประกาศผู้ชนะแล้ว: ${esc(p.winnerName||'')} (ได้รับ ${fmt(p.creditedNet||0)} หยก)</div>`:`<button class="btn pri" style="grid-column:1/-1" onclick="xmasAdminPickWinner('${p.id}')">🏆 เลือกผู้ชนะ (โอนรางวัลทันที)</button>`}
+ </div>`).join('');
+ return `<div class="card" style="margin-top:0;${XMASCFG.enabled?'':'border-color:#ef4444'}"><b class="n">🎄 ตั้งค่ากิจกรรมคริสต์มาสสิ้นปี (เรียลไทม์)</b>
+ <div class="gcg" style="margin-top:10px"><label class="gcl" style="grid-column:1/-1"><span>เปิด/ปิดกิจกรรมทั้งระบบ</span><select class="inp" onchange="xmasAdminSetEnabled(this.value)"><option value="1" ${XMASCFG.enabled?'selected':''}>🟢 เปิดใช้งาน</option><option value="0" ${XMASCFG.enabled?'':'selected'}>🔴 ปิด (ซ่อนจากผู้เล่นทันที)</option></select></label></div></div>
+ <div class="card"><b class="n">📝 ข้อมูลกิจกรรม</b>
+  <label class="gcl" style="display:block;margin-top:8px"><span>ชื่อกิจกรรม</span><input class="inp" value="${esc(XMASCFG.title)}" onchange="xmasAdminSetField('title',this.value)"></label>
+  <label class="gcl" style="display:block;margin-top:8px"><span>คำอธิบายสั้น</span><input class="inp" value="${esc(XMASCFG.subtitle||'')}" onchange="xmasAdminSetField('subtitle',this.value)"></label>
+  <label class="gcl" style="display:block;margin-top:8px"><span>ข้อความวันประกาศผล</span><input class="inp" value="${esc(XMASCFG.announceText||'')}" onchange="xmasAdminSetField('announceText',this.value)"></label>
+  <label class="gcl" style="display:block;margin-top:8px"><span>ข้อความที่ต้องพิมพ์ในแชทโลก (ตรงตามนี้เป๊ะ)</span><input class="inp" value="${esc(XMASCFG.requiredPhrase||'')}" onchange="xmasAdminSetField('requiredPhrase',this.value)"></label>
+ </div>
+ <div class="card"><b class="n">📜 กติกา</b>${rulesHtml}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="xmasRuleAdd()">+ เพิ่มกติกา</button><button class="btn pri" style="flex:1" onclick="xmasRulesSave()">💾 บันทึกกติกา</button></div></div>
+ <div class="card"><b class="n">🏆 รางวัล</b>${prizesHtml}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="xmasPrizeAdd()">+ เพิ่มรางวัล</button><button class="btn pri" style="flex:1" onclick="xmasPrizesSave()">💾 บันทึกรางวัล (ชื่อ/จำนวน)</button></div><div class="mut" style="margin-top:6px">กดบันทึกก่อน แล้วค่อยกด "เลือกผู้ชนะ" ทีหลัง เพื่อให้จำนวนที่จะโอนถูกต้อง</div></div>
+ <div class="card"><b class="n">👥 ผู้เข้าร่วม (${Object.keys(XMASJOIN).length} คน)</b><div id="xmaslist">${xmasAdminListHTML()}</div></div>`;
+}
 // ---------- ระบบคะแนนพฤติกรรม (Behavior Score System) ----------
 // เก็บแยกเป็นโหนดใหม่ behav/{uid} ทั้งหมด ไม่ยุ่งกับ users/$uid เดิม (กันกระทบกฎ Database เดิมที่ซับซ้อนอยู่แล้ว)
 const BEHAV_VIOLATIONS=[
@@ -5642,7 +5792,7 @@ function wcMsgRow(m,mini){
  const r=leaderboard.find(x=>x.uid===m.u)||{};
  const rep=m.replyTo?`<div class="wcreply">↩️ ${esc(m.replyTo.n||'')}: ${esc((m.replyTo.t||'').slice(0,60))}</div>`:'';
  const img=m.img?`<img src="${m.img}" class="wcimg" onclick="event.stopPropagation();wcViewImg('${m.id}')">`:'';
- const badge=m.isAdmin?'<span class="chip ok wcbadge">🛡️ แอดมิน</span>':'';
+ const badge=(m.isAdmin?'<span class="chip ok wcbadge">🛡️ แอดมิน</span>':'')+(XMASCHATDONE[m.u]?'<span class="chip ok wcbadge">🎄 เข้าร่วมกิจกรรม</span>':'');
  const pinmark=m.pin?' 📌':'';
  const editmark=m.edited?' <span class="mut" style="font-size:11px">(แก้ไขแล้ว)</span>':'';
  const nm=esc(m.n||pName(m.u,r));
@@ -5787,7 +5937,9 @@ async function wcDoSend(inputId){
  if(S.wcColT&&S.wcCol){payload.colT=S.wcColT;payload.col=S.wcCol}
  if(wcReplyTarget)payload.replyTo=wcReplyTarget;
  const prevVal=i.value;i.value='';wcReplyTarget=null;wcCancelReply();
- try{await db.ref('worldChat').push(payload)}catch(e){say('ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "worldChat")');i.value=prevVal}}
+ try{await db.ref('worldChat').push(payload);
+  if(XMASCFG.enabled&&XMASCFG.requiredPhrase&&t===XMASCFG.requiredPhrase&&!XMASCHATDONE[uid]){try{await db.ref('xmasChatDone/'+uid).set(true)}catch(e2){}}
+ }catch(e){say('ส่งไม่สำเร็จ (ต้องอัปเดตกฎ Database ให้มี "worldChat")');i.value=prevVal}}
 function wcTapRow(mid,senderUid){if(isAdmin){wcModMenu(mid,senderUid)}else{wcUserMenu(mid,senderUid)}}
 function wcViewImg(mid){const m=WC.list.find(x=>x.id===mid);if(m&&m.img)dlgH('<img src="'+m.img+'" style="width:100%;border-radius:10px">','ปิด')}
 // ---------- แชทโลก: เมนูจัดการ (ลอยขึ้นมาตรงจุดที่กด ไม่ต้องไปหน้าแอดมิน) ----------
@@ -6445,7 +6597,7 @@ function vWpnCraft(){
  <div class="mut" id="wpnst" style="min-height:18px;margin:8px 2px">${esc(wpnMsg||'')}</div>
  </div>`}
 
-const V={home:vHome,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat,pycourse:vPyCourse,pylesson:vPyLesson,wpnfarm:vWpnFarm,wpncraft:vWpnCraft,wpnmarket:vWpnMarket};
+const V={home:vHome,xmas:vXmas,missions:vM,lib:vLib,view:vView,redeem:vR,more:vMore,mine:vH,admin:vAdmin,contact:vContact,rank:vRank,redeemcode:vRedeemCode,shop:vShop,topup:vTopup,bp:vBP,settings:vSettings,profile:vProfile,user:vUser,friends:vFriends,chats:vChats,chat:vChat,gacha:vGacha,daily:vDaily,explore:vExplore,team:vTeam,rewards:vRewards,decor:vDecor,jump:vJump,duel:vDuel,arena:vArena,live:vLive,photos:vPhotos,hxhgacha:vHxHGacha,lotto:vLotto,worldchat:vWorldChat,pycourse:vPyCourse,pylesson:vPyLesson,wpnfarm:vWpnFarm,wpncraft:vWpnCraft,wpnmarket:vWpnMarket};
 function R(){applyTheme();head();$('#v').innerHTML=pg==='login'?vLogin():userDocPending?vLoadingDoc():isRemoved()?vRemoved():isBanned()?vBan():sysMaint()?vMaint():sysNoticeH()+V[pg]();if(pg!=='login')oidR();setTimeout(checkNick,500);setTimeout(checkWhatsNew,650);setTimeout(checkAnnPopup,1300);if(pg==='home')setTimeout(hwPop,2000);if(pg==='profile'){loadMyBgVideo();setTimeout(tryPlayCoverVideo,60)}if(pg==='user')setTimeout(tryPlayCoverVideo,60);if(pg==='live'&&liveStage==='watch')setTimeout(liveWatchAttachVideo,60);if(pg==='topup')loadMyStorageUsed();if(pg==='login'&&authStage==='otp')setTimeout(otpStartTick,30);if(pg==='rank'&&rankTab==='rp')setTimeout(rankCountdownStartTick,30);if(pg==='home'||pg==='lotto')setTimeout(lottoCountdownStartTick,30);hxhHomeBgSync();hxhMoreBgSync();hxhGlobalBgSync();hxhVeilSync();document.documentElement.classList.toggle('hxhImmersive',hxhUi());hxhSongSync();defBgSync();hxhLoginBgSync()}
 setInterval(()=>{if(!S||document.visibilityState!=='visible')return;const wb=isBanned();roll();if(wb&&!isBanned()){R();return}if(wb){const e=$('#bnrem');if(e)e.innerHTML='<b>'+banRemain(S.ban)+'</b>';return}S.on++;S.life=(S.life||0)+1;bpEvt('sec');if(pg==='missions'&&missionsTab==='bpm'&&S.on%5===0&&!document.querySelector('#dlg .ov'))R();{const e=$('#onl');if(e)e.textContent='ออนไลน์วันนี้ '+mm(S.on)}
  let re=false;if(run){const m=M.find(x=>x.id===run.id);run.el++;if(run.el>=m.s)re=true;
