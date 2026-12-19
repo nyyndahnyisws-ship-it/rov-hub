@@ -2225,7 +2225,6 @@ function bnGo(id){const a=announce.find(x=>x.id===id);if(!a)return;if(a.to&&V[a.
 function bnDots(t){const n=t.children.length,i=Math.round(t.scrollLeft/Math.max(1,t.clientWidth)),d=document.querySelectorAll('#bnd i');d.forEach((e,k)=>e.classList.toggle('on',k===i))}
 function bnHTML(legend){if(hwUi())legend=false;const imgs=announce.filter(a=>a.img);const sl=[];
  if(legend)sl.push(`<div class="bns lg"><b>“ตำนานเทพกู้จักรวาล”</b><span>เมื่อเทพเจ้าตื่นขึ้น โลกทั้งหลายจะสั่นสะเทือน</span></div>`);
- sl.push(`<div class="bns" style="background-image:url(${HWBAN})" onclick="go('gacha')" role="button" aria-label="ตู้กาชามาใหม่"></div>`);
  imgs.slice(0,8).forEach(a=>sl.push(`<div class="bns" style="background-image:url(${a.img})" onclick="bnGo('${a.id}')" role="button" aria-label="${esc(a.title||'ประกาศ')}"></div>`));
  if(!sl.length)return'';
  return `<div class="bn"><div class="bnt" id="bnt" onscroll="bnDots(this)" onpointerdown="bnPause=Date.now()+8000">${sl.join('')}</div>${sl.length>1?`<div class="bdots" id="bnd">${sl.map((_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('')}</div>`:''}</div>`}
@@ -2248,7 +2247,7 @@ function homeF(nx,nw){
 function vHome(){return xmasHomeCard()+worldChatMiniHTML()+lottoHomeCard()+dailyCard()+jumpCard()+vHome0()}
 function vHome0(){const nx=T.find(t=>S.pts<t[1]),nw=content.filter(c=>!S.seen[c.id]).length,F=FX();if(F)return hwPromo()+homeF(nx,nw);
  return hwPromo()+bnHTML(false)+(announce.filter(a=>!a.img).length?'<div class="mut" style="margin:2px 4px 6px">📢 ประกาศ</div>'+announce.filter(a=>!a.img).slice(0,5).map(annCard).join(''):'')
- +`<div class="card" style="margin-top:0"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'} · ข้อมูลผูกกับบัญชีนี้ถาวร</div></div></div></div></div>
+ +`<div class="card" style="margin-top:0;cursor:pointer" onclick="go('profile')"><div class="row"><div class="gap"><span class="em">👤</span><div><b class="n">${esc((user&&user.email)||'')}</b><div class="mut">${isAdmin?'สิทธิ์แอดมิน':'ผู้เล่น'} · ข้อมูลผูกกับบัญชีนี้ถาวร</div></div></div><span class="chv">${fi2('chev')}</span></div></div>
  <div class="card"><div class="row"><div><div class="mut">คะแนนของคุณ</div><div class="big" id="pts">${fmt(S.pts)}</div></div><div style="text-align:right"><span class="chip wn">🔥 เช็กอินติดกัน ${S.streak} วัน</span><div class="mut" style="margin-top:6px" id="onl">ออนไลน์วันนี้ ${mm(S.on)}</div><div class="mut" style="margin-top:4px" id="sv"></div></div></div>
  <div class="row" style="margin-top:10px"><span class="chip wn">🪙 เหรียญทอง ${fmt(S.gold||0)}</span></div>
  ${nx?`<div class="bar"><i style="width:${Math.min(100,S.pts/nx[1]*100)}%"></i></div><div class="mut" style="margin-top:6px">อีก ${fmt(nx[1]-S.pts)} คะแนน แลก ${nx[0]} คูปองได้</div>`:''}</div>
