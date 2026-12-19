@@ -962,7 +962,7 @@ function oauthProvider(kind){
  return null}
 async function oauthSignIn(kind){if(oauthBusy)return;const provider=oauthProvider(kind);if(!provider)return;
  const er=$('#lerr')||$('#serr');if(er)er.textContent='';oauthErr='';oauthBusy=true;
- try{await auth.signInWithRedirect(provider)}
+ try{await auth.signInWithPopup(provider);oauthBusy=false}
  catch(e){oauthBusy=false;const er2=$('#lerr')||$('#serr');if(er2)er2.textContent=fbErr(e.code)}}
 function oauthButtonsHTML(){return `<div style="display:grid;gap:8px;margin-top:4px">
  <button type="button" class="btn" style="width:100%;background:#fff;color:#1f1f1f;border:1px solid #dadce0" ${oauthBusy?'disabled':''} onclick="oauthSignIn('google')">เข้าสู่ระบบด้วย Google</button>
