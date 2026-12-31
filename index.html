@@ -1028,7 +1028,7 @@ async function verifyOtp(){const v=(($('#ocode')&&$('#ocode').value)||'').trim()
   const newUid=cred.user.uid;
   const prof={name:pendingSignup.nick,phone:pendingSignup.phone,bio:'',av:'',bg:'',pth:'default',frame:'',bgVideoOn:false};
   await db.ref('users/'+newUid).set(Object.assign(fresh(),{prof,ts:Date.now()}));
-  await db.ref('profiles/'+newUid).set({name:pendingSignup.nick,bio:'',av:'',ts:Date.now()});
+  await db.ref('profiles/'+newUid).set({name:pendingSignup.nick,bio:'',av:'',ts:Date.now(),pet:null});
   await auth.signOut();
  }catch(e){otpSuppressEnter=false;bt.disabled=false;er.textContent=fbErr(e.code);return}
  authStage='form';authMode='in';pendingSignup=null;otpCode='';
@@ -2113,7 +2113,7 @@ async function saveProfile(){const st=$('#pfst'),locked=!!(S.prof&&S.prof.name),
  if(!locked){const er=nickBad(name,uid);if(er){st.textContent=er;return}if(pfNickOk!==name){pfNickOk=name;st.textContent='ตั้งชื่อเล่น "'+name+'" ได้ครั้งเดียว เปลี่ยนภายหลังไม่ได้ — กด "บันทึกโปรไฟล์" อีกครั้งเพื่อยืนยัน';return}}
  const av=pfAvNew!==undefined?pfAvNew:((S.prof&&S.prof.av)||'');const bg=curBg();const pth=($('#pfth')||{}).value||'default',frame=($('#pff')||{}).value||'',badge=($('#pfp')||{}).value||'';S.prof=Object.assign({},S.prof,{name,bio,av,bg,pth,frame,badge,bgVideoOn:(S.prof&&S.prof.bgVideoOn)||false});pfAvNew=undefined;pfBgNew=undefined;save();st.textContent='กำลังบันทึก...';
  let msg='';
- try{await db.ref('profiles/'+uid).set({name,bio,av,ts:Date.now()});try{await db.ref('profbg/'+uid).set(bg||null)}catch(e){msg='บันทึกแล้ว แต่พื้นหลังยังไม่แสดงให้ผู้อื่นเห็น (ต้องเพิ่มกฎ "profbg")'}}
+ try{await db.ref('profiles/'+uid).set({name,bio,av,ts:Date.now(),pet:petPublicSnap()});try{await db.ref('profbg/'+uid).set(bg||null)}catch(e){msg='บันทึกแล้ว แต่พื้นหลังยังไม่แสดงให้ผู้อื่นเห็น (ต้องเพิ่มกฎ "profbg")'}}
  catch(e){msg='บันทึกในบัญชีแล้ว แต่ยังไม่แสดงให้ผู้เล่นอื่นเห็น (ต้องอัปเดตกฎ Database ให้มี "profiles")'}
  closeProfEdit();head();if(pg==='profile'||pg==='rank')R();if(msg)say(msg)}
 function pfForm(){const pr=S.prof||{};return `<b class="n" style="font-size:18px">แก้ไขโปรไฟล์</b>
@@ -2173,7 +2173,7 @@ function vUser(){const id=pu,r=leaderboard.find(x=>x.uid===id)||{},p=profs[id]||
  if(!r.uid&&!p.name)return '<div class="card" style="margin-top:0"><button class="btn" onclick="go(\'rank\')">← กลับ</button><div class="mut" style="margin-top:8px">ไม่พบผู้เล่น</div></div>';
  const rel=userRel||{friend:!!myFriends[id],incoming:!!myReq[id],sent:false};
  const act=rel.friend?`<span class="chip ok">เป็นเพื่อนกันแล้ว</span><button class="btn" onclick="removeFriend('${id}')">ลบเพื่อน</button>`:rel.incoming?`<button class="btn pri" onclick="acceptFriend('${id}')">ตอบรับคำขอเป็นเพื่อน</button><button class="btn" onclick="declineFriend('${id}')">ปฏิเสธ</button>`:rel.sent?`<span class="chip wn">ส่งคำขอแล้ว</span><button class="btn" onclick="cancelFriendReq('${id}')">ยกเลิกคำขอ</button>`:`<button class="btn pri" onclick="sendFriendReq('${id}')">เพิ่มเพื่อน</button>`;
- const th=r.theme||'default';return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('rank')">← กลับอันดับ</button></div>`+(r.banned?`<div class="card" style="margin-top:10px;background:#d32f2f10;border:1px solid #d32f2f55"><b class="n" style="color:#d32f2f">🚫 บัญชีนี้ถูกระงับการใช้งาน (แบน)</b></div>`:'')+pthWrap(th,`<div class="card pcard" style="margin-top:10px"><div class="pcover" style="${bgCss(pbg[id],th)};position:relative;overflow:hidden">${pbgvid[id]?coverVideoHTML(pbgvid[id]):''}</div><div class="pcb">${avHTML(id,r,92,true)}${`<div style="margin-top:8px"><b class="n" style="font-size:20px">${esc(pName(id,r))}</b>${r.banned?' <span class="chip" style="background:#d32f2f;color:#fff">🚫 ถูกแบน</span>':''}</div>`}${isAdmin?`<div class="mut" style="word-break:break-all">${esc(r.email||'')}</div>`:''}
+ const th=r.theme||'default';return `<div class="card" style="margin-top:0"><button class="btn" onclick="go('rank')">← กลับอันดับ</button></div>`+(r.banned?`<div class="card" style="margin-top:10px;background:#d32f2f10;border:1px solid #d32f2f55"><b class="n" style="color:#d32f2f">🚫 บัญชีนี้ถูกระงับการใช้งาน (แบน)</b></div>`:'')+pthWrap(th,`<div class="card pcard" style="margin-top:10px"><div class="pcover" style="${bgCss(pbg[id],th)};position:relative;overflow:hidden">${pbgvid[id]?coverVideoHTML(pbgvid[id]):''}</div><div class="pcb"><div style="display:inline-block;position:relative">${avHTML(id,r,92,true)}${petPublicBadgeHTML(p.pet)}</div>${`<div style="margin-top:8px"><b class="n" style="font-size:20px">${esc(pName(id,r))}</b>${r.banned?' <span class="chip" style="background:#d32f2f;color:#fff">🚫 ถูกแบน</span>':''}</div>`}${isAdmin?`<div class="mut" style="word-break:break-all">${esc(r.email||'')}</div>`:''}
  <div style="margin-top:6px">${r.vip?vipImg(r.vip,44):''}${r.title?` <span class="ttl">${esc(r.title)}</span>`:''}${r.pkSvip?' <span class="chip ok">💠 SVIP</span>':(r.pkVipUntil&&r.pkVipUntil>Date.now())?` <span class="chip ok">👑 VIP ถึง ${new Date(r.pkVipUntil).toLocaleDateString('th-TH',{dateStyle:'short'})}</span>`:''}</div>${r.plate?`<div>${plateImg(r.plate,44)}</div>`:''}${pthTag(th)}${p.bio?`<div style="margin-top:8px;white-space:pre-wrap">${esc(p.bio)}</div>`:''}</div></div>
  <div id="uRankBox">${userRankBoxHTML(r)}</div>
  <div class="card"><b class="n">ประวัติผู้เล่น</b><div class="pfg"><div><div class="mut">คะแนน</div><b>${fmt(r.pts||0)}</b></div><div><div class="mut">อันดับคะแนน</div><b>${rk?'#'+rk:'-'}</b></div><div><div class="mut">เวลาออนไลน์รวม</div><b>${fmtDur(r.life)}</b></div><div><div class="mut">เริ่มเล่นเมื่อ</div><b>${r.joined?new Date(r.joined).toLocaleDateString('th-TH',{dateStyle:'medium'}):'-'}</b></div>${(r.behavShow!==false&&r.behavScore!=null)||(isAdmin&&r.behavScore!=null)?`<div><div class="mut">คะแนนพฤติกรรม</div><b>${r.behavScore}${isAdmin&&r.behavShow===false?' (ซ่อนอยู่)':''}</b></div>`:''}</div></div>
@@ -5309,10 +5309,10 @@ function petPickerHTML(){return `<b class="n" style="font-size:18px">เลื�
  <button class="btn" style="width:100%;margin-top:8px" onclick="closePetPicker()">ปิด</button>`}
 function openPetPicker(){const e=$('#dlg');if(!e)return;e.innerHTML=`<div class="ov" style="align-items:center;padding:14px" onclick="if(event.target===this)closePetPicker()"><div class="gb" style="border-radius:22px;max-width:440px;max-height:88vh;overflow:auto;padding:18px">${petPickerHTML()}</div></div>`}
 function closePetPicker(){const e=$('#dlg');if(e)e.innerHTML=''}
-function choosePet(id){if(id&&(!petOwned(id)||!petEnabled(id)))return;S.prof=Object.assign({},S.prof,{pet:id||''});save();if($('#dlg')&&$('#dlg').innerHTML)openPetPicker();if(pg==='profile')R()}
+function choosePet(id){if(id&&(!petOwned(id)||!petEnabled(id)))return;S.prof=Object.assign({},S.prof,{pet:id||''});save();syncPetPublic();if($('#dlg')&&$('#dlg').innerHTML)openPetPicker();if(pg==='profile')R()}
 
 
-let PV={},petRefOff=null,petInited=false,PET_CFG={},petCfgOff=null;
+let PV={},petRefOff=null,petInited=false,PET_CFG={},petCfgOff=null,PET_SHOP_CFG={},petShopCfgOff=null,petPubLastKey;
 let petHubId=null,petAnimState='idle',petIdleTimer=null,petTapCount=0,petTapTimer=null,petPlayCooldownUntil=0;
 function petFresh(){return {level:1,exp:0,affinity:0}}
 function petProg(id){return PV[id]||petFresh()}
@@ -5321,8 +5321,24 @@ function petAffLabel(aff){if(aff>=100)return 'รักและภักดี'
 function petEnabled(id){const c=PET_CFG[id];return !(c&&c.enabled===false)}
 function petDispName(id){const c=PET_CFG[id];return (c&&c.name&&c.name.trim())||((petDef(id)||{}).name)||id}
 function attachPetCfg(){try{petCfgOff=db.ref('settings/petCfg');petCfgOff.on('value',snap=>{PET_CFG=snap.val()||{};if(pg==='profile'||(pg==='admin'&&adminTab==='pet'))R()},()=>{})}catch(e){}}
+function attachPetShopCfg(){try{petShopCfgOff=db.ref('settings/petShopCfg');petShopCfgOff.on('value',snap=>{PET_SHOP_CFG=snap.val()||{};if(pg==='profile'||(pg==='admin'&&adminTab==='pet'))R()},()=>{})}catch(e){}}
+function petFoodVal(def){const o=PET_SHOP_CFG[def.id]||{};return {price:Math.max(0,Math.round(o.price!=null?o.price:def.price)),exp:Math.max(0,Math.min(120,Math.round(o.exp!=null?o.exp:def.exp))),aff:Math.max(0,Math.min(60,Math.round(o.aff!=null?o.aff:def.aff)))}}
+function petItemVal(def){if(def.effect==='level')return {price:0,amount:1};const o=PET_SHOP_CFG[def.id]||{};const cap=def.effect==='aff'?60:120;return {price:Math.max(0,Math.round(o.price!=null?o.price:def.price)),amount:Math.max(0,Math.min(cap,Math.round(o.amount!=null?o.amount:def.amount)))}}
+function petShopSave(id){const fdef=PET_FOOD_DEFS.find(d=>d.id===id),idef=PET_ITEM_DEFS.find(d=>d.id===id),def=fdef||idef;if(!def||def.noSell)return;
+ const patch={};const priceEl=$('#psh_price_'+id);if(priceEl)patch.price=Math.max(0,Math.round(+priceEl.value||0));
+ if(fdef){const expEl=$('#psh_exp_'+id),affEl=$('#psh_aff_'+id);if(expEl)patch.exp=Math.max(0,Math.min(120,Math.round(+expEl.value||0)));if(affEl)patch.aff=Math.max(0,Math.min(60,Math.round(+affEl.value||0)))}
+ else if(idef){const amtEl=$('#psh_amt_'+id);if(amtEl)patch.amount=Math.max(0,Math.min(idef.effect==='aff'?60:120,Math.round(+amtEl.value||0)))}
+ db.ref('settings/petShopCfg/'+id).update(patch).then(()=>{const e=$('#pshst');if(e)e.textContent='✅ บันทึกแล้ว'}).catch(()=>{const e=$('#pshst');if(e)e.textContent='ผิดพลาด'})}
+function petShopAdminRowHTML(def,isFood){const img=PET_ITEM_IMG[def.id]||'';
+ if(!isFood&&def.effect==='level'){return `<div class="card" style="margin:0;padding:10px"><div class="row" style="gap:8px;align-items:center"><img src="${img}" style="width:32px;height:32px;object-fit:contain" alt=""><b style="font-size:14px">${esc(def.name)}</b></div><div class="mut" style="font-size:12px;margin-top:6px">แจกจากกิจกรรมเท่านั้น ให้ผล +1 เลเวลคงที่ (ปรับไม่ได้ เพื่อความปลอดภัยของระบบ)</div></div>`}
+ const v=isFood?petFoodVal(def):petItemVal(def);
+ const fields=isFood?`<input class="inp" style="margin-top:6px" type="number" min="0" id="psh_price_${def.id}" placeholder="ราคา (เหรียญทอง)" value="${v.price}"><div class="row" style="gap:6px;margin-top:6px"><input class="inp" style="margin-top:0" type="number" min="0" max="120" id="psh_exp_${def.id}" placeholder="EXP (สูงสุด 120)" value="${v.exp}"><input class="inp" style="margin-top:0" type="number" min="0" max="60" id="psh_aff_${def.id}" placeholder="ความสนิท (สูงสุด 60)" value="${v.aff}"></div>`:`<input class="inp" style="margin-top:6px" type="number" min="0" id="psh_price_${def.id}" placeholder="ราคา (เหรียญทอง)" value="${v.price}"><input class="inp" style="margin-top:6px" type="number" min="0" max="${def.effect==='aff'?60:120}" id="psh_amt_${def.id}" placeholder="${def.effect==='aff'?'ความสนิท (สูงสุด 60)':'EXP (สูงสุด 120)'}" value="${v.amount}">`;
+ return `<div class="card" style="margin:0;padding:10px"><div class="row" style="gap:8px;align-items:center"><img src="${img}" style="width:32px;height:32px;object-fit:contain" alt=""><b style="font-size:14px">${esc(def.name)}</b></div>${fields}<button class="btn" style="width:100%;margin-top:6px" onclick="petShopSave('${def.id}')">บันทึก</button></div>`}
+function petPublicSnap(){try{const a=S&&S.prof&&S.prof.pet;if(!a||!petOwned(a))return null;return {id:a,level:petLevel(a)}}catch(e){return null}}
+function syncPetPublic(){try{const snap=petPublicSnap();const key=snap?snap.id+':'+snap.level:'';if(key===petPubLastKey)return;petPubLastKey=key;db.ref('profiles/'+uid+'/pet').set(snap).catch(()=>{})}catch(e){}}
+function petPublicBadgeHTML(snap){if(!snap||!snap.id)return'';const d=petDef(snap.id);if(!d)return'';return `<div class="petbadge" title="${esc(petDispName(snap.id))} · Lv.${snap.level||1}"><img src="${petImg(snap.id,'idle')}" alt="${esc(petDispName(snap.id))}"><span class="petlv">Lv.${snap.level||1}</span></div>`}
 function attachPet(){petInited=false;petRefOff=db.ref('pets/'+uid);
- petRefOff.on('value',snap=>{PV=snap.val()||{};petInited=true;if(pg==='profile')R()},()=>{})}
+ petRefOff.on('value',snap=>{PV=snap.val()||{};petInited=true;syncPetPublic();if(pg==='profile')R()},()=>{})}
 async function petTxn(id,fn){if(!uid||!id)return null;const r=db.ref('pets/'+uid+'/'+id);
  const res=await r.transaction(o=>{o=o?JSON.parse(JSON.stringify(o)):petFresh();fn(o);
   if(typeof o.level==='number')o.level=Math.max(1,Math.min(30,Math.round(o.level)));
@@ -5349,34 +5365,39 @@ const PET_ITEM_DEFS=[
  {id:'pawbadge',name:'ตราประทับอุ้งเท้า',effect:'aff',amount:50,price:200},
  {id:'levelarrow',name:'ลูกศรเลเวลอัป',effect:'level',amount:1,price:0,noSell:true}
 ];
-function petFeedCardHTML(def){const cnt=petBagCount(def.id);const img=PET_ITEM_IMG[def.id]||'';
+function petFeedCardHTML(def,isFood){const cnt=petBagCount(def.id);const img=PET_ITEM_IMG[def.id]||'';
+ const v=isFood?petFoodVal(def):petItemVal(def);
+ const effTxt=isFood?`+${v.exp} EXP · +${v.aff} ความสนิท`:(def.effect==='exp'?`+${v.amount} EXP`:def.effect==='aff'?`+${v.amount} ความสนิท`:def.effect==='level'?`+${v.amount} เลเวล`:'');
  return `<div class="petcard" style="cursor:default">
  <div class="petthumb"><img src="${img}" alt=""></div>
  <div class="petname">${esc(def.name)}</div>
+ <div class="petsub">${effTxt}</div>
  <div class="petsub">มี ${cnt} ชิ้น</div>
- ${cnt>0?`<button class="btn" style="width:100%;margin-top:6px;font-size:12px;padding:6px" onclick="petUseItem('${def.id}')">ใช้</button>`:(def.noSell?`<div class="petsub">แจกจากกิจกรรม</div>`:`<button class="btn" style="width:100%;margin-top:6px;font-size:12px;padding:6px" onclick="petBuyItem('${def.id}')">ซื้อ ${def.price}🪙</button>`)}
+ ${cnt>0?`<button class="btn" style="width:100%;margin-top:6px;font-size:12px;padding:6px" onclick="petUseItem('${def.id}')">ใช้</button>`:(def.noSell?`<div class="petsub">แจกจากกิจกรรม</div>`:`<button class="btn" style="width:100%;margin-top:6px;font-size:12px;padding:6px" onclick="petBuyItem('${def.id}')">ซื้อ ${v.price}🪙</button>`)}
  </div>`}
 function petFeedHTML(){return `<b class="n" style="font-size:18px">ให้อาหาร / ไอเทม</b>
  <div class="mut" style="font-size:12px;margin:4px 0 10px">เหรียญทองของคุณ: ${fmt(S.gold||0)}</div>
  <div class="mut" style="font-size:12px;margin:10px 0 4px">อาหาร</div>
- <div class="petgrid">${PET_FOOD_DEFS.map(petFeedCardHTML).join('')}</div>
+ <div class="petgrid">${PET_FOOD_DEFS.map(d=>petFeedCardHTML(d,true)).join('')}</div>
  <div class="mut" style="font-size:12px;margin:14px 0 4px">ไอเทมเพิ่มความสามารถ</div>
- <div class="petgrid">${PET_ITEM_DEFS.map(petFeedCardHTML).join('')}</div>
+ <div class="petgrid">${PET_ITEM_DEFS.map(d=>petFeedCardHTML(d,false)).join('')}</div>
  <button class="btn" style="width:100%;margin-top:14px" onclick="openPetHub(petHubId)">ย้อนกลับ</button>
  <button class="btn" style="width:100%;margin-top:8px" onclick="closePetPicker()">ปิด</button>`}
 function openPetFeed(){const e=$('#dlg');if(!e)return;e.innerHTML=`<div class="ov" style="align-items:center;padding:14px" onclick="if(event.target===this)closePetPicker()"><div class="gb" style="border-radius:22px;max-width:440px;max-height:88vh;overflow:auto;padding:18px">${petFeedHTML()}</div></div>`}
-function petBuyItem(iid){const def=PET_FOOD_DEFS.find(d=>d.id===iid)||PET_ITEM_DEFS.find(d=>d.id===iid);if(!def||def.noSell)return;
- if((S.gold||0)<def.price){say('เหรียญทองไม่พอ ต้องการ '+fmt(def.price)+' เหรียญทอง');return}
- S.gold=(S.gold||0)-def.price;S.pet=S.pet||{};S.pet.bag=S.pet.bag||{};S.pet.bag[iid]=(S.pet.bag[iid]||0)+1;save();openPetFeed()}
+function petBuyItem(iid){const fdef=PET_FOOD_DEFS.find(d=>d.id===iid),idef=PET_ITEM_DEFS.find(d=>d.id===iid),def=fdef||idef;if(!def||def.noSell)return;
+ const v=fdef?petFoodVal(fdef):petItemVal(idef);
+ if((S.gold||0)<v.price){say('เหรียญทองไม่พอ ต้องการ '+fmt(v.price)+' เหรียญทอง');return}
+ S.gold=(S.gold||0)-v.price;S.pet=S.pet||{};S.pet.bag=S.pet.bag||{};S.pet.bag[iid]=(S.pet.bag[iid]||0)+1;save();openPetFeed()}
 async function petUseItem(iid){const id=petHubId;if(!id)return;const cnt=petBagCount(iid);if(cnt<=0)return;
  const fdef=PET_FOOD_DEFS.find(d=>d.id===iid),idef=PET_ITEM_DEFS.find(d=>d.id===iid);
  S.pet=S.pet||{};S.pet.bag=S.pet.bag||{};S.pet.bag[iid]=Math.max(0,cnt-1);save();
  try{
-  if(fdef){await petAddExpAffinity(id,fdef.exp,fdef.aff);petSayGain(fdef.exp,fdef.aff)}
+  if(fdef){const v=petFoodVal(fdef);await petAddExpAffinity(id,v.exp,v.aff);petSayGain(v.exp,v.aff)}
   else if(idef){
-   if(idef.effect==='exp'){await petAddExpAffinity(id,idef.amount,0);petSayGain(idef.amount,0)}
-   else if(idef.effect==='aff'){await petAddExpAffinity(id,0,idef.amount);petSayGain(0,idef.amount)}
-   else if(idef.effect==='level'){await petTxn(id,o=>{if((o.level||1)<30)o.level=(o.level||1)+1});say('เลเวลอัป! 🎉')}
+   const v=petItemVal(idef);
+   if(idef.effect==='exp'){await petAddExpAffinity(id,v.amount,0);petSayGain(v.amount,0)}
+   else if(idef.effect==='aff'){await petAddExpAffinity(id,0,v.amount);petSayGain(0,v.amount)}
+   else if(idef.effect==='level'){await petTxn(id,o=>{if((o.level||1)<30)o.level=Math.min(30,(o.level||1)+v.amount)});say('เลเวลอัป! 🎉')}
   }
  }catch(e){say('เกิดข้อผิดพลาด ลองใหม่')}
  openPetFeed()}
@@ -5395,7 +5416,7 @@ function petHubHTML(id){const d=petDef(id),prog=petProg(id),lv=prog.level||1,exp
  const need=petExpNeeded(lv),pct=Math.min(100,Math.round(expv/need*100)),affPct=Math.min(100,aff);
  return `<div style="text-align:center">
   <b class="n" style="font-size:18px">${esc(petDispName(id))}</b>
-  <div class="mut" style="font-size:12px;margin-bottom:10px">Lv.${lv} \u00b7 ${esc(petAffLabel(aff))}</div>
+  <div class="mut" style="font-size:12px;margin-bottom:10px">Lv.${lv} · ${esc(petAffLabel(aff))}</div>
   <div class="pethub-wrap"><img id="petHubImg" class="pet-hub-img pet-anim-idle" src="${petImg(id,'idle')}" alt="" onclick="petHubTap()"></div>
   <div style="font-size:11px;color:var(--mut);margin-bottom:2px">EXP ${expv}/${need}</div>
   <div class="petbar" style="margin-bottom:8px"><div class="petbarfill" style="width:${pct}%;background:linear-gradient(90deg,#7c5cff,#4c6ef5)"></div></div>
@@ -5418,7 +5439,14 @@ function vAdminPet(){return `<div class="card" style="margin-top:0"><b class="n"
   </div>
   <div class="row" style="margin-top:8px;gap:8px"><input class="inp" style="margin-top:0" id="pcn_${p.id}" placeholder="ชื่อที่แสดง" value="${esc(petDispName(p.id))}"><button class="btn" style="margin-top:0" onclick="petCfgName('${p.id}')">บันทึกชื่อ</button></div>
  </div>`).join('')}</div>
- <div class="mut" id="pcst" style="margin-top:8px"></div></div>`}
+ <div class="mut" id="pcst" style="margin-top:8px"></div>
+ <b class="n" style="margin-top:18px;display:block">🪙 ราคา/ค่าของร้านค้าสัตว์เลี้ยง</b>
+ <div class="mut" style="margin-top:4px">ปรับราคาและค่า EXP/ความสนิทที่ได้รับของอาหารและไอเทมแต่ละชิ้น (จำกัด EXP สูงสุด 120 และความสนิทสูงสุด 60 ต่อการใช้ 1 ครั้ง เพื่อความปลอดภัยของระบบกันแก้ไขผ่าน Console)</div>
+ <div class="mut" style="margin-top:4px;font-size:12px">อาหาร</div>
+ <div style="display:grid;gap:8px;margin-top:6px">${PET_FOOD_DEFS.map(d=>petShopAdminRowHTML(d,true)).join('')}</div>
+ <div class="mut" style="margin-top:10px;font-size:12px">ไอเทมเพิ่มความสามารถ</div>
+ <div style="display:grid;gap:8px;margin-top:6px">${PET_ITEM_DEFS.map(d=>petShopAdminRowHTML(d,false)).join('')}</div>
+ <div class="mut" id="pshst" style="margin-top:8px"></div></div>`}
 function petCfgToggle(id,on){db.ref('settings/petCfg/'+id+'/enabled').set(!!on).catch(()=>{})}
 function petCfgName(id){const v=(($('#pcn_'+id)||{}).value||'').trim();if(!v)return;db.ref('settings/petCfg/'+id+'/name').set(v).then(()=>{const e=$('#pcst');if(e)e.textContent='✅ บันทึกแล้ว'}).catch(()=>{const e=$('#pcst');if(e)e.textContent='ผิดพลาด'})}
 function petAdminBoxHTML(uid2,pd){const act=(plData&&plData.prof&&plData.prof.pet)||'';const prog=(pd&&act&&pd[act])||petFresh();
@@ -7575,7 +7603,7 @@ function boot(){try{
    uid=u.uid;isAdmin=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();if(isAdmin){try{localStorage.setItem(HXH_HINT_KEY,'1')}catch(e){}}
    if(attachedUid===uid){ready=true;return} // auth SDK just re-validated the same session (token refresh, tab refocus, etc.) — nothing actually changed, so don't touch the screen at all
    attachedUid=uid;
-   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachGiftCfg();attachGifts();attachBlocked();attachMyWcColorReq();attachPyCfg();attachMyPyCourseReq();attachBehav();attachPet();attachPetCfg();attachWpnCfg();attachWpnInv();attachWpnMarket();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll();attachPyCourseReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
+   attachAntiCheat();attachFashionCfg();attachRankCfg();attachUser();attachContent();attachAnnounce();attachLeaderboard();attachSocial();attachShop();attachQR();attachMyTopups();attachMyPremiumReq();attachMyStorageReq();attachBpLevels();attachGC();attachHxhCfg();attachLBR();attachDECOR();attachJUMPCFG();attachLOTTOCFG();attachMyLottoBets();attachLottoHistory();attachBdayWishes();attachSys();attachUgc();attachPromoCfg();songsAttach();attachWcCfg();attachWorldChat();attachGiftCfg();attachGifts();attachBlocked();attachMyWcColorReq();attachPyCfg();attachMyPyCourseReq();attachBehav();attachPet();attachPetCfg();attachPetShopCfg();attachWpnCfg();attachWpnInv();attachWpnMarket();try{jumpDeviceCheck()}catch(e){}if(isAdmin){attachContacts();attachCodes();attachTopups();attachLottoBetsAll();attachPremiumReqAll();attachStorageReqAll();attachWcColorReqAll();attachPyCourseReqAll()}if(pg==='login')pg='home';ready=true;pg==='admin'?head():R()});
  }catch(e){$('#v').innerHTML='<div class="card" style="margin-top:0"><b class="n">เชื่อมต่อ Firebase ไม่สำเร็จ</b><div class="mut" style="margin-top:6px">'+esc((e&&e.message)||'')+'</div></div>'}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});addEventListener('pagehide',flush);
 // กันคลิกขวา/ลากบันทึกรูปทุกรูปทั้งเว็บ/เกม (ทุกหน้า ทุกไอคอน ไม่ใช่แค่หน้าโพสต์รูปภาพ) — ผูกที่ document ครั้งเดียว ครอบคลุมรูปที่ re-render เพิ่มทีหลังด้วย
