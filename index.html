@@ -4011,7 +4011,7 @@ function duelListenQueue(){
  duelOff2.on('value',()=>{if(duelState==='queue'&&!duelMatchLocked)duelAttemptClaim()})}
 function duelBotFallback(){if(duelState!=='queue'||duelMatchLocked)return;duelMatchLocked=true;
  try{db.ref('rankQueue/'+uid).remove()}catch(e){}duelQueueCleanup();
- duelOppInfo={uid:'BOT',rp:S.rp||0,email:'คู่ต่อสู้จำลอง (บอท)'};duelIsBot=true;duelState='play';R();wpnBotFightStart();wpnClockStart()}
+ duelOppInfo={uid:'BOT',rp:S.rp||0,email:'คู่ต่อสู้จำลอง (บอท)'};duelIsBot=true;duelState='play';R();wpnBotFightStart();wpnClockStart();wpnPrepWatchStart()}
 function duelReadyAbandonStart(){try{clearTimeout(duelReadyTimer)}catch(e){}
  duelReadyTimer=setTimeout(async()=>{if(duelState!=='matched'||!duelReadyMine||duelIsBot)return;try{
   const snap=await db.ref('rankDuels/'+duelId+'/status').once('value');if(snap.val()!=='active')return;
