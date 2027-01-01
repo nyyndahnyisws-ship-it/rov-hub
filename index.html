@@ -3895,7 +3895,7 @@ const RANK_MAJORS_DEF=[
 ];
 let RANK_MAJORS=RANK_MAJORS_DEF.slice();
 function attachRankCfg(){try{
- db.ref('settings/rankMajors').on('value',snap=>{const v=snap.val();RANK_MAJORS=(Array.isArray(v)&&v.length===RANK_MAJORS_DEF.length)?v:RANK_MAJORS_DEF.slice();if(pg==='admin'&&adminTab==='rankcfg'){const e=$('#rankcfgwrap');if(e)e.outerHTML=rankCfgHTML()}if(pg==='rank')R();if(pg==='duel')R()},()=>{})
+ db.ref('settings/rankMajors').on('value',snap=>{const v=snap.val();RANK_MAJORS=(Array.isArray(v)&&v.length===RANK_MAJORS_DEF.length)?v:RANK_MAJORS_DEF.slice();if(pg==='admin'&&adminTab==='rankcfg'){const e=$('#rankcfgwrap');if(e)e.outerHTML=rankCfgHTML()}if(pg==='rank')R();if(pg==='duel'||pg==='arena')R()},()=>{})
  db.ref('settings/heroBalance').on('value',snap=>{HERO_BALANCE=snap.val()||{};
   if(pg==='admin'&&adminTab==='rankcfg'){const e=$('#herobalwrap');if(e)e.outerHTML=heroBalHTML()}
   if(pg==='arena')R()},()=>{})
@@ -4032,13 +4032,13 @@ function duelListen(){const ref=db.ref('rankDuels/'+duelId);duelOff=ref;
   const rdy=d.ready||{};duelReadyMine=!!rdy[duelMySlot];duelReadyOpp=!!rdy[oppSlot];
   if(duelState==='matched'){
    if(rdy.a&&rdy.b&&!duelStarted){duelStarted=true;try{clearTimeout(duelReadyTimer)}catch(e){}duelState='play';R();wpnFightStart();wpnClockStart();wpnPrepWatchStart();return}
-   if(pg==='duel')R();return}
+   if(pg==='duel'||pg==='arena')R();return}
   const ra=(d.rounds&&d.rounds.a)||[],rb=(d.rounds&&d.rounds.b)||[];
   if(ra.length>=3&&rb.length>=3){
    const avgA=(ra.reduce((a,b)=>a+b,0)/ra.length)*heroTimeFactor(d.a.heroId),avgB=(rb.reduce((a,b)=>a+b,0)/rb.length)*heroTimeFactor(d.b.heroId);
    const winner=avgA<avgB?d.a.uid:(avgB<avgA?d.b.uid:'draw');
    try{if(d.status==='active')await db.ref('rankDuels/'+duelId).update({status:'done',winner})}catch(e){} // เขียน status+winner พร้อมกันครั้งเดียว ไม่ให้มีช่วงที่ status=done แต่ winner ยังว่าง (เคยทำให้ผลเพี้ยนตอนทั้งคู่ส่งผลไล่เลี่ยกัน)
-  } else if(pg==='duel')R()})}
+  } else if(pg==='duel'||pg==='arena')R()})}
 function duelNextRound(){if(duelRounds.length>=3){duelSubmitRounds();return}
  duelRoundActive=false;R();const delay=800+Math.random()*1700;
  duelRoundTimeout=setTimeout(()=>{duelRoundActive=true;duelTargetTs=Date.now();R()},delay)}
@@ -4168,7 +4168,7 @@ function wpnFightListen(){
    const mleft=Math.max(0,(f.matchEndAt||0)-Date.now());wpnFightTimers.push(setTimeout(()=>wpnFightForceMatchEnd(),mleft+50));
   }
   if(f.status==='gameover')wpnFightHandleGameOver();
-  if(pg==='duel')R();
+  if(pg==='duel'||pg==='arena')R();
  });}
 async function wpnAttack(){
  if(!duelId||duelIsBot)return;const mySlot=duelMySlot;
