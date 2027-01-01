@@ -3981,9 +3981,10 @@ async function duelAttemptClaim(){ // ลองสแกนคิวและจ
     // กันปัญหาทั้งสองฝั่งแข่งกัน "สร้างห้องใหม่จากศูนย์" พร้อมกันเป๊ะตอนกดเตรียมพร้อมพร้อมกัน ซึ่งเป็นจังหวะเสี่ยงสุด
     // ที่ทำให้ธุรกรรมชนกันซ้ำแล้วซ้ำเล่าบนเน็ตมือถือที่ไม่นิ่ง จนค้างหน้า "กำลังเตรียมการต่อสู้" ไม่ไปไหน
     const fightSkeleton={startTs:0,matchEndAt:0,gamesA:0,gamesB:0,gameNum:1,status:'fighting',pending:null,a:wpnFightDefaultSlot(),b:wpnFightDefaultSlot()};
-    try{await db.ref('rankDuels/'+did).set(room);await db.ref('wpnFight/'+did).set(fightSkeleton);await db.ref('rankMatchOf/'+c.uid).set(did)}catch(e){}
-    duelId=did;duelMySlot='a';duelOppInfo=room.b;duelIsBot=false;duelState='matched';R();duelListen();duelReadyAbandonStart();
-    return true}}
+    let roomErr=null;
+    try{await db.ref('rankDuels/'+did).set(room);await db.ref('wpnFight/'+did).set(fightSkeleton);await db.ref('rankMatchOf/'+c.uid).set(did)}catch(e){roomErr=e}
+    if(!roomErr){duelId=did;duelMySlot='a';duelOppInfo=room.b;duelIsBot=false;duelState='matched';R();duelListen();duelReadyAbandonStart();return true}
+    duelMatchLocked=false;say('จับคู่ไม่สำเร็จ: '+((roomErr&&roomErr.message)||String(roomErr)||'ไม่ทราบสาเหตุ')+'\nกำลังลองเข้าคิวใหม่ให้อัตโนมัติ');return false}}
  }catch(e){}
  return false}
 async function duelStart(){if(isBanned()||!uid)return;
@@ -4001,9 +4002,10 @@ function duelListenQueue(){
  duelOff=db.ref('rankMatchOf/'+uid);
  duelOff.on('value',async snap=>{const did=snap.val();if(!did||duelState!=='queue'||duelMatchLocked)return;
   duelMatchLocked=true;duelQueueCleanup();db.ref('rankMatchOf/'+uid).remove().catch(()=>{});
-  try{const rs=await db.ref('rankDuels/'+did).once('value');const d=rs.val();if(!d)return;
+  try{const rs=await db.ref('rankDuels/'+did).once('value');const d=rs.val();
+   if(!d)throw new Error('ไม่พบข้อมูลห้องต่อสู้ (did='+did+')');
    duelId=did;duelMySlot=d.a.uid===uid?'a':'b';duelOppInfo=d[duelMySlot==='a'?'b':'a'];duelIsBot=false;duelState='matched';R();duelListen();duelReadyAbandonStart()
-  }catch(e){}});
+  }catch(e){duelReset();R();say('เจอคู่ต่อสู้แต่โหลดข้อมูลไม่สำเร็จ: '+((e&&e.message)||String(e)||'ไม่ทราบสาเหตุ')+'\nกรุณากดหาคู่แข่งใหม่อีกครั้ง')}});
  // เฝ้าดูคิวทั้งหมดด้วย เผื่อมีคนเข้าคิวมาทีหลังตอนที่เรารออยู่แล้ว จะได้รีบจับคู่ทันทีแทนที่จะรอเฉยๆจนเจอบอท
  duelOff2=db.ref('rankQueue');
  duelOff2.on('value',()=>{if(duelState==='queue'&&!duelMatchLocked)duelAttemptClaim()})}
@@ -4014,9 +4016,9 @@ function duelReadyAbandonStart(){try{clearTimeout(duelReadyTimer)}catch(e){}
  duelReadyTimer=setTimeout(async()=>{if(duelState!=='matched'||!duelReadyMine||duelIsBot)return;try{
   const snap=await db.ref('rankDuels/'+duelId+'/status').once('value');if(snap.val()!=='active')return;
   await db.ref('rankDuels/'+duelId).update({status:'done',winner:uid}) // คู่แข่งไม่กดเตรียมพร้อม ถือว่าชนะ — เขียน status+winner พร้อมกันครั้งเดียว กันช่วงเวลาที่ status เป็น done แต่ winner ยังไม่มา
- }catch(e){}},30000)}
+ }catch(e){say('ตรวจสอบคู่ต่อสู้ไม่สำเร็จ: '+((e&&e.message)||String(e)||'ไม่ทราบสาเหตุ'))}},30000)}
 async function duelReady(){if(duelState!=='matched'||duelIsBot||duelReadyMine)return;duelReadyMine=true;R();
- try{await db.ref('rankDuels/'+duelId+'/ready/'+duelMySlot).set(true)}catch(e){}}
+ try{await db.ref('rankDuels/'+duelId+'/ready/'+duelMySlot).set(true)}catch(e){duelReadyMine=false;R();say('กดเตรียมพร้อมไม่สำเร็จ: '+((e&&e.message)||String(e)||'ไม่ทราบสาเหตุ')+'\nลองกดปุ่มเตรียมพร้อมใหม่อีกครั้ง')}}
 function duelCancel(){try{db.ref('rankQueue/'+uid).remove()}catch(e){}try{db.ref('rankMatchOf/'+uid).remove()}catch(e){}duelReset();goArena()}
 async function duelForfeit(){if(duelId&&!duelIsBot&&duelOppInfo&&duelOppInfo.uid){try{
   const snap=await db.ref('rankDuels/'+duelId+'/status').once('value');
