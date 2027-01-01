@@ -7600,7 +7600,11 @@ function boot(){try{
   fbApp=firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.database();
   auth.getRedirectResult().catch(e=>{oauthBusy=false;oauthErr=fbErr(e.code);if(pg==='login')R()});
  setTimeout(()=>{if(!ready&&pg!=='login'){const v=$('#v');if(v)v.innerHTML='<div class="card" style="margin-top:0;text-align:center;padding:28px 18px"><b class="n">เชื่อมต่อใช้เวลานานกว่าปกติ</b><div class="mut" style="margin:8px 0 14px">หากหน้านี้ไม่ขึ้นภายในไม่กี่วินาที ให้เปิดเว็บจริงที่ลิงก์ GitHub Pages ของคุณ (หน้าตัวอย่างในแชทอาจเชื่อมต่อ Firebase ไม่ได้) หรือกดลองใหม่</div><button class="btn pri" onclick="location.reload()">ลองใหม่</button></div>'}},12000);
-  auth.onAuthStateChanged(u=>{user=u;
+  let __authFireN=0,__authFireWinTs=0,__authLoopTripped=false;
+ auth.onAuthStateChanged(u=>{
+   const __now=Date.now();if(__now-__authFireWinTs>8000){__authFireWinTs=__now;__authFireN=0}__authFireN++;
+   if(__authFireN>6){if(!__authLoopTripped){__authLoopTripped=true;try{$('#v').innerHTML='<div class="card" style="margin-top:0;text-align:center;padding:30px 18px"><div style="font-size:44px">🔄</div><b class="n">เข้าสู่ระบบสลับสถานะซ้ำๆ</b><div class="mut" style="margin-top:8px">ระบบตรวจพบว่าการเชื่อมต่อเข้าสู่ระบบเปลี่ยนสถานะบ่อยผิดปกติ อาจเกิดจากอินเทอร์เน็ตไม่เสถียรหรือเซสชันมีปัญหา ลองปิดแอพ/เบราว์เซอร์แล้วเปิดใหม่ หรือเช็กสัญญาณอินเทอร์เน็ต</div><button class="btn gold" style="margin-top:14px" onclick="location.reload()">โหลดหน้าใหม่</button></div>'}catch(e){}}return}
+   user=u;
    if(!u){attachedUid=null;detachAll();pg='login';ready=true;otpSuppressEnter=false;R();return}
    if(otpSuppressEnter)return; // สมัครสมาชิกใหม่ทำให้ Firebase ล็อกอินอัตโนมัติชั่วคราว ระหว่างนี้ยังไม่เข้าแอป รอเขียนโปรไฟล์แล้วจะ signOut เอง (เคลียร์ค่าที่ branch ออกจากระบบด้านบนเท่านั้น กันแข่งกันของ event ล็อกอิน/ออกจากระบบ)
    uid=u.uid;isAdmin=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();if(isAdmin){try{localStorage.setItem(HXH_HINT_KEY,'1')}catch(e){}}
