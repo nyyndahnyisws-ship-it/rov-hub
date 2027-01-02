@@ -4168,6 +4168,7 @@ function wpnFightListen(){
    const mleft=Math.max(0,(f.matchEndAt||0)-Date.now());wpnFightTimers.push(setTimeout(()=>wpnFightForceMatchEnd(),mleft+50));
   }
   if(f.status==='gameover')wpnFightHandleGameOver();
+  if(f.status==='matchover')wpnFightFinalizeMatch(f);
   if(pg==='duel'||pg==='arena')R();
  });}
 async function wpnAttack(){
