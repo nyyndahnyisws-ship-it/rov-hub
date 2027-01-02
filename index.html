@@ -4166,6 +4166,8 @@ function wpnFightListen(){
   if(f.status==='fighting'){
    if(f.pending){const left=Math.max(0,f.pending.resolveAt-Date.now());wpnFightTimers.push(setTimeout(()=>wpnResolveAttack(),left+30))}
    const mleft=Math.max(0,(f.matchEndAt||0)-Date.now());wpnFightTimers.push(setTimeout(()=>wpnFightForceMatchEnd(),mleft+50));
+   const __meNow=f[duelMySlot==='b'?'b':'a'];
+   if(__meNow){const __exp=Math.max(__meNow.busyUntil||0,__meNow.lockUntil||0);if(__exp>Date.now()){const bleft=__exp-Date.now();wpnFightTimers.push(setTimeout(()=>{if(pg==='duel'||pg==='arena')R()},bleft+30))}}
   }
   if(f.status==='gameover')wpnFightHandleGameOver();
   if(f.status==='matchover')wpnFightFinalizeMatch(f);
